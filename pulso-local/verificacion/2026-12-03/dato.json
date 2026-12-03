@@ -1,0 +1,32 @@
+{
+    "sistema": "sistema-ejemplo",
+    "dato": "carga",
+    "nombre": "Carga de la máquina donde corre este pulso local",
+    "fuente": "kernel de Linux (/proc/loadavg)",
+    "fuente_tipo": "calendario",
+    "via": "consulta",
+    "modo": "servido",
+    "comprobacion": {
+        "url": "https://sistema:8443/dpm/comprobacion/carga",
+        "ultima": {
+            "instante": "2026-12-03T22:00:00.000Z",
+            "resultado": "coincide",
+            "detalle": "último: visto 2026-12-03T21:59:59.220Z vs reportado 2026-12-03T21:58:59.100Z (60 s); última hora: vistos 719 vs reportados 707 (margen 144)"
+        }
+    },
+    "relojes": {
+        "fuente_ms": 5010,
+        "refresco_peor_intervalo_ms": 5035,
+        "verificacion": null
+    },
+    "clase": "DPM",
+    "clase_desde": "2026-12-03T21:58:00.000Z",
+    "ventana": {
+        "desde": "2026-12-03T20:59:00.000Z",
+        "hasta": "2026-12-03T21:59:00.000Z",
+        "vigente": true
+    },
+    "instante_evaluado": "2026-12-03T21:59:00.000Z",
+    "evaluado_en": "2026-12-03T22:04:00.000Z",
+    "declarado_en": "2026-12-03T19:45:54.392Z"
+}

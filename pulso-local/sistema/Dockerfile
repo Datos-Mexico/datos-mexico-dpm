@@ -5,8 +5,8 @@ FROM node:22-bookworm-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends openssl \
  && rm -rf /var/lib/apt/lists/* \
- && mkdir -p /sistema /autoridad /del-sistema \
- && chown -R node:node /sistema /autoridad /del-sistema
+ && mkdir -p /sistema /autoridad /del-sistema /registro \
+ && chown -R node:node /sistema /autoridad /del-sistema /registro
 
 USER node
 WORKDIR /sistema

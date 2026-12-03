@@ -147,6 +147,7 @@ repositorio. Si esos ejemplos tuvieran un error, aquí se vería.
 | `del-pulso` | El `SECRET_KEY` local y la contraseña del administrador local. | pulso; alta (solo lectura) |
 | `del-sistema` | La llave de reporte del sistema y el certificado de su cara pública. | sistema (solo lectura); alta la escribe |
 | `autoridad` | El certificado público de la autoridad local. | pulso (solo lectura) |
+| `registro` | El registro de refrescos del sistema de ejemplo, del que sale su cara pública. Está en disco para que un reinicio no la haga olvidar lo que ya reportó. | sistema |
 
 Todo se genera en tu equipo al primer arranque. Nada de eso está en el
 repositorio ni sale de los volúmenes. Los puertos se publican solo en

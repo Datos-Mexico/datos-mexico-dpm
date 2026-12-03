@@ -48,7 +48,7 @@ services:
       alta: { condition: service_completed_successfully }
     environment:
       DPM_PULSO_PUBLICO: "http://localhost:${PULSO_PUERTO:-8787}"
-    volumes: ["del-sistema:/del-sistema:ro"]
+    volumes: ["del-sistema:/del-sistema:ro", "registro:/registro"]
     ports: ["127.0.0.1:${SISTEMA_PUERTO:-8080}:8080"]
     restart: unless-stopped
 
@@ -67,3 +67,4 @@ volumes:
   del-pulso: {}     # secretos del pulso: su SECRET_KEY y la contraseña del administrador local
   del-sistema: {}   # secretos del sistema: su llave de reporte y el certificado de su cara pública
   autoridad: {}     # el certificado público de la autoridad local
+  registro: {}      # el registro de refrescos del sistema: de él sale su cara pública, también tras un reinicio

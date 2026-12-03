@@ -17,6 +17,7 @@ const PULSO = process.env.DPM_PULSO ?? "http://pulso:8787/dpm/v1";              
 const PULSO_PUBLICO = process.env.DPM_PULSO_PUBLICO ?? "http://localhost:8787";  // por dónde lo alcanza el navegador de la persona
 const COMPROBACION_URL = process.env.DPM_COMPROBACION_URL ?? `https://sistema:8443/dpm/comprobacion/${DATO}`;
 const LLAVE_ARCHIVO = process.env.DPM_LLAVE_ARCHIVO ?? "/del-sistema/llave";
+const REGISTRO_ARCHIVO = process.env.DPM_REGISTRO_ARCHIVO ?? "/registro/refrescos.txt";
 const CERT = process.env.DPM_CERT ?? "/del-sistema/sistema.crt", CERT_LLAVE = process.env.DPM_CERT_LLAVE ?? "/del-sistema/sistema.key";
 const PUERTO = Number(process.env.PUERTO ?? 8080), PUERTO_HTTPS = Number(process.env.PUERTO_HTTPS ?? 8443);
 
@@ -41,7 +42,36 @@ function leerFuente() {
 }
 
 // ---- el registro de refrescos del sistema: de aquí salen el reporte y la cara pública ----
-const registro = [];           // [{ instante: ms }], como lo espera ejemplos/comprobacion.mjs
+// Vive también en disco. Si el proceso se reinicia, la cara pública no puede olvidar lo que el sistema ya reportó: el pulso
+// compararía una hora de reportes contra unos minutos de memoria y diría, con razón, que no coincide (BITACORA.md, 2026-12-03).
+const RETENCION_MS = 2 * 60 * 60_000;
+const registro = cargarRegistro();   // [{ instante: ms }], como lo espera ejemplos/comprobacion.mjs
+let enDisco = true, agregadas = 0;
+
+function cargarRegistro() {
+  try {
+    const corte = Date.now() - RETENCION_MS;
+    const previos = fs.readFileSync(REGISTRO_ARCHIVO, "utf8").split("\n").map(Number).filter((t) => Number.isFinite(t) && t >= corte).map((instante) => ({ instante }));
+    if (previos.length) bitacora(`registro de refrescos recuperado del disco: ${previos.length} de las últimas dos horas`);
+    return previos;
+  } catch { return []; }   // primer arranque: todavía no hay registro
+}
+
+/** Anota un refresco en el registro, en memoria y en disco. Cada 1,500 líneas el archivo se reescribe solo con lo retenido. */
+function anotar(instante) {
+  registro.push({ instante });
+  while (registro.length && registro[0].instante < instante - RETENCION_MS) registro.shift();
+  if (!enDisco) return;
+  try {
+    if (++agregadas >= 1500) {
+      fs.writeFileSync(`${REGISTRO_ARCHIVO}.nuevo`, registro.map((r) => r.instante).join("\n") + "\n");
+      fs.renameSync(`${REGISTRO_ARCHIVO}.nuevo`, REGISTRO_ARCHIVO); agregadas = 0;
+    } else fs.appendFileSync(REGISTRO_ARCHIVO, `${instante}\n`);
+  } catch (e) {
+    enDisco = false;
+    bitacora("el registro de refrescos no se pudo guardar en disco y sigue solo en memoria; tras un reinicio la cara pública no coincidirá:", String(e).slice(0, 120));
+  }
+}
 let lectura = null;            // la última lectura entregada a las personas
 let anterior = "";
 let ultimoEnvio = null;        // { instante, estado } del último reporte al pulso
@@ -83,8 +113,7 @@ function refrescar(acumulador) {
   const nuevas = firma === anterior ? 0 : 1;   // un refresco que no trajo nada reporta 0 y sigue siendo refresco (PULSO.md §4)
   anterior = firma;
   lectura = { ...l, leido: new Date(ahora).toISOString() };
-  registro.push({ instante: ahora });
-  while (registro.length && registro[0].instante < ahora - 2 * 60 * 60_000) registro.shift();
+  anotar(ahora);
   acumulador.refresco(DATO, { observaciones: nuevas, ahora });
 }
 

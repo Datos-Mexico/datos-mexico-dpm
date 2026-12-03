@@ -1,0 +1,25 @@
+{
+    "sistema": "sistema-ejemplo",
+    "dato": "carga",
+    "url_comprobacion": "https://sistema:8443/dpm/comprobacion/carga",
+    "comprobaciones": [
+        {
+            "instante": "2026-12-03T22:20:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T22:19:55.547Z",
+            "refrescos_hora_vistos": 175,
+            "ultimo_reportado": "2026-12-03T22:18:55.467Z",
+            "refrescos_hora_reportados": 158,
+            "detalle": "último: visto 2026-12-03T22:19:55.547Z vs reportado 2026-12-03T22:18:55.467Z (60 s); última hora: vistos 175 vs reportados 158 (margen 35)"
+        },
+        {
+            "instante": "2026-12-03T22:10:00.000Z",
+            "resultado": "no-coincide",
+            "ultimo_refresco_visto": "2026-12-03T22:09:57.297Z",
+            "refrescos_hora_vistos": 55,
+            "ultimo_reportado": "2026-12-03T22:08:57.208Z",
+            "refrescos_hora_reportados": 43,
+            "detalle": "último: visto 2026-12-03T22:09:57.297Z vs reportado 2026-12-03T22:08:57.208Z (60 s); última hora: vistos 55 vs reportados 43 (margen 11)"
+        }
+    ]
+}
