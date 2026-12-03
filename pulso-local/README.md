@@ -121,6 +121,9 @@ pulso-local/
     alta.mjs                 registra el sistema y recibe su llave (una vez por arranque)
     sistema.mjs              el sistema de ejemplo: refresca, reporta y se deja comprobar
     tablero.mjs, tablero.html la página que lee el pulso desde el navegador
+  verificacion/
+    comprueba.mjs            comprueba el arranque y espera una clase, sin acelerar nada
+    2026-12-03.md            la corrida de verificación, con los registros del pulso
 ```
 
 El sistema de ejemplo no trae su propia implementación del reporte: usa
@@ -169,5 +172,20 @@ commits, hay que empezar de cero (`docker compose down -v`).
 
 ## Verificación
 
+Con el pulso local arriba, una comprobación que no acelera nada y dice lo que ve:
+
+```bash
+node pulso-local/verificacion/comprueba.mjs                        # arranque: unos 12 minutos
+node pulso-local/verificacion/comprueba.mjs --clase DPM --plazo 68 # espera la hora del protocolo
+```
+
+La primera confirma que el pulso responde, que acepta el primer resumen del
+sistema y que lee por https su cara pública. Cada pull request que toca el
+pulso local la corre desde cero en dos máquinas limpias, Linux x86-64 y ARM64
+(`.github/workflows/pulso-local.yml`); con la etiqueta `corrida-completa`
+espera además la hora de historia, comprueba que aparece DPM, detiene el
+sistema y comprueba que la clase se cae sola.
+
 Lo que se comprobó al construir este pulso local, con sus instantes, está en
+[`verificacion/2026-12-03.md`](verificacion/2026-12-03.md) y en
 [`BITACORA.md`](../BITACORA.md).

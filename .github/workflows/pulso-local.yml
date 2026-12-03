@@ -1,0 +1,114 @@
+# El pulso local, levantado desde cero en máquinas limpias de dos arquitecturas (x86-64 y ARM64, Linux): comprueba que
+# `docker compose up --build` funciona fuera del equipo donde se escribió. Corre cuando un pull request toca el pulso local.
+#
+# Dos trabajos:
+# - Arranque (unos 15 minutos): el pulso responde, acepta el primer resumen por minuto del sistema de ejemplo y lee por
+#   https su cara pública. Corre siempre.
+# - Corrida completa (unos 80 minutos): además espera la hora que el protocolo exige para dar clase, comprueba que aparece
+#   DPM, detiene el sistema y comprueba que la clase se cae sola. Corre solo si el pull request lleva la etiqueta
+#   «corrida-completa» o si se lanza a mano con esa opción. No se acelera nada: es el reloj del protocolo.
+# Costo: cero (repositorio público).
+name: Pulso local
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - compose.yaml
+      - pulso-local/**
+      - ejemplos/**
+      - .github/workflows/pulso-local.yml
+  workflow_dispatch:
+    inputs:
+      completa:
+        description: Esperar la hora del protocolo y comprobar que la clase aparece y se cae sola (unos 80 minutos)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pulso-local-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arranque:
+    name: Arranque (${{ matrix.equipo.nombre }})
+    strategy:
+      fail-fast: false
+      matrix:
+        equipo:
+          - { nombre: x86-64, maquina: ubuntu-latest }
+          - { nombre: ARM64, maquina: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.equipo.maquina }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Qué máquina es
+        run: |
+          echo "arquitectura: $(uname -m) · núcleo: $(uname -r)"
+          docker version --format 'docker {{.Server.Version}} ({{.Server.Os}}/{{.Server.Arch}})'
+          docker compose version
+      - name: Levantar el pulso local
+        run: docker compose up --build -d
+      - name: Comprobar el arranque
+        run: node pulso-local/verificacion/comprueba.mjs
+      - name: Registros
+        if: always()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail 60
+      - name: Apagar
+        if: always()
+        run: docker compose down -v
+
+  corrida-completa:
+    name: Corrida completa (${{ matrix.equipo.nombre }})
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.completa) || contains(github.event.pull_request.labels.*.name, 'corrida-completa') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        equipo:
+          - { nombre: x86-64, maquina: ubuntu-latest }
+          - { nombre: ARM64, maquina: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.equipo.maquina }}
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Qué máquina es
+        run: |
+          echo "arquitectura: $(uname -m) · núcleo: $(uname -r)"
+          docker version --format 'docker {{.Server.Version}} ({{.Server.Os}}/{{.Server.Arch}})'
+          docker compose version
+      - name: Levantar el pulso local
+        run: docker compose up --build -d
+      - name: Comprobar el arranque
+        run: node pulso-local/verificacion/comprueba.mjs
+      - name: Esperar la clase DPM (la hora de historia que exige el protocolo)
+        run: node pulso-local/verificacion/comprueba.mjs --clase DPM --plazo 68
+      - name: Detener el sistema
+        run: |
+          docker compose stop sistema
+          date -u +"sistema detenido a las %H:%M:%S UTC"
+      - name: Esperar a que la clase se caiga sola
+        run: node pulso-local/verificacion/comprueba.mjs --clase fuera-de-clase --plazo 8
+      - name: Comprobaciones de cara pública de la corrida
+        if: always()
+        run: |
+          curl -s http://localhost:8787/dpm/v1/datos/sistema-ejemplo/carga/comprobaciones \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const c of JSON.parse(s).comprobaciones.reverse())console.log(c.instante.slice(11,16),c.resultado,"· vistos",c.refrescos_hora_vistos,"· reportados",c.refrescos_hora_reportados)})'
+      - name: Registros
+        if: always()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail 60
+      - name: Apagar
+        if: always()
+        run: docker compose down -v
