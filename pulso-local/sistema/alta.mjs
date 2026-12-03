@@ -24,7 +24,10 @@ if (!entrada.ok) { console.error("el administrador local no pudo entrar:", entra
 const admin = { "content-type": "application/json", authorization: `Bearer ${(await entrada.json()).access_token}` };
 
 let r = await fetch(`${API}/dpm/v1/sistemas`, { method: "POST", headers: admin, body: JSON.stringify({ sistema: SISTEMA, nombre: "Sistema de ejemplo del pulso local", operador: "quien levantó este pulso local", url: null, adhesion_declarada: fechaMx() }) });
-if (r.status === 409) r = await fetch(`${API}/dpm/v1/sistemas/${SISTEMA}/llave`, { method: "POST", headers: admin });
+const yaExistia = r.status === 409;
+if (yaExistia) r = await fetch(`${API}/dpm/v1/sistemas/${SISTEMA}/llave`, { method: "POST", headers: admin });
 if (r.status !== 201) { console.error("no se pudo emitir la llave:", r.status, await r.text()); process.exit(1); }
 fs.writeFileSync(LLAVE_ARCHIVO, (await r.json()).llave + "\n", { mode: 0o600 });
-console.log(`sistema ${SISTEMA} registrado con adhesión declarada; su llave de reporte quedó en ${LLAVE_ARCHIVO}`);
+console.log(yaExistia
+  ? `el sistema ${SISTEMA} ya estaba registrado: se emitió una llave nueva, que invalida la anterior, y quedó en ${LLAVE_ARCHIVO}`
+  : `sistema ${SISTEMA} registrado con adhesión declarada; su llave de reporte quedó en ${LLAVE_ARCHIVO}`);

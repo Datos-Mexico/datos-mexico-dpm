@@ -60,7 +60,7 @@ Con el dato ya en DPM:
 docker compose stop sistema     # el sistema deja de refrescar y de reportar
 ```
 
-Entre seis y siete minutos después el tablero dice **fuera de clase**, con el
+Entre cinco y seis minutos después el tablero dice **fuera de clase**, con el
 peor intervalo `W` ya por encima de 60 segundos, y el historial de clases gana
 una fila que nadie escribió a mano. El retraso es el de siempre: el pulso
 evalúa el minuto `T = ahora − 5 minutos`.
