@@ -1,0 +1,133 @@
+{
+    "sistema": "sistema-ejemplo",
+    "dato": "carga",
+    "url_comprobacion": "https://sistema:8443/dpm/comprobacion/carga",
+    "comprobaciones": [
+        {
+            "instante": "2026-12-03T22:00:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T21:59:59.220Z",
+            "refrescos_hora_vistos": 719,
+            "ultimo_reportado": "2026-12-03T21:58:59.100Z",
+            "refrescos_hora_reportados": 707,
+            "detalle": "último: visto 2026-12-03T21:59:59.220Z vs reportado 2026-12-03T21:58:59.100Z (60 s); última hora: vistos 719 vs reportados 707 (margen 144)"
+        },
+        {
+            "instante": "2026-12-03T21:50:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T21:49:58.108Z",
+            "refrescos_hora_vistos": 626,
+            "ultimo_reportado": "2026-12-03T21:48:57.997Z",
+            "refrescos_hora_reportados": 626,
+            "detalle": "último: visto 2026-12-03T21:49:58.108Z vs reportado 2026-12-03T21:48:57.997Z (60 s); última hora: vistos 626 vs reportados 626 (margen 126)"
+        },
+        {
+            "instante": "2026-12-03T21:40:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T21:39:56.855Z",
+            "refrescos_hora_vistos": 506,
+            "ultimo_reportado": "2026-12-03T21:38:56.761Z",
+            "refrescos_hora_reportados": 626,
+            "detalle": "último: visto 2026-12-03T21:39:56.855Z vs reportado 2026-12-03T21:38:56.761Z (60 s); última hora: vistos 506 vs reportados 626 (margen 126)"
+        },
+        {
+            "instante": "2026-12-03T21:30:00.000Z",
+            "resultado": "no-coincide",
+            "ultimo_refresco_visto": "2026-12-03T21:29:55.690Z",
+            "refrescos_hora_vistos": 386,
+            "ultimo_reportado": "2026-12-03T21:28:55.558Z",
+            "refrescos_hora_reportados": 625,
+            "detalle": "último: visto 2026-12-03T21:29:55.690Z vs reportado 2026-12-03T21:28:55.558Z (60 s); última hora: vistos 386 vs reportados 625 (margen 125)"
+        },
+        {
+            "instante": "2026-12-03T21:20:00.000Z",
+            "resultado": "no-coincide",
+            "ultimo_refresco_visto": "2026-12-03T21:19:59.773Z",
+            "refrescos_hora_vistos": 267,
+            "ultimo_reportado": "2026-12-03T21:18:59.698Z",
+            "refrescos_hora_reportados": 626,
+            "detalle": "último: visto 2026-12-03T21:19:59.773Z vs reportado 2026-12-03T21:18:59.698Z (60 s); última hora: vistos 267 vs reportados 626 (margen 126)"
+        },
+        {
+            "instante": "2026-12-03T21:10:00.000Z",
+            "resultado": "no-coincide",
+            "ultimo_refresco_visto": "2026-12-03T21:09:58.878Z",
+            "refrescos_hora_vistos": 147,
+            "ultimo_reportado": "2026-12-03T21:08:58.793Z",
+            "refrescos_hora_reportados": 626,
+            "detalle": "último: visto 2026-12-03T21:09:58.878Z vs reportado 2026-12-03T21:08:58.793Z (60 s); última hora: vistos 147 vs reportados 626 (margen 126)"
+        },
+        {
+            "instante": "2026-12-03T21:00:00.000Z",
+            "resultado": "no-coincide",
+            "ultimo_refresco_visto": "2026-12-03T20:59:58.154Z",
+            "refrescos_hora_vistos": 27,
+            "ultimo_reportado": "2026-12-03T20:58:58.072Z",
+            "refrescos_hora_reportados": 626,
+            "detalle": "último: visto 2026-12-03T20:59:58.154Z vs reportado 2026-12-03T20:58:58.072Z (60 s); última hora: vistos 27 vs reportados 626 (margen 126)"
+        },
+        {
+            "instante": "2026-12-03T20:50:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T20:49:56.275Z",
+            "refrescos_hora_vistos": 718,
+            "ultimo_reportado": "2026-12-03T20:48:56.179Z",
+            "refrescos_hora_reportados": 706,
+            "detalle": "último: visto 2026-12-03T20:49:56.275Z vs reportado 2026-12-03T20:48:56.179Z (60 s); última hora: vistos 718 vs reportados 706 (margen 144)"
+        },
+        {
+            "instante": "2026-12-03T20:40:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T20:39:55.184Z",
+            "refrescos_hora_vistos": 648,
+            "ultimo_reportado": "2026-12-03T20:38:55.058Z",
+            "refrescos_hora_reportados": 636,
+            "detalle": "último: visto 2026-12-03T20:39:55.184Z vs reportado 2026-12-03T20:38:55.058Z (60 s); última hora: vistos 648 vs reportados 636 (margen 130)"
+        },
+        {
+            "instante": "2026-12-03T20:30:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T20:29:59.002Z",
+            "refrescos_hora_vistos": 529,
+            "ultimo_reportado": "2026-12-03T20:28:58.896Z",
+            "refrescos_hora_reportados": 517,
+            "detalle": "último: visto 2026-12-03T20:29:59.002Z vs reportado 2026-12-03T20:28:58.896Z (60 s); última hora: vistos 529 vs reportados 517 (margen 106)"
+        },
+        {
+            "instante": "2026-12-03T20:20:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T20:19:57.858Z",
+            "refrescos_hora_vistos": 409,
+            "ultimo_reportado": "2026-12-03T20:18:57.754Z",
+            "refrescos_hora_reportados": 397,
+            "detalle": "último: visto 2026-12-03T20:19:57.858Z vs reportado 2026-12-03T20:18:57.754Z (60 s); última hora: vistos 409 vs reportados 397 (margen 82)"
+        },
+        {
+            "instante": "2026-12-03T20:10:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T20:09:56.928Z",
+            "refrescos_hora_vistos": 289,
+            "ultimo_reportado": "2026-12-03T20:08:56.832Z",
+            "refrescos_hora_reportados": 277,
+            "detalle": "último: visto 2026-12-03T20:09:56.928Z vs reportado 2026-12-03T20:08:56.832Z (60 s); última hora: vistos 289 vs reportados 277 (margen 58)"
+        },
+        {
+            "instante": "2026-12-03T20:00:00.000Z",
+            "resultado": "coincide",
+            "ultimo_refresco_visto": "2026-12-03T19:59:56.120Z",
+            "refrescos_hora_vistos": 169,
+            "ultimo_reportado": "2026-12-03T19:58:56.029Z",
+            "refrescos_hora_reportados": 157,
+            "detalle": "último: visto 2026-12-03T19:59:56.120Z vs reportado 2026-12-03T19:58:56.029Z (60 s); última hora: vistos 169 vs reportados 157 (margen 34)"
+        },
+        {
+            "instante": "2026-12-03T19:50:00.000Z",
+            "resultado": "no-coincide",
+            "ultimo_refresco_visto": "2026-12-03T19:49:59.768Z",
+            "refrescos_hora_vistos": 50,
+            "ultimo_reportado": "2026-12-03T19:48:59.694Z",
+            "refrescos_hora_reportados": 38,
+            "detalle": "último: visto 2026-12-03T19:49:59.768Z vs reportado 2026-12-03T19:48:59.694Z (60 s); última hora: vistos 50 vs reportados 38 (margen 10)"
+        }
+    ]
+}

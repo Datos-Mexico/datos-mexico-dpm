@@ -17,8 +17,8 @@ sistema, y no aparecen en esta tabla.
 
 | Sistema | Operador | Adhesión | Estado | Datos en clase (DPM · DPS · DPMS) | Modo | Usuarios diarios | Ficha |
 |---|---|---|---|---|---|---|---|
-| Datos México · datosmexico.org y api.datosmexico.org | Observatorio Datos México | 2026-10-31 | verificada (desde el 2026-11-07, según el pulso) | `clima-entrega` (entrega en vivo del clima a las páginas abiertas, desde el 2026-11-09): su clase la fija el pulso con la peor latencia medida (*por medir*). Fuera de clase por su fuente: `clima-estaciones` (medición oficial del SMN, cada hora), `clima-capitales` (pronóstico de modelo, 15 min) y `sismos-ssn` (canal del SSN, horas) | custodiado | sin conteo aún | [ficha](fichas/datos-mexico.md) |
-| ReparaCDMX · reparacdmx.com | David Fernando Ávila Díaz | 2026-10-31 | declarada | ninguno confirmado · candidatos: bandeja de mensajes y conversación (WebSocket y consulta cada 15 a 20 s), despacho y ofertas (20 a 30 s), reportes de servicio (60 s); fuentes por evento (regla en 0.3), REPORTA AL PULSO desde 2026-10-31 (*por medir*) | custodiado | contable desde 2026-06-09; se reporta a diario desde 2026-11-01 | [ficha](fichas/reparacdmx.md) |
+| Datos México · datosmexico.org y api.datosmexico.org | Observatorio Datos México | 2026-10-31 | verificada (desde el 2026-11-07, según el pulso) | `clima-entrega` (entrega en vivo del clima a las páginas abiertas, desde el 2026-11-09): su clase la fija el pulso con la peor latencia medida; DPM en la lectura del 2026-12-03 a las 19:50 UTC. Fuera de clase por su fuente: `clima-estaciones` (medición oficial del SMN, cada hora), `clima-capitales` (pronóstico de modelo, 15 min) y `sismos-ssn` (canal del SSN, horas) | custodiado | sin conteo aún | [ficha](fichas/datos-mexico.md) |
+| ReparaCDMX · reparacdmx.com | David Fernando Ávila Díaz | 2026-10-31 | verificada (desde el 2026-11-07, según el pulso) | `bandeja` (bandeja de mensajes), en DPM en la lectura del pulso del 2026-12-03 a las 19:50 UTC. A esa hora, fuera de clase: `chat-app`, `conversacion`, `ofertas`, `reportes` y `respuesta-cliente`; sin ventana: `despacho`. Fuentes por evento (regla en 0.3); reporta al pulso desde el 2026-10-31 | custodiado | contable desde 2026-06-09; se reporta a diario desde 2026-11-01 | [ficha](fichas/reparacdmx.md) |
 | INDEPAR · indeparmx.org | David Fernando Ávila Díaz | 2026-10-31 | declarada | ninguno: todos los datos son mensuales o anuales y se regeneran a mano; cada publicación se reporta como ingesta (PR #328) | custodiado | analítica agregada desde 2026-10-06; sin reporte al pulso | [ficha](fichas/indepar.md) |
 | BPM Stream · bpm-stream.com | David Fernando Ávila Díaz | 2026-10-31 | declarada | ninguno: agenda semanal por acción programada (cada corrida buena se reporta como ingesta desde el 31-oct); DJs y escena manuales | custodiado | sin mecanismo; el sitio declara no rastrear | [ficha](fichas/bpm-stream.md) |
 
@@ -26,9 +26,10 @@ sistema, y no aparecen en esta tabla.
 
 | | Cifra |
 |---|---|
-| Sistemas con adhesión declarada | 4 |
-| Sistemas con adhesión verificada | 0 |
-| Datos con clase confirmada por el pulso | 0 |
-| Cifras públicas disponibles (caudal, usuarios DPM diarios) | ninguna hasta que exista el pulso |
+| Sistemas adheridos | 4 |
+| Con adhesión verificada | 2 (Datos México y ReparaCDMX, desde el 2026-11-07) |
+| Con adhesión declarada | 2 (INDEPAR y BPM Stream) |
+| Datos con clase confirmada por el pulso | 2 en la lectura del 2026-12-03 a las 19:50 UTC (`datos-mexico/clima-entrega` y `reparacdmx/bandeja`, ambos DPM); la clase cambia sola, minuto a minuto |
+| Cifras públicas (caudal, usuarios DPM diarios) | las enuncia el pulso, en `/estado` |
 
 Este resumen se actualiza a mano; la cifra viva está en [api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado).

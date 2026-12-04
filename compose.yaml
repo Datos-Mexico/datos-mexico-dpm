@@ -1,0 +1,70 @@
+# El pulso del Protocolo DPM en tu máquina, con un sistema de ejemplo que le reporta.
+#
+#   docker compose up --build
+#   tablero   http://localhost:8088
+#   pulso     http://localhost:8787/dpm/v1/estado   ·   documentación: http://localhost:8787/docs
+#   sistema   http://localhost:8080/carga.json
+#
+# Qué es cada pieza, qué es idéntico a producción y qué no: pulso-local/README.md.
+# Si un puerto ya está ocupado: PULSO_PUERTO=18787 SISTEMA_PUERTO=18080 TABLERO_PUERTO=18088 docker compose up --build
+name: pulso-dpm-local
+
+x-comun: &comun
+  build: { context: ., dockerfile: pulso-local/sistema/Dockerfile }
+  image: pulso-dpm-local/sistema
+
+services:
+  # Una vez: la autoridad local y el certificado con que el sistema sirve su cara pública por https.
+  certificados:
+    <<: *comun
+    command: ["sh", "certificados.sh"]
+    volumes: ["autoridad:/autoridad", "del-sistema:/del-sistema"]
+    restart: "no"
+
+  # El pulso: el worker de producción de la API del Observatorio, fijado por commit (pulso-local/pulso/Dockerfile).
+  pulso:
+    build: { context: pulso-local/pulso }
+    image: pulso-dpm-local/pulso
+    depends_on:
+      certificados: { condition: service_completed_successfully }
+    volumes: ["estado:/estado", "del-pulso:/del-pulso", "autoridad:/autoridad:ro"]
+    ports: ["127.0.0.1:${PULSO_PUERTO:-8787}:8787"]
+    restart: unless-stopped
+
+  # Una vez por arranque: el Observatorio (aquí, el administrador local) registra el sistema y emite su llave de reporte.
+  alta:
+    <<: *comun
+    command: ["node", "alta.mjs"]
+    depends_on:
+      pulso: { condition: service_healthy }
+    volumes: ["del-pulso:/del-pulso:ro", "del-sistema:/del-sistema"]
+    restart: "no"
+
+  # El sistema de ejemplo: refresca un dato real cada 5 segundos, reporta cada minuto y publica su comprobación.
+  sistema:
+    <<: *comun
+    command: ["node", "sistema.mjs"]
+    depends_on:
+      alta: { condition: service_completed_successfully }
+    environment:
+      DPM_PULSO_PUBLICO: "http://localhost:${PULSO_PUERTO:-8787}"
+    volumes: ["del-sistema:/del-sistema:ro", "registro:/registro"]
+    ports: ["127.0.0.1:${SISTEMA_PUERTO:-8080}:8080"]
+    restart: unless-stopped
+
+  # El tablero: la página que una persona abre para ver la clase que el pulso le da al dato.
+  tablero:
+    <<: *comun
+    command: ["node", "tablero.mjs"]
+    environment:
+      DPM_PULSO_PUBLICO: "http://localhost:${PULSO_PUERTO:-8787}"
+      DPM_SISTEMA_PUBLICO: "http://localhost:${SISTEMA_PUERTO:-8080}"
+    ports: ["127.0.0.1:${TABLERO_PUERTO:-8088}:8088"]
+    restart: unless-stopped
+
+volumes:
+  estado: {}        # la base local del pulso: reportes, clases, comprobaciones (persiste entre arranques)
+  del-pulso: {}     # secretos del pulso: su SECRET_KEY y la contraseña del administrador local
+  del-sistema: {}   # secretos del sistema: su llave de reporte y el certificado de su cara pública
+  autoridad: {}     # el certificado público de la autoridad local
+  registro: {}      # el registro de refrescos del sistema: de él sale su cara pública, también tras un reinicio

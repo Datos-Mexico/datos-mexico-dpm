@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso local · Protocolo DPM</title>
+<style>
+  :root { --fondo: #f6f5f1; --papel: #ffffff; --tinta: #16181d; --tinta-2: #5b6170; --linea: #dedbd2; --en-clase: #0b6b4f; --fuera: #9a3412; --espera: #6b6f7b; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --fondo: #0e1014; --papel: #171a21; --tinta: #eceef3; --tinta-2: #9aa1b2; --linea: #2a2f3a; --en-clase: #4fd1a5; --fuera: #f59e6b; --espera: #9aa1b2; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; }
+  header p { margin: 4px 0 0; color: var(--tinta-2); max-width: 70ch; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  h2 { margin: 0 0 10px; font: 600 12px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 20px; }
+  section { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  .ancha { grid-column: 1 / -1; }
+  .clase { font: 700 36px/1.05 var(--mono); letter-spacing: -.02em; }
+  .clase.en { color: var(--en-clase); } .clase.fuera { color: var(--fuera); } .clase.espera { color: var(--espera); }
+  .nota { color: var(--tinta-2); font-size: 14px; margin: 6px 0 0; }
+  dl { margin: 12px 0 0; font-size: 14px; }
+  dt { color: var(--tinta-2); font-size: 12px; margin-top: 9px; } dd { margin: 1px 0 0; font-family: var(--mono); overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { color: var(--tinta-2); font-weight: 500; } td { font-family: var(--mono); overflow-wrap: anywhere; }
+  .desliza { overflow-x: auto; }
+  .aviso { border-left: 3px solid var(--fuera); padding-left: 10px; }
+  footer { margin-top: 22px; color: var(--tinta-2); font-size: 14px; max-width: 80ch; }
+  a { color: inherit; }
+  code { font-family: var(--mono); font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pulso local · Protocolo DPM <span id="version"></span></h1>
+    <p>Este pulso corre en tu máquina con el mismo código que el de producción. Juzga a un solo sistema, el de ejemplo, y no produce cifras públicas: las del protocolo salen únicamente de <a href="https://api.datosmexico.org/dpm/v1/estado">api.datosmexico.org/dpm/v1/estado</a>.</p>
+  </header>
+
+  <div class="rejilla">
+    <section>
+      <h2>Clase del dato, según el pulso</h2>
+      <div class="clase espera" id="clase">…</div>
+      <p class="nota" id="clase-nota"></p>
+      <dl>
+        <dt>Dato</dt><dd id="dato-nombre">…</dd>
+        <dt>Peor intervalo (W)</dt><dd id="w">…</dd>
+        <dt>Ventana medida</dt><dd id="ventana">…</dd>
+        <dt>Evaluado al cierre de</dt><dd id="evaluado">…</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Los tres relojes</h2>
+      <dl>
+        <dt>De la fuente</dt><dd id="r-fuente">…</dd>
+        <dt>Del refresco</dt><dd id="r-refresco">…</dd>
+        <dt>De la verificación</dt><dd id="r-verificacion">…</dd>
+        <dt>Fuente</dt><dd id="fuente">…</dd>
+        <dt>Modo y vía</dt><dd id="modo">…</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Lo que entrega el sistema</h2>
+      <div id="lectura" class="nota">…</div>
+      <dl>
+        <dt>Leído</dt><dd id="leido">…</dd>
+        <dt>Último reporte al pulso</dt><dd id="envio">…</dd>
+        <dt>Adhesión</dt><dd id="adhesion">…</dd>
+        <dt>Último reporte recibido</dt><dd id="recibido">…</dd>
+      </dl>
+    </section>
+
+    <section class="ancha">
+      <h2>Comprobación de cara pública (cada diez minutos)</h2>
+      <div class="desliza"><table><thead><tr><th>Instante</th><th>Resultado</th><th>Lo que el pulso vio</th></tr></thead><tbody id="comprobaciones"><tr><td colspan="3">…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="ancha">
+      <h2>Historial de clases (no se edita)</h2>
+      <div class="desliza"><table><thead><tr><th>Desde</th><th>Clase</th><th>W</th></tr></thead><tbody id="historial"><tr><td colspan="3">…</td></tr></tbody></table></div>
+    </section>
+  </div>
+
+  <footer>
+    <p><strong>Qué verás, y cuándo.</strong> Al arrancar, la clase dice «sin ventana»: el pulso no clasifica un dato con menos de 60 minutos de historia. Pasada la hora, si ningún hueco entre refrescos superó los 60 segundos y la comprobación coincide, aparece <strong>DPM</strong>. Si detienes el sistema (<code>docker compose stop sistema</code>), la clase se cae sola en cuanto la ventana registra el hueco, y vuelve sola una hora después de que el sistema regrese.</p>
+    <p>Esta página consulta al pulso cada 10 segundos. El pulso evalúa una vez por minuto y publica la clase con cinco minutos de retraso, que es el plazo de puntualidad de los reportes (<code>PULSO.md</code> §7). Todas las horas están en UTC. <span id="leida"></span></p>
+  </footer>
+</main>
+
+<script>
+const PULSO = "__PULSO__", SISTEMA_URL = "__SISTEMA_URL__", SISTEMA = "__SISTEMA__", DATO = "__DATO__";
+const $ = (id) => document.getElementById(id);
+const texto = (id, v) => { $(id).textContent = v; };
+const hora = (iso) => (iso ? iso.replace("T", " ").replace(/\.\d+Z$/, " UTC").replace(/Z$/, " UTC") : "—");
+const duracion = (ms) => (ms === null || ms === undefined ? "—" : ms < 1000 ? `${ms} ms` : ms < 120000 ? `${(ms / 1000).toFixed(ms < 10000 ? 2 : 1)} s` : `${(ms / 60000).toFixed(1)} min`);
+const haceCuanto = (iso) => { if (!iso) return ""; const s = Math.round((Date.now() - Date.parse(iso)) / 1000); return s < 90 ? `hace ${s} s` : `hace ${Math.round(s / 60)} min`; };
+const NOMBRE = { DPM: "DPM", DPS: "DPS", DPMS: "DPMS", "fuera-de-clase": "fuera de clase", "sin-ventana": "sin ventana" };
+const fila = (celdas) => { const tr = document.createElement("tr"); for (const c of celdas) { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); } return tr; };
+const leer = (url) => fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
+
+async function pintarPulso() {
+  const base = `${PULSO}/dpm/v1`;
+  const [estado, dato, historial, comprobaciones, sistema] = await Promise.all([
+    leer(`${base}/estado`), leer(`${base}/datos/${SISTEMA}/${DATO}`), leer(`${base}/datos/${SISTEMA}/${DATO}/historial`),
+    leer(`${base}/datos/${SISTEMA}/${DATO}/comprobaciones`), leer(`${base}/sistemas/${SISTEMA}`),
+  ]);
+  texto("version", estado.protocolo.version);
+  const c = $("clase"); c.textContent = NOMBRE[dato.clase] ?? dato.clase;
+  c.className = "clase " + (["DPM", "DPS", "DPMS"].includes(dato.clase) ? "en" : dato.clase === "sin-ventana" ? "espera" : "fuera");
+  texto("clase-nota", dato.clase === "sin-ventana" ? "Aún no es clasificable: hace falta un reporte puntual anterior al inicio de la ventana de 60 minutos." : dato.clase_desde ? `Desde ${hora(dato.clase_desde)} (${haceCuanto(dato.clase_desde)}).` : "");
+  texto("dato-nombre", dato.nombre);
+  texto("w", duracion(dato.relojes.refresco_peor_intervalo_ms));
+  texto("ventana", dato.ventana ? `${hora(dato.ventana.desde)} → ${hora(dato.ventana.hasta)}${dato.ventana.vigente ? "" : " (no vigente)"}` : "—");
+  texto("evaluado", hora(dato.instante_evaluado));
+  texto("r-fuente", `${duracion(dato.relojes.fuente_ms)} (${dato.fuente_tipo === "evento" ? "latencia declarada" : "periodo de publicación"})`);
+  texto("r-refresco", dato.relojes.refresco_peor_intervalo_ms === null ? "sin medir todavía" : `peor intervalo de la ventana: ${duracion(dato.relojes.refresco_peor_intervalo_ms)}`);
+  texto("r-verificacion", dato.relojes.verificacion ? hora(dato.relojes.verificacion) : "no aplica: dato servido, no custodiado");
+  texto("fuente", dato.fuente);
+  texto("modo", `${dato.modo}, por ${dato.via}`);
+  texto("adhesion", `${sistema.estado} (desde ${sistema.adhesion_declarada})`);
+  texto("recibido", sistema.ultimo_reporte ? `${hora(sistema.ultimo_reporte)} · ${haceCuanto(sistema.ultimo_reporte)}` : "ninguno todavía");
+  const tc = $("comprobaciones"); tc.replaceChildren();
+  const lista = comprobaciones.comprobaciones ?? [];
+  if (!lista.length) tc.appendChild(fila(["—", "todavía ninguna", "el pulso consulta la dirección de comprobación en los minutos 00, 10, 20, 30, 40 y 50"]));
+  for (const x of lista.slice(0, 8)) tc.appendChild(fila([hora(x.instante), x.resultado, x.detalle ?? ""]));
+  const th = $("historial"); th.replaceChildren();
+  if (!historial.clases.length) th.appendChild(fila(["—", "sin cambios todavía", "la clase inicial de todo dato es «sin ventana»"]));
+  for (const k of [...historial.clases].reverse().slice(0, 12)) th.appendChild(fila([hora(k.desde), NOMBRE[k.clase] ?? k.clase, duracion(k.w_ms)]));
+}
+
+async function pintarSistema() {
+  try {
+    const s = await leer(`${SISTEMA_URL}/${DATO}.json`);
+    const l = s.lectura;
+    $("lectura").className = "nota";
+    texto("lectura", l ? `Carga promedio de la máquina: ${l.uno} (1 min) · ${l.cinco} (5 min) · ${l.quince} (15 min)` : "El sistema aún no ha leído la fuente.");
+    texto("leido", l ? `${hora(l.leido)} · ${haceCuanto(l.leido)}` : "—");
+    texto("envio", s.ultimo_reporte_al_pulso ? `${hora(s.ultimo_reporte_al_pulso.instante)} → HTTP ${s.ultimo_reporte_al_pulso.estado}` : "ninguno todavía (se manda al cerrar cada minuto)");
+  } catch (e) {
+    $("lectura").className = "nota aviso";
+    texto("lectura", "El sistema no responde: dejó de refrescar y de reportar. La clase se caerá sola.");
+  }
+}
+
+async function ciclo() {
+  await pintarSistema();
+  try { await pintarPulso(); texto("leida", `Última lectura del pulso: ${hora(new Date().toISOString())}.`); }
+  catch (e) { texto("leida", `No se pudo leer el pulso en ${PULSO} (${e.message}).`); }
+}
+ciclo(); setInterval(ciclo, 10000);
+</script>
+</body>
+</html>
