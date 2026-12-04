@@ -60,10 +60,11 @@ Con el dato ya en DPM:
 docker compose stop sistema     # el sistema deja de refrescar y de reportar
 ```
 
-Entre cinco y seis minutos después el tablero dice **fuera de clase**, con el
-peor intervalo `W` ya por encima de 60 segundos, y el historial de clases gana
-una fila que nadie escribió a mano. El retraso es el de siempre: el pulso
-evalúa el minuto `T = ahora − 5 minutos`.
+Unos cinco minutos después el tablero dice **fuera de clase**, con el peor
+intervalo `W` ya por encima de 60 segundos, y el historial de clases gana una
+fila que nadie escribió a mano. En las tres corridas medidas tardó entre 4
+minutos 59 segundos y 5 minutos 29 segundos; puede acercarse a seis. El retraso
+es el de siempre: el pulso evalúa el minuto `T = ahora − 5 minutos`.
 
 ```bash
 docker compose start sistema    # vuelve a refrescar y a reportar, con la misma llave
@@ -188,4 +189,6 @@ sistema y comprueba que la clase se cae sola.
 
 Lo que se comprobó al construir este pulso local, con sus instantes, está en
 [`verificacion/2026-12-03.md`](verificacion/2026-12-03.md) y en
-[`BITACORA.md`](../BITACORA.md).
+[`BITACORA.md`](../BITACORA.md): tres corridas, la última en máquinas limpias
+de las dos arquitecturas. No se ha probado con Podman, ni en Windows, ni en una
+Mac con procesador Intel.

@@ -52,8 +52,8 @@ docker compose up --build
 
 Levanta el pulso (el mismo código que corre en `api.datosmexico.org`, fijado
 por commit), un sistema de ejemplo que le reporta un dato real cada minuto y un
-tablero en <http://localhost:8088>. La clase del dato aparece a los 65 minutos,
-porque la ventana de observación es de una hora; al detener el sistema
+tablero en <http://localhost:8088>. La clase del dato aparece entre 65 y 66 minutos
+después, porque la ventana de observación es de una hora; al detener el sistema
 (`docker compose stop sistema`) la clase se cae sola. Si un puerto está
 ocupado, qué es idéntico a producción y qué no, y cómo apagarlo:
 [`pulso-local/README.md`](pulso-local/README.md).
