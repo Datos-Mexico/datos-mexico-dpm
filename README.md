@@ -2,8 +2,8 @@
 
 [![Sitio: datosmexico.org](https://img.shields.io/badge/sitio-datosmexico.org-111111)](https://datosmexico.org)
 [![Licencia: CC BY 4.0](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
-[![Protocolo: 0.1.0](https://img.shields.io/badge/protocolo-0.6.0-blue)](CHANGELOG.md)
-[![Sistemas adheridos: 4 declarados · 0 verificados](https://img.shields.io/badge/sistemas%20adheridos-4%20declarados%20%C2%B7%200%20verificados-lightgrey)](REGISTRO.md)
+[![Protocolo: 0.6.0](https://img.shields.io/badge/protocolo-0.6.0-blue)](CHANGELOG.md)
+[![Sistemas adheridos: 2 verificados · 2 declarados](https://img.shields.io/badge/sistemas%20adheridos-2%20verificados%20%C2%B7%202%20declarados-lightgrey)](REGISTRO.md)
 
 Sede del **Protocolo DPM · Datos Por Minuto** del Observatorio Datos México:
 el régimen bajo el cual un sistema declara, mide y presume la frescura de los
@@ -35,17 +35,43 @@ de cumplirse.
 - **[Auditorías](auditorias/)** — la 001, a ReparaCDMX, del 1 de noviembre de 2026; la 002, al clima oficial de Datos México, del 10 de noviembre de 2026.
 - **Vigilancia** — `tools/vigilancia.mjs` corre cada diez minutos desde GitHub Actions y
   abre un issue «vigilancia» si el pulso deja de evaluar.
+- **[Pulso local](pulso-local/)** — el pulso en tu máquina, con Docker: el mismo
+  código de producción, un sistema de ejemplo que le reporta y un tablero.
 - **[Changelog](CHANGELOG.md)** — todas las versiones del protocolo, con fecha
   y motivo.
+- **[Bitácora](BITACORA.md)** — qué se hizo, cuándo, con qué evidencia y qué
+  costó trabajo.
+
+## Córrelo en tu máquina
+
+Con Docker y Compose, desde la raíz de este repositorio:
+
+```bash
+docker compose up --build
+```
+
+Levanta el pulso (el mismo código que corre en `api.datosmexico.org`, fijado
+por commit), un sistema de ejemplo que le reporta un dato real cada minuto y un
+tablero en <http://localhost:8088>. La clase del dato aparece entre 65 y 66 minutos
+después, porque la ventana de observación es de una hora; al detener el sistema
+(`docker compose stop sistema`) la clase se cae sola. Si un puerto está
+ocupado, qué es idéntico a producción y qué no, y cómo apagarlo:
+[`pulso-local/README.md`](pulso-local/README.md).
 
 ## Estado
 
-Versión 0.6.0, del 11 de noviembre de 2026 (el protocolo se formalizó el 31 de octubre). Cuatro sistemas con
-adhesión declarada y ninguno verificado. El pulso está en producción en la API del
-Observatorio ([api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado),
-documentación en [api.datosmexico.org/docs](https://api.datosmexico.org/docs), etiqueta `dpm`)
-desde el 31 de octubre de 2026 y evalúa cada minuto. Ningún sistema reporta aún; hasta que
-alguno lo haga, el protocolo no enuncia ninguna cifra en público, por regla propia.
+Versión 0.6.0, del 11 de noviembre de 2026 (el protocolo se formalizó el 31 de
+octubre). El pulso está en producción en la API del Observatorio
+([api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado),
+documentación en [api.datosmexico.org/docs](https://api.datosmexico.org/docs),
+etiqueta `dpm`) desde el 31 de octubre de 2026 y evalúa cada minuto.
+
+Cuatro sistemas adheridos. Dos con adhesión **verificada** desde el 7 de
+noviembre de 2026, Datos México y ReparaCDMX, que reportan cada día; dos con
+adhesión **declarada** que aún no reportan resúmenes por minuto, INDEPAR y BPM
+Stream. Es la lectura del pulso del 3 de diciembre de 2026 a las 19:50 UTC. Las
+clases cambian solas minuto a minuto y las cifras del protocolo (caudal y
+usuarios DPM diarios) solo las enuncia el pulso: están en `/estado`, no aquí.
 
 ## Relación con el Observatorio
 
@@ -57,5 +83,8 @@ del repositorio institucional. Donde parezcan divergir, mandan ellos.
 
 ## Licencia y citación
 
-Contenido bajo [CC BY 4.0](LICENSE). Formato de cita en
-[`CITATION.cff`](CITATION.cff); indica siempre la versión del protocolo.
+Contenido bajo [CC BY 4.0](LICENSE). El código de este repositorio (`ejemplos/`,
+`tools/`, `pulso-local/` y `compose.yaml`) se publica además bajo licencia MIT
+([`LICENSE-CODIGO`](LICENSE-CODIGO)), la misma del cliente de Python del
+Observatorio. Formato de cita en [`CITATION.cff`](CITATION.cff); indica siempre
+la versión del protocolo.

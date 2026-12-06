@@ -1,0 +1,50 @@
+{
+    "sistema": "sistema-ejemplo",
+    "dato": "carga",
+    "clases": [
+        {
+            "desde": "2026-12-03T20:46:00.000Z",
+            "clase": "DPM",
+            "w_ms": 5295,
+            "ventana_hasta": null
+        },
+        {
+            "desde": "2026-12-03T20:52:00.000Z",
+            "clase": "fuera-de-clase",
+            "w_ms": 63630,
+            "ventana_hasta": null
+        },
+        {
+            "desde": "2026-12-03T21:58:00.000Z",
+            "clase": "DPM",
+            "w_ms": 5035,
+            "ventana_hasta": null
+        }
+    ],
+    "catalogo": [
+        {
+            "desde": "2026-12-03T19:45:54.392Z",
+            "nombre": "Carga de la máquina donde corre este pulso local",
+            "fuente": "kernel de Linux (/proc/loadavg)",
+            "reloj_fuente_ms": 5010,
+            "fuente_tipo": "calendario",
+            "latencia_fuente_ms": null,
+            "via": "consulta",
+            "modo": "servido",
+            "ultima_verificacion": null,
+            "nota": null
+        },
+        {
+            "desde": "2026-12-03T20:57:47.968Z",
+            "nombre": "Carga de la máquina donde corre este pulso local",
+            "fuente": "kernel de Linux (/proc/loadavg)",
+            "reloj_fuente_ms": 5010,
+            "fuente_tipo": "calendario",
+            "latencia_fuente_ms": null,
+            "via": "consulta",
+            "modo": "servido",
+            "ultima_verificacion": null,
+            "nota": null
+        }
+    ]
+}
