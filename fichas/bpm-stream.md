@@ -36,7 +36,7 @@ El único declarado en el catálogo del pulso es la agenda (`agenda-eventos`).
 ## Reporte al pulso
 
 - **Cómo reporta el sistema cada refresco:** cada corrida buena que va a sus fuentes le avisa al pulso en el mismo minuto, con un resumen de un refresco del dato `agenda-eventos` (`PULSO.md` §4). Las observaciones del refresco son las fechas próximas que esa corrida confirmó en su fuente oficial; si no confirmó ninguna reporta cero. Reportan la corrida de los jueves y la pasada de cada madrugada (esta, solo si llegó a consultar alguna cuenta). En producción desde el 2026-12-09.
-- **Antes:** del 2026-10-31 al 2026-12-08 cada corrida semanal se reportó como ingesta verificada. El pulso guarda seis, de corridas del 2026-10-20 al 2026-12-08. No cuentan en el caudal: el sistema no tenía adhesión verificada.
+- **Antes:** del 2026-10-31 al 2026-12-08 cada corrida semanal se reportó como ingesta verificada. El pulso guarda seis, de corridas del 2026-10-20 al 2026-12-08; cada una contó todas las fechas próximas, confirmadas o no, y dice cuántas confirmó. Mientras la adhesión siga declarada no cuentan en el caudal; si pasa a verificada, el pulso cuenta las que tengan menos de 30 días (`PULSO.md` §8).
 - **Cómo reporta el conteo diario de usuarios:** no reporta. El protocolo solo cuenta a quien recibe un dato en clase (§7) y el sistema no tiene ninguno.
 
 ## Insignia
