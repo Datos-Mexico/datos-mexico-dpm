@@ -30,6 +30,8 @@ de cumplirse.
 - **[Registro](REGISTRO.md)** — los sistemas adheridos, su estado y sus datos
   en clase.
 - **[Fichas](fichas/)** — una ficha por sistema adherido.
+- **[Registro de obras](REGISTRO-DE-OBRAS.md)** — constancia pública, con fecha y
+  huella, de quién declara ser titular de la obra de cada sistema adherido.
 - **[Plantillas](plantillas/)** — la ficha de adhesión para un sistema nuevo.
 - **[¿Tiene México un dato por segundo?](docs/fuentes-por-minuto.md)** — investigación abierta: lo medido y lo pendiente.
 - **[Auditorías](auditorias/)** — la 001, a ReparaCDMX, del 1 de noviembre de 2026; la 002, al clima oficial de Datos México, del 10 de noviembre de 2026.
