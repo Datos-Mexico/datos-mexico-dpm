@@ -4,6 +4,30 @@ Todas las versiones del protocolo, con fecha y motivo. Versionado semántico;
 hasta la 1.0, cualquier cambio en definiciones, umbrales o reglas de
 degradación incrementa la versión menor.
 
+## 0.7.0 · 2026-12-09
+
+Dos números por dato y una dirección donde conectarse. Motivo (decisión del
+responsable del observatorio): la clase dice qué tan fresco llega un dato, pero
+no cuánto trae ni dónde se recibe; quien lee el registro debe poder ver las dos
+cosas y comprobarlas conectándose. La medida de la frescura no cambia.
+
+- `PROTOCOLO.md` §4 bis y `PULSO.md` §8: el **ritmo**, cuántos datos por
+  segundo trae un dato mientras fluye. Lo mide el pulso con los mismos
+  resúmenes puntuales y sobre la misma hora de la clase; cuenta eventos u
+  observaciones nuevas, una sola vez. No tiene siglas ni clases.
+- `PROTOCOLO.md` §6 bis y `PULSO.md` §3: la **toma**, la dirección pública
+  donde cualquiera se conecta a un dato y lo recibe (`toma_url` en el
+  catálogo, https o wss). Un dato que no es público no la tiene y lo dice. No
+  interviene en la clase.
+- `PULSO.md` §9: `GET /dpm/v1/tomas`, la lista de todas las tomas con su clase
+  y su ritmo; `toma` y `ritmo` en la ficha de cada dato y en `/estado`.
+- `PROTOCOLO.md` §4: **la emisión como fuente**. Un sistema que transmite sin
+  parar un contenido ya hecho es fuente de su emisión; sus eventos se cuentan
+  cuando al menos una persona la recibe, y lo emitido no aporta observaciones
+  al caudal cada vez que suena.
+- No cambia ninguna clase ni ningún umbral; no hay nada que recalcular. Los
+  datos ya declarados quedan sin toma hasta que su sistema la declare.
+
 ## 0.6.0 · 2026-11-11
 
 Un dato por entrega estable se ve estable aunque nadie lo esté usando. Motivo

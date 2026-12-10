@@ -49,6 +49,7 @@ Cómo elegir cada campo:
 | `latencia_fuente_ms` | Solo evento: cuánto tarda, como máximo, un evento en llegar a tu sistema. Es un techo: si el pulso observa más, lo sube él. |
 | `via` | ¿La persona consulta el dato (una pantalla que se refresca, una API) o tú se lo llevas cuando ocurre algo (una respuesta, un aviso)? `consulta` o `entrega`. |
 | `url_comprobacion` | Dirección pública del paso 5. Sin ella, el dato no puede tener clase. |
+| `toma_url` | Opcional. La toma: dónde cualquiera se conecta y recibe el dato (https o wss). Solo si el dato es público; una bandeja de pedidos, como la de este ejemplo, no la lleva. No cambia la clase. |
 | `modo` | `custodiado` si lo almacenas y verificas; `servido` si lo pasas tal cual desde la fuente. |
 | `ultima_verificacion` | Última vez que cotejaste el dato contra su fuente. Sin ella, un dato custodiado no cuenta en el caudal. |
 
