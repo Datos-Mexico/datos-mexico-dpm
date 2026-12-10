@@ -1,6 +1,6 @@
 # El pulso · especificación técnica
 
-**Protocolo DPM 0.6.0 · 11 de noviembre de 2026**
+**Protocolo DPM 0.7.0 · 9 de diciembre de 2026**
 
 ## 0. Qué es el pulso
 
@@ -91,6 +91,7 @@ Para una fuente por evento entregada a la persona en cuanto ocurre:
 | `latencia_fuente_ms` | entero o `null` | Solo para fuentes por evento: latencia de entrega declarada entre el evento en la fuente y el sistema. Es la cota cuando la ventana no tiene eventos; el pulso la corrige al alza cuando observa una mayor (§7). Si es `null`, el dato no puede recibir clase. |
 | `via` | `consulta` · `entrega` | `PROTOCOLO.md` §6. Por omisión, `consulta`. |
 | `url_comprobacion` | URL https o `null` | `PROTOCOLO.md` §8 bis. Dirección pública, sin llave, que responde `{ "ultimo_refresco": <instante ISO UTC>, "refrescos_ultima_hora": <entero> }` para este dato. Sin ella el dato no puede estar en clase. |
+| `toma_url` | URL https o wss, o `null` | `PROTOCOLO.md` §6 bis (0.7.0). La toma: dirección pública, sin llave, donde cualquiera se conecta y recibe el dato. No interviene en la clase. `null` u omitida: el dato no publica toma. |
 | `modo` | `servido` · `custodiado` | `PROTOCOLO.md` §6. |
 | `ultima_verificacion` | instante ISO 8601 UTC o `null` | Reloj de la verificación. Obligatorio distinto de `null` para datos custodiados que quieran contar en el caudal. |
 
@@ -318,6 +319,15 @@ listados en su reporte, según el historial de clases. La cifra pública de
 portada es la del **último día completo**, nunca la del día en curso. Se publica
 con la leyenda «sumados por sistema».
 
+**Ritmo de un dato** (`PROTOCOLO.md` §4 bis, 0.7.0). Se calcula al leer la
+ficha, sobre la misma hora de la clase vigente (`ventana`: la hora que termina
+en `T` o, en un dato por entrega sin entregas en ella, su hora más reciente con
+entregas). De cada resumen puntual de esa hora se toma `eventos`, si es mayor
+que cero, o `observaciones`; la suma se divide entre sesenta veces el número de
+resúmenes. Se publica como `{ por_segundo, datos, minutos }`, con cuatro
+decimales. Un dato sin ventana, o sin resúmenes puntuales en su hora, publica
+`null`. Los resúmenes tardíos no cuentan, igual que para la clase.
+
 **Estado de adhesión.** Un sistema pasa a **verificada** cuando el pulso ha
 recibido al menos un resumen puntual suyo en cada uno de los últimos 7 días
 civiles completos (America/Mexico_City). Vuelve a **declarada** cuando pasan 7
@@ -335,7 +345,8 @@ Todas las lecturas son públicas, en JSON, con caché de 60 segundos.
 |---|---|
 | `GET /dpm/v1/estado` | Versión del protocolo, sistemas con su estado, datos con clase vigente y desde cuándo, los dos caudales con su ventana, usuarios DPM diarios del último día completo, instante de cálculo. |
 | `GET /dpm/v1/sistemas/{sistema}` | Ficha legible por máquina, estado de adhesión e historial de estados. |
-| `GET /dpm/v1/datos/{sistema}/{dato}` | Catálogo vigente, clase vigente, `W` de la última evaluación, los tres relojes y la hora sobre la que se calculó la clase (`ventana`: desde, hasta y si es la vigente). |
+| `GET /dpm/v1/datos/{sistema}/{dato}` | Catálogo vigente, clase vigente, `W` de la última evaluación, los tres relojes, la hora sobre la que se calculó la clase (`ventana`: desde, hasta y si es la vigente), la `toma` y el `ritmo` de esa hora. |
+| `GET /dpm/v1/tomas` | Un renglón por cada dato que declaró su toma: sistema, dato, dirección de la toma, vía, clase vigente con su `ventana` y `ritmo`; y cuántos datos del catálogo no publican toma (`sin_toma`). |
 | `GET /dpm/v1/datos/{sistema}/{dato}/historial` | Cambios de clase, con instante. |
 | `GET /dpm/v1/datos/{sistema}/{dato}/comprobaciones` | Historial de comprobaciones de cara pública: instante, resultado y lo que se leyó. |
 | `GET /dpm/v1/usuarios?desde=&hasta=` | Usuarios DPM diarios por fecha y por sistema. |
@@ -355,7 +366,7 @@ minuto. Tablas:
 | Tabla | Clave | Contenido |
 |---|---|---|
 | `sistemas` | `sistema` | nombre, operador, estado, fecha de adhesión declarada, hash de la llave. |
-| `datos` | `sistema, dato` | catálogo vigente (§3). |
+| `datos` | `sistema, dato` | catálogo vigente (§3), con la toma. |
 | `datos_historial` | `sistema, dato, desde` | versiones del catálogo. |
 | `resumenes` | `sistema, dato, minuto` | resumen por minuto más `recibido` y `puntual`. |
 | `ingestas` | `sistema, dato, inicio` | ingestas (§5). |

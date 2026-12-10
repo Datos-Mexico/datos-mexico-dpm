@@ -1,6 +1,6 @@
 # Protocolo DPM · Datos Por Minuto
 
-**Versión 0.6.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
+**Versión 0.7.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
 
 ## 0. Qué es este documento
 
@@ -54,6 +54,12 @@ que el sistema fue a preguntar.
 **Verificación.** El cotejo de las observaciones obtenidas contra la fuente,
 por conteo, por suma o por identidad. Es la práctica que el Observatorio llama
 «al peso».
+
+**Ritmo.** Cuántos datos por segundo trae un dato mientras fluye. Es el segundo
+número que el protocolo dice de cada dato, junto a su clase (§4 bis).
+
+**Toma.** La dirección pública donde cualquiera se conecta a un dato y lo
+recibe (§6 bis).
 
 ---
 
@@ -112,6 +118,44 @@ el catálogo declara cuál es cada una:
 Una fuente por evento no es una excusa para presumir: un sistema que recibe
 los eventos en segundos pero solo vuelve a mirarlos cada hora sigue estando
 fuera de clase, porque la clase la fija el peor de los dos relojes.
+
+**La emisión como fuente.** Un sistema que transmite sin parar un contenido ya
+hecho (un canal de música, una señal de video) es la fuente de su propia
+emisión: qué está saliendo ahora. Los eventos de esa fuente son los de la
+emisión, cada uno en el instante en que sale (este compás, esta canción, este
+cuadro), y su frescura se mide como la de cualquier evento: del instante en
+que sale al instante en que la persona lo tiene. Dos reglas la mantienen
+honesta:
+
+- El contenido no se vuelve nuevo por emitirse. Una grabación que suena otra
+  vez no aporta observaciones al caudal (§7): se midió una vez, cuando se
+  cargó.
+- Una emisión existe cuando alguien la recibe. Sus eventos se cuentan en los
+  minutos en que al menos una persona estuvo conectada; el resto del tiempo el
+  dato conserva la clase de su última hora con entregas (§6).
+
+---
+
+## 4 bis. Ritmo
+
+La clase dice qué tan fresco llega un dato. No dice cuánto trae: un dato que
+cambia una vez por minuto y otro que trae mil lecturas por segundo pueden tener
+la misma clase. Por eso cada dato lleva un segundo número, el **ritmo**:
+cuántos datos por segundo trae mientras fluye.
+
+- Lo mide el pulso (§7), con los mismos resúmenes y sobre la misma hora con que
+  calcula la clase. Nadie lo declara.
+- Cuenta lo que entra: los eventos de la fuente, si la fuente es por evento;
+  las observaciones nuevas, si es por calendario. Se divide entre los segundos
+  de los minutos que reportaron: es el ritmo del dato mientras fluye, no su
+  promedio del día.
+- Un dato se cuenta una vez, cuando ocurre. Volver a entregar, repetir o
+  reproducir un dato que ya entró no suma ritmo. Lo grabado no tiene ritmo: lo
+  tuvo cuando se midió.
+- El ritmo no tiene siglas ni clases. Se dice con su número y su unidad: «0.2
+  datos por segundo», «dos datos por segundo». Las siglas DPM, DPS y DPMS
+  siguen diciendo solo frescura (§1).
+- Un dato sin ventana no tiene ritmo que decir.
 
 ---
 
@@ -181,12 +225,34 @@ diarios (§7) igual que las que consultan uno.
 
 ---
 
+## 6 bis. La toma
+
+Lo que el protocolo dice de un dato se puede comprobar conectándose a él: si
+un dato está en clase DPM, quien se conecte debe recibirlo así. Por eso cada
+dato público declara su **toma**: la dirección abierta, sin llave, donde
+cualquiera se conecta y lo recibe.
+
+- La toma es una dirección `https`, que se consulta, o `wss`, por la que el
+  sistema empuja el dato. Va en el catálogo del dato, y el pulso la publica
+  junto a su clase y su ritmo.
+- Un dato que no es público (mensajes de clientes, operación interna) no tiene
+  toma, y su ficha lo dice. Sigue teniendo clase y comprobación.
+- Declarar la toma no cambia la clase. La clase la fija el reloj y la sostiene
+  la comprobación de cara pública (§8 bis). La toma es para quien quiere usar
+  el dato; la comprobación, para saber si el sistema dice la verdad.
+- El pulso publica la lista de todas las tomas (`PULSO.md` §9). Con ella se
+  ve, junto, todo lo que está vivo en los sistemas adheridos.
+
+---
+
 ## 7. Métricas públicas y el pulso
 
-El protocolo permite enunciar en público exactamente dos cifras. Las dos las
-produce el **pulso**: el mecanismo al que cada sistema adherido reporta sus
-refrescos y sus usuarios. Ninguna cifra del protocolo se dice en público si no
-la produjo el pulso. Mientras el pulso no exista, no hay cifra que decir.
+El protocolo permite enunciar en público exactamente dos cifras de conjunto,
+el caudal y los usuarios DPM diarios, y de cada dato, su clase y su ritmo
+(§4 bis). Todas las produce el **pulso**: el mecanismo al que cada sistema
+adherido reporta sus refrescos y sus usuarios. Ninguna cifra del protocolo se
+dice en público si no la produjo el pulso. Mientras el pulso no exista, no hay
+cifra que decir.
 
 **Caudal.** Observaciones custodiadas y verificadas que entran a los sistemas
 adheridos por minuto. Se reporta siempre en dos renglones separados y nunca
@@ -220,7 +286,8 @@ cálculo exacto de la clase y de las métricas están en `PULSO.md`.
 
 Un sistema está adherido al protocolo cuando cumple cinco condiciones:
 
-1. Declara los tres relojes de cada dato que muestra o sirve (§3).
+1. Declara los tres relojes de cada dato que muestra o sirve (§3) y, si el
+   dato es público, su toma (§6 bis).
 2. Reporta al pulso sus refrescos y sus usuarios diarios (§7).
 3. Acepta que la clase la fija el reloj y no el operador (§5).
 4. Tiene ficha en `REGISTRO.md`, con la plantilla de `plantillas/`.

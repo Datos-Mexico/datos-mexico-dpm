@@ -2,7 +2,7 @@
 
 [![Sitio: datosmexico.org](https://img.shields.io/badge/sitio-datosmexico.org-111111)](https://datosmexico.org)
 [![Licencia: CC BY 4.0](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
-[![Protocolo: 0.6.0](https://img.shields.io/badge/protocolo-0.6.0-blue)](CHANGELOG.md)
+[![Protocolo: 0.7.0](https://img.shields.io/badge/protocolo-0.7.0-blue)](CHANGELOG.md)
 [![Sistemas adheridos: 2 verificados · 2 declarados](https://img.shields.io/badge/sistemas%20adheridos-2%20verificados%20%C2%B7%202%20declarados-lightgrey)](REGISTRO.md)
 
 Sede del **Protocolo DPM · Datos Por Minuto** del Observatorio Datos México:

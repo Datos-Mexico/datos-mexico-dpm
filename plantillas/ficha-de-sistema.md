@@ -23,6 +23,16 @@ entonces dice «por medir».
 |---|---|---|---|---|---|---|
 | | | | | | | por medir |
 
+## Tomas
+
+Dónde se conecta cualquiera a cada dato público (`PROTOCOLO.md` §6 bis). Un dato
+que no es público se anota como «sin toma» y se dice por qué. El ritmo de cada
+dato no se escribe aquí: lo mide el pulso.
+
+| Dato | Toma |
+|---|---|
+| | |
+
 ## Usuarios
 
 - **Cómo cuenta el sistema a sus usuarios distintos por día** (mecanismo, sin
