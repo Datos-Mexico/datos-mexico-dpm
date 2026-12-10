@@ -339,7 +339,7 @@ historial del sistema.
 
 ## 9. Lectura pública
 
-Todas las lecturas son públicas, en JSON, con caché de 60 segundos.
+Todas las lecturas son públicas, en JSON, con caché de 60 segundos (la serie, de 20).
 
 | Ruta | Devuelve |
 |---|---|
@@ -347,6 +347,7 @@ Todas las lecturas son públicas, en JSON, con caché de 60 segundos.
 | `GET /dpm/v1/sistemas/{sistema}` | Ficha legible por máquina, estado de adhesión e historial de estados. |
 | `GET /dpm/v1/datos/{sistema}/{dato}` | Catálogo vigente, clase vigente, `W` de la última evaluación, los tres relojes, la hora sobre la que se calculó la clase (`ventana`: desde, hasta y si es la vigente), la `toma` y el `ritmo` de esa hora. |
 | `GET /dpm/v1/tomas` | Un renglón por cada dato que declaró su toma: sistema, dato, dirección de la toma, vía, clase vigente con su `ventana` y `ritmo`; y cuántos datos del catálogo no publican toma (`sin_toma`). |
+| `GET /dpm/v1/serie` | Lo que cada sistema reportó, sin juicio: los resúmenes de los últimos 15 minutos (minuto, refrescos, `datos`, primer y último instante, y si llegó puntual), el total de cada hora de las últimas 24 (minutos con reporte, refrescos, `datos` y el último refresco de esa hora) y los cambios de clase de ese día, con la clase vigente al empezarlo. `datos` cuenta cada minuto con la regla del ritmo (§8): los eventos de la fuente, si se reportaron, o las observaciones nuevas. Un dato que no reportó nada en la ventana no aparece. Las horas ya cerradas se vuelven a contar una vez por hora. |
 | `GET /dpm/v1/datos/{sistema}/{dato}/historial` | Cambios de clase, con instante. |
 | `GET /dpm/v1/datos/{sistema}/{dato}/comprobaciones` | Historial de comprobaciones de cara pública: instante, resultado y lo que se leyó. |
 | `GET /dpm/v1/usuarios?desde=&hasta=` | Usuarios DPM diarios por fecha y por sistema. |
@@ -355,6 +356,12 @@ Todas las lecturas son públicas, en JSON, con caché de 60 segundos.
 La respuesta de `/estado` es la única fuente autorizada de las cifras que
 aparecen en datosmexico.org, en los sistemas adheridos y en cualquier pieza
 pública del protocolo.
+
+`/serie` no juzga ni resume: entrega lo reportado tal como llegó, para poder
+dibujar lo que de verdad pasó y cuándo (qué trajo cada dato en su último
+minuto, cómo fue su día, a qué hora cambió de clase). Sus cuentas no
+sustituyen a las de `/estado`: la clase, el ritmo y los caudales siguen
+saliendo de ahí.
 
 ---
 
