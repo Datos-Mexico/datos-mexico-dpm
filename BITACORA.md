@@ -42,6 +42,9 @@ Las horas son UTC.
 | 2026-12-10 | DabtcAvila | Se adhiere Network Alert, quinto sistema del registro y el primero de seguridad de Internet. Pasa de leer sus fuentes cada diez minutos a preguntar dos veces por minuto a las que publican seguido, con la etiqueta de la respuesta anterior; los relojes de sus fuentes se midieron en sus cabeceras (diez segundos las páginas de estado, sesenta los avisos de GitHub, hasta una hora el catálogo de CISA). | [`fichas/networkalert.md`](fichas/networkalert.md), [networkalert#1](https://github.com/DabtcAvila/networkalert/pull/1), [networkalert#2](https://github.com/DabtcAvila/networkalert/pull/2) |
 | 2026-12-10 | DabtcAvila | Ficha de INDEPAR al día: su reporte de cada publicación y su insignia están en operación desde el 2026-11-01 (la ficha los daba por pendientes); el pulso guarda 89 publicaciones. | [`fichas/indepar.md`](fichas/indepar.md) |
 | 2026-12-10 | DabtcAvila | INDEPAR deja de ser un sistema que solo reporta cuando publica: un reloj del retiro consulta cada día su fuente (CONSAR, vía la API de Datos México), dice hasta qué mes llega lo publicado y hasta cuál la fuente, y reporta esa consulta. Primera lectura: publicado a junio de 2025; la fuente, recursos a diciembre de 2025 y comisiones a junio. El portal oficial de datos abiertos rechazó las consultas automáticas y no se rodeó. | [`fichas/indepar.md`](fichas/indepar.md), [/dpm/v1/sistemas/indepar](https://api.datosmexico.org/dpm/v1/sistemas/indepar), `indeparmx.org/api/reloj` |
+| 2026-12-10 | DabtcAvila | El pulso ya no solo juzga: enseña lo que le llegó. Ruta pública `GET /dpm/v1/serie`: los resúmenes de los últimos 15 minutos, el día por horas y los cambios de clase del día; y, de los datos por vía de entrega, cuántas entregas hubo en cada hora y cuánto tardó la más lenta. No fija ninguna clase: `/estado` sigue siendo la única fuente de las cifras del protocolo. El día por horas se cuenta con el índice de la tabla y se guarda en caché (20 s la respuesta, una hora las horas cerradas). | [api#59](https://github.com/Datos-Mexico/datos-mexico-api/pull/59), [api#61](https://github.com/Datos-Mexico/datos-mexico-api/pull/61), [dpm#32](https://github.com/Datos-Mexico/datos-mexico-dpm/pull/32), [dpm#33](https://github.com/Datos-Mexico/datos-mexico-dpm/pull/33), [`PULSO.md`](PULSO.md) §9 |
+| 2026-12-10 | DabtcAvila | Los datos del Observatorio declarados en el protocolo, sobre el mapa del país: «México, capa por capa». Ocho vistas del mismo mapa: todo junto, los sismos a su profundidad (y lo que tarda el SSN en publicarlos), los focos de calor por estado, lo que mide el SMN contra el pronóstico, los vuelos del AICM y las aeronaves del último día en custodia, los barcos de Veracruz a escala, las cicloestaciones de ECOBICI y de qué leen los asistentes de inteligencia artificial. Unida a las 20:20 UTC y comprobada en producción: las ocho vistas leen sus datos. Lee solo tomas públicas y el pulso, y solo mientras está a la vista. | <https://datosmexico.org/capas>, [sitio#211](https://github.com/Datos-Mexico/datos-mexico-site/pull/211) |
+| 2026-12-10 | DabtcAvila | «México, capa por capa» entra a la portada del Observatorio, después de las cinco capas en vivo, y a la página del protocolo, bajo la lista de sistemas adheridos. En la portada es una tarjeta que pasa sola por cuatro vistas: no se descarga hasta que la sección está cerca, lee nueve veces al abrir (unos 320 KB), luego una vuelta cada diez minutos, y nada cuando sale de la pantalla. | [sitio#212](https://github.com/Datos-Mexico/datos-mexico-site/pull/212), <https://datosmexico.org>, <https://datosmexico.org/dpm> |
 
 ## Lo que costó trabajo
 
@@ -91,3 +94,24 @@ Cada punto remite a la entrada o al documento donde quedó registrado.
    defecto era del ejemplo y solo apareció al dejarlo correr más de dos horas y
    reiniciarlo a media corrida. Ahora el registro vive en disco
    ([`pulso-local/verificacion/2026-12-03.md`](pulso-local/verificacion/2026-12-03.md)).
+9. **Dibujar lo que hay, no lo que luciría.** La vista del cielo pedía aeronaves
+   en vivo. La entrega existe, pero su fuente da llave por solicitud y el
+   Observatorio no la tiene ni la va a pedir. La vista usa el archivo diario de
+   la misma red (el minuto con más tráfico del último día en custodia) y dice
+   que no es en vivo. La misma regla en lo demás: los barcos van a escala entre
+   sí y se dice que su lugar en la fila no es su muelle; un foco de calor no se
+   llama incendio; las lecturas de asistentes no se llaman personas (entrada
+   del 2026-12-10, «México, capa por capa»).
+10. **Poner 677 cicloestaciones en su alcaldía.** El contorno nacional de la
+    Ciudad de México está dibujado con décimas de píxel (unos 300 metros): al
+    pasar de ese mapa al de las alcaldías, solo 591 estaciones caían dentro de
+    la suya. Cada estación dice su alcaldía, así que se usaron como puntos de
+    control para ajustar la escala y el corrimiento: 676 de 677 (misma
+    entrada).
+11. **Que una página viva no gaste.** Ocho vistas son muchas lecturas. El
+    lienzo lee solo con la pestaña a la vista y deja de dibujar y de leer
+    cuando sale de la pantalla; la tarjeta de la portada no se descarga hasta
+    que la sección está cerca y después lee una vez cada diez minutos. La serie
+    del pulso, que al principio recorría la tabla entera (155,224 filas por
+    lectura), quedó en 17,861 con su índice y con las horas cerradas en caché
+    (entradas del 2026-12-10).
