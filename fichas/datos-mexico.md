@@ -41,6 +41,27 @@ Por qué la medición es horaria: CONAGUA tiene una red de estaciones automátic
 no entrega datos de ninguna de sus 730 estaciones (verificado el 2026-11-09). Una sonda diaria lo vigila
 (`api.datosmexico.org/api/v1/clima/sonda-emas`); si vuelve, la medición migra a 10 minutos y la ficha se actualiza.
 
+## Tomas
+
+Dónde se conecta cualquiera a cada dato público (`PROTOCOLO.md` §6 bis). Todas son abiertas, sin llave y sin cuenta, y
+responden con el dato como está en ese instante. La lista viva, con la clase y el ritmo de cada dato, está en
+`api.datosmexico.org/dpm/v1/tomas`; lo de abajo es lo que el pulso tenía declarado el 2026-12-10 a las
+02:13 UTC. El ritmo de cada dato no se escribe aquí: lo mide el pulso.
+
+| Dato | Toma |
+|---|---|
+| `aeronaves-dia` | `https://api.datosmexico.org/api/v1/aeronaves/dias` |
+| `asistentes-lecturas` | `https://api.datosmexico.org/api/v1/uso/asistentes` |
+| `barcos-radar-veracruz` | `https://api.datosmexico.org/api/v1/barcos/veracruz/radar` |
+| `barcos-veracruz` | `https://api.datosmexico.org/api/v1/barcos/veracruz/ahora` |
+| `clima-capitales` | `https://api.datosmexico.org/api/v1/clima/actual` |
+| `clima-estaciones` | `https://api.datosmexico.org/api/v1/clima/medicion` |
+| `ecobici-estaciones` | `https://api.datosmexico.org/api/v1/ecobici/ahora` |
+| `focos-calor` | `https://api.datosmexico.org/api/v1/focos/ahora` |
+| `sismos-ssn` | `https://api.datosmexico.org/api/v1/sismos/recientes` |
+| `vuelos-aicm` | `https://api.datosmexico.org/api/v1/vuelos/aicm` |
+| `clima-entrega`, `vuelos-asur-entrega`, `aeronaves-entrega` | sin toma: la conexión en vivo por la que salen solo atiende hoy a las páginas del observatorio. Abrirla a terceros está pendiente |
+
 ## Usuarios
 
 - **Cómo cuenta el sistema a sus usuarios distintos por día:** cuenta a quien recibió un dato en clase (hoy, `ecobici-estaciones`) con respuesta correcta, desde una página del observatorio abierta en un navegador, y que no es un robot verificado. Para saber que dos pedidos son de la misma persona sin saber quién es, de cada pedido guarda solo una huella que sirve ese día: SHA-256 de la dirección de internet y el navegador con una sal al azar de 32 bytes. La dirección y el navegador no se guardan. Al cerrar el día se cuentan las huellas, y las huellas y la sal se borran: queda el número. **En el navegador no se guarda nada**: no hay identificador en el navegador, que era la decisión pendiente. Es un conteo corto: deja fuera a quien consulta la API con un programa propio y a quien solo recibe la entrega en vivo del clima (contarlo exigiría tocar esa entrega); una persona con dos navegadores, o que cambia de red, cuenta dos veces. Método aceptado por el CEO el 8 de diciembre de 2026. Código: `src/uso/personas.ts` en la API
