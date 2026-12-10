@@ -1,0 +1,69 @@
+# Ficha de sistema · Network Alert
+
+## Identidad
+
+- **Nombre del sistema:** Network Alert
+- **Operador:** David Fernando Ávila Díaz
+- **Dirección pública:** https://networkalert.dev
+- **Qué entrega a las personas:** un tablero público y gratuito de los riesgos de Internet que pueden tumbar un sitio o una aplicación: fallas que ya se están atacando, avisos de seguridad de paquetes, el estado de las plataformas de las que dependen los sitios y cortes de Internet por país, con México por estado y por proveedor. Cada alerta enlaza a su fuente. Para quien mantiene sitios y aplicaciones; hay API abierta, RSS y avisos por correo.
+- **Fecha de adhesión declarada:** 2026-12-09
+- **Fecha de adhesión verificada:** por verificar. La fija el pulso cuando haya recibido un reporte a tiempo en cada uno de siete días completos (`PULSO.md` §8).
+- **En producción desde:** 2026-11-13
+- **Ficha puesta al día:** 2026-12-09
+
+## Datos que el sistema entrega
+
+El sistema no produce las alertas: las compila de fuentes públicas y dice de cuál viene cada una. Hasta el 2026-12-09 leía
+todas sus fuentes cada diez minutos. Desde ese día, a las que publican seguido les pregunta dos veces por minuto si algo
+cambió, con la etiqueta de la respuesta anterior; casi siempre contestan «sin cambios» y no mandan contenido. Solo cuando
+una cambió se vuelve a armar lo que el sitio sirve. Los relojes de las fuentes de abajo se midieron ese día en las
+cabeceras de sus respuestas, no se tomaron de su documentación.
+
+| Dato | Fuente | Reloj de la fuente | Reloj del refresco | Última verificación | Modo (servido · custodiado) | Clase |
+|---|---|---|---|---|---|---|
+| Estado de las plataformas de Internet, `plataformas-estado` (declarado en el pulso el 2026-12-10 a las 04:06 UTC) | la página de estado oficial de cada plataforma (45 páginas con la misma interfaz pública) | por calendario: cada página guarda su respuesta diez segundos (34 de 45 lo declaran así; el resto, menos) | dos lecturas por minuto de todas las páginas. Una pasada cuenta como lectura si contestaron al menos nueve de cada diez páginas; las observaciones son las páginas cuyo estado o cuyos incidentes cambiaron | en cada lectura, contra la propia página. El pulso comprueba por su cuenta las lecturas en `networkalert.dev/api/v1/dpm/comprobacion/plataformas-estado` | custodiado | por medir |
+| Avisos de seguridad críticos y altos, `avisos-seguridad` (declarado el 2026-12-10 a las 04:06 UTC) | GitHub Advisory Database, avisos revisados de los últimos siete días | por calendario: la interfaz de GitHub guarda la respuesta sesenta segundos | dos lecturas por minuto; las observaciones son los avisos que no estaban en la lectura anterior (un aviso editado no cuenta como nuevo) | en cada lectura; comprobación en `…/comprobacion/avisos-seguridad` | custodiado | por medir |
+| Fallas que ya se están atacando, `fallas-en-ataque` (declarado el 2026-12-10 a las 04:06 UTC) | CISA Known Exploited Vulnerabilities, catálogo en JSON | por calendario: la red de distribución de CISA puede guardar el catálogo hasta una hora (cabecera medida: 3,151 segundos); CISA no publica calendario de actualización | dos lecturas por minuto; las observaciones son las entradas nuevas del catálogo | en cada lectura; comprobación en `…/comprobacion/fallas-en-ataque` | custodiado | fuera de clase por su fuente, se lea cuanto se lea |
+| Cortes de Internet en México por estado y por proveedor | IODA (Georgia Tech): rutas anunciadas cada cinco minutos y sondeo activo cada diez, con retraso | la propia de cada señal: cinco y diez minutos | cada vez que se vuelve a armar el tablero, al menos cada nueve minutos | por declarar | custodiado | fuera de clase; todavía no se reporta al pulso |
+| Lo demás del tablero (avisos de Node.js, notas de CERT/CC, cortes verificados de Cloudflare Radar, nivel de SANS, páginas de estado con interfaz propia) | la fuente oficial de cada uno | por evento, sin reloj declarado | al menos cada nueve minutos | por declarar | custodiado | fuera de clase; no se reporta al pulso |
+
+## Tomas
+
+Dónde se conecta cualquiera a cada dato público (`PROTOCOLO.md` §6 bis). Abiertas, sin llave y sin cuenta. El ritmo de
+cada dato lo mide el pulso.
+
+| Dato | Toma |
+|---|---|
+| `plataformas-estado` | `https://networkalert.dev/api/v1/platforms` |
+| `avisos-seguridad` | `https://networkalert.dev/api/v1/alerts?source=github-advisories` |
+| `fallas-en-ataque` | `https://networkalert.dev/api/v1/alerts?source=cisa-kev` |
+
+Límite declarado: esas direcciones sirven el tablero ya armado y lo guardan hasta un minuto en la red de distribución, así
+que lo que recibe una persona puede tener hasta un par de minutos más que la última lectura de la fuente. La clase
+describe cada cuánto se lee la fuente, no la entrega a cada persona, que este sistema todavía no mide.
+
+## Usuarios
+
+- **Cómo cuenta el sistema a sus usuarios distintos por día:** no los cuenta. Usa la analítica agregada de su proveedor de alojamiento, sin cookies y sin identificar a nadie: da visitas, no personas distintas.
+- **Desde cuándo existe ese conteo:** no existe.
+- **Cifras documentadas con fecha:** ninguna.
+
+## Reporte al pulso
+
+- **Cómo reporta el sistema cada refresco:** el mismo programa que lee las fuentes anota cada lectura buena y, al cerrar cada minuto, manda al pulso el resumen de ese minuto por cada dato (`PULSO.md` §4, vía de consulta): cuántas lecturas hubo, la primera, la última, el mayor espacio entre dos seguidas y cuántos datos nuevos trajeron. Declara los tres datos la primera vez de cada día. En producción desde el 2026-12-10: la primera versión salió a las 04:02 UTC y se retiró a los siete minutos, porque armaba todo el tablero desde una red a la que dos fuentes le niegan la lectura y dejó la sección de México marcada como no actualizada unos cuatro minutos; la versión corregida, que solo vuelve a armar lo que lee por minuto, corre desde las 04:17 UTC.
+- **Cómo reporta el conteo diario de usuarios:** no reporta: el sistema no cuenta personas distintas.
+
+## Insignia
+
+- **Insignia viva:** `https://api.datosmexico.org/dpm/v1/insignia/networkalert.svg`
+- **Dónde muestra el sistema la insignia del protocolo:** todavía en ningún lado. Pendiente.
+
+## Compromisos del operador
+
+El operador declara que el sistema:
+
+- [x] declara los tres relojes en cada dato que reporta (los de las fuentes, medidos; pendiente mostrarlos en el propio sitio);
+- [x] reporta al pulso cada minuto en que leyó sus fuentes;
+- [x] acepta que la clase la fija el reloj y no el operador;
+- [x] no presume ninguna cadencia mayor a un minuto con sigla ni insignia;
+- [x] no enuncia en público cifras del protocolo que el pulso no haya producido.

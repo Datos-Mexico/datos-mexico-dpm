@@ -9,6 +9,7 @@
 - **Fecha de adhesión declarada:** 2026-10-31
 - **Fecha de adhesión verificada:** por verificar
 - **En producción desde:** junio de 2026
+- **Ficha puesta al día:** 2026-12-09
 
 ## Datos que el sistema entrega
 
@@ -31,13 +32,13 @@ cadencia en palabras.
 
 ## Reporte al pulso
 
-- **Cómo reporta el sistema cada refresco:** no hay refrescos automáticos. Cada publicación se reporta como ingesta verificada del dato `panorama-sar` desde el ritual de despliegue (PR #328 del repositorio de INDEPAR, pendiente de merge).
+- **Cómo reporta el sistema cada refresco:** no hay refrescos automáticos. Cada publicación se reporta como ingesta verificada del dato `panorama-sar` desde el ritual de despliegue (en operación desde el 2026-11-01). Al 2026-12-09 el pulso guarda 89 publicaciones, la primera del 2026-11-01 y la última del 2026-12-01; cada una cuenta las filas del conjunto de datos (2,932) y dice cómo se verificó. Un sistema solo pasa a adhesión verificada con reportes por minuto en siete días completos (`PULSO.md` §8); las ingestas no cuentan para eso, así que INDEPAR sigue declarada mientras no tenga un dato que se refresque solo.
 - **Cómo reporta el conteo diario de usuarios:** por implementar. Lugar natural: un cron adicional en los Workers que ya leen la base D1 del sistema.
 
 ## Insignia
 
 - **Insignia viva:** `https://api.datosmexico.org/dpm/v1/insignia/indepar.svg`
-- **Dónde muestra el sistema la insignia del protocolo:** pie común de indeparmx.org (PR #326 del repositorio de INDEPAR, pendiente del merge y despliegue del operador; enlaza a datosmexico.org/dpm).
+- **Dónde muestra el sistema la insignia del protocolo:** pie común de indeparmx.org, en todas sus páginas (en producción; comprobado el 2026-12-09; enlaza a datosmexico.org/dpm).
 
 ## Compromisos del operador
 
