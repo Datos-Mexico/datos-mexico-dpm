@@ -7,22 +7,33 @@
 - **Dirección pública:** https://indeparmx.org · app «INDEPAR Cerca» en pruebas (TestFlight y prueba interna de Android), sin publicar en tiendas
 - **Qué entrega a las personas:** estudios «Panorama del SAR» 1997-2025, un conjunto de datos abierto por AFORE, diez calculadoras de retiro y contenidos de salud y propósito, para personas adultas en México que planean su retiro. Además, comunidad y membresía con talleres y eventos.
 - **Fecha de adhesión declarada:** 2026-10-31
-- **Fecha de adhesión verificada:** por verificar
+- **Fecha de adhesión verificada:** por verificar. La fija el pulso tras siete días completos con reporte (`PULSO.md` §8); el sistema reporta cada día desde el 2026-12-10.
 - **En producción desde:** junio de 2026
 - **Ficha puesta al día:** 2026-12-09
 
 ## Datos que el sistema entrega
 
-Todos los datos de INDEPAR son estáticos: se generan con el motor del
-proyecto, se validan contra su insumo y se publican con el despliegue. Ningún
-dato se refresca solo. Todos quedan fuera de clase y se registran aquí con su
-cadencia en palabras.
+Los estudios, el conjunto de datos y los parámetros de INDEPAR son estáticos: se
+generan con el motor del proyecto, se validan contra su insumo y se publican con
+el despliegue. Desde el 2026-12-10 hay además un dato que se refresca solo, una
+vez al día: la vigencia de esos datos frente a su fuente. Todos quedan fuera de
+clase y se registran aquí con su cadencia en palabras.
 
 | Dato | Fuente | Reloj de la fuente | Reloj del refresco | Última verificación | Modo (servido · custodiado) | Clase |
 |---|---|---|---|---|---|---|
 | 29 estudios «Panorama del SAR» (recursos, cuentas, comisiones, rendimientos) | CONSAR, vía el SDK de Datos México, más archivos propios del operador | mensual | manual, con regeneración por el motor; última regeneración 2026-06-29 | validador del motor contra el insumo de cada estudio, con marcas por cifra de verificado o estimado; cobertura verificada hasta 2025-12 | custodiado | fuera de clase |
 | Conjunto de datos INDEPAR-DATA-001 (mensual por AFORE: comisión, cuentas, RCV, recursos) | CONSAR | mensual | manual; archivo del 2026-06-22 con última fila 2025-06 | ídem | custodiado | fuera de clase |
 | Parámetros de las calculadoras (UMA, salario mínimo, comisión promedio, cuota social, pensión garantizada) | INEGI, CONASAMI, CONSAR, Ley del Seguro Social | anual, trimestral o anual según el parámetro | manual, por edición y despliegue; vigencia de supuestos 2026 | bloque «Datos oficiales vigentes usados» en cada calculadora | custodiado | fuera de clase |
+| Vigencia de los datos del SAR, `sar-vigencia` (declarado en el pulso el 2026-12-10 a las 04:39 UTC) | CONSAR, vía la API de Datos México, que es la fuente del motor de INDEPAR. No se consulta a CONSAR directamente: su portal de datos abiertos rechaza las consultas automáticas | mensual | una consulta al día, a las 10:00 de la Ciudad de México: hasta qué mes llegan los recursos y las comisiones en la fuente, comparado con el último mes del conjunto publicado. Las observaciones son los meses que la fuente trae y la consulta anterior no veía | en cada consulta. El pulso comprueba por su cuenta en `indeparmx.org/api/reloj/comprobacion` | custodiado | fuera de clase por su fuente mensual |
+
+## Tomas
+
+Dónde se conecta cualquiera a cada dato público (`PROTOCOLO.md` §6 bis).
+
+| Dato | Toma |
+|---|---|
+| `sar-vigencia` | `https://indeparmx.org/api/reloj`: abierta y sin llave. Dice hasta qué mes llega lo publicado, hasta cuál llega la fuente en recursos y en comisiones, cuántos meses de diferencia hay y, en una línea aparte, lo que no dice: hasta qué mes ha publicado CONSAR |
+| `panorama-sar` | sin toma declarada: el conjunto de datos y los estudios están publicados en el sitio como archivos |
 
 ## Usuarios
 
@@ -32,7 +43,8 @@ cadencia en palabras.
 
 ## Reporte al pulso
 
-- **Cómo reporta el sistema cada refresco:** no hay refrescos automáticos. Cada publicación se reporta como ingesta verificada del dato `panorama-sar` desde el ritual de despliegue (en operación desde el 2026-11-01). Al 2026-12-09 el pulso guarda 89 publicaciones, la primera del 2026-11-01 y la última del 2026-12-01; cada una cuenta las filas del conjunto de datos (2,932) y dice cómo se verificó. Un sistema solo pasa a adhesión verificada con reportes por minuto en siete días completos (`PULSO.md` §8); las ingestas no cuentan para eso, así que INDEPAR sigue declarada mientras no tenga un dato que se refresque solo.
+- **Cómo reporta el sistema cada refresco:** no hay refrescos automáticos. Cada publicación se reporta como ingesta verificada del dato `panorama-sar` desde el ritual de despliegue (en operación desde el 2026-11-01). Al 2026-12-09 el pulso guarda 89 publicaciones, la primera del 2026-11-01 y la última del 2026-12-01; cada una cuenta las filas del conjunto de datos (2,932) y dice cómo se verificó. Un sistema solo pasa a adhesión verificada con reportes por minuto en siete días completos (`PULSO.md` §8); las ingestas no cuentan para eso, así que INDEPAR siguió declarada mientras no tuvo un dato que se refrescara solo.
+- **Vigencia de los datos del SAR:** la consulta diaria se reporta al pulso en su mismo minuto, como un refresco del dato `sar-vigencia` (`PULSO.md` §4). En producción desde el 2026-12-10 a las 04:39 UTC, que fue la primera consulta. Con un reporte a tiempo en cada uno de siete días completos, el pulso pasa a INDEPAR a adhesión verificada.
 - **Cómo reporta el conteo diario de usuarios:** por implementar. Lugar natural: un cron adicional en los Workers que ya leen la base D1 del sistema.
 
 ## Insignia
