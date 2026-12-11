@@ -4,6 +4,29 @@ Todas las versiones del protocolo, con fecha y motivo. Versionado semántico;
 hasta la 1.0, cualquier cambio en definiciones, umbrales o reglas de
 degradación incrementa la versión menor.
 
+## 0.8.0 · 2026-12-11
+
+Una emisión está al aire aunque nadie la reciba. Motivo (decisión del
+responsable del observatorio): la 0.7.0 decía «una emisión existe cuando
+alguien la recibe» y solo dejaba contar sus eventos en los minutos con alguien
+conectado. Un canal que suena sin parar quedaba, ante el pulso, como un sistema
+que casi no reporta: en siete días se le contaba un día. Eso es falso frente a
+lo que pasa. La medida de la frescura no cambia.
+
+- `PROTOCOLO.md` §4, «La emisión como fuente»: una emisión existe mientras
+  está al aire y el sistema reporta cada minuto lo que emitió. **Emitir no es
+  medir**: lo emitido suma al ritmo y nunca al caudal, incluido lo ya medido
+  que la emisión vuelve a sacar en sincronía (el pulso guardado de quienes
+  oyeron antes un set). La clase sigue saliendo de entregas reales a personas.
+- `PROTOCOLO.md` §4 bis y `PULSO.md` §8: el ritmo de una emisión al aire se
+  mide sobre la hora vigente y cuenta lo que emite; una emisión que nadie ha
+  recibido todavía tiene ritmo aunque no tenga clase.
+- `PULSO.md` §4 y §11: el pulso recibe el minuto de una emisión sin entregas
+  (`refrescos` = 0, `entregas` = 0, `eventos` > 0). Un minuto que no trae nada
+  sigue sin aceptarse.
+- No cambia ninguna clase ni ningún umbral, y el caudal se calcula igual: lo
+  emitido lleva cero observaciones.
+
 ## 0.7.0 · 2026-12-09
 
 Dos números por dato y una dirección donde conectarse. Motivo (decisión del

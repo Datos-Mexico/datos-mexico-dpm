@@ -1,6 +1,6 @@
 # El pulso · especificación técnica
 
-**Protocolo DPM 0.7.0 · 9 de diciembre de 2026**
+**Protocolo DPM 0.8.0 · 11 de diciembre de 2026**
 
 ## 0. Qué es el pulso
 
@@ -129,7 +129,7 @@ lo único que la clase necesita: el peor intervalo.
 | Campo | Tipo | Regla |
 |---|---|---|
 | `minuto` | instante ISO 8601 UTC truncado al minuto | Clave del resumen junto con `sistema` y `dato`. |
-| `refrescos` | entero ≥ 0 | Número de consultas ocurridas dentro del minuto (≥ 1 en la vía de consulta). Un minuto sin refrescos ni entregas **no se reporta**: la ausencia es el dato. |
+| `refrescos` | entero ≥ 0 | Número de consultas ocurridas dentro del minuto (≥ 1 en la vía de consulta). Un minuto sin refrescos ni entregas **no se reporta**: la ausencia es el dato. La excepción (0.8.0) es una emisión al aire (`PROTOCOLO.md` §4): reporta cada minuto lo que emitió, con `refrescos` = 0, `entregas` = 0 y `eventos` > 0; `primero` y `ultimo` son el primer y el último evento que salió. |
 | `primero` · `ultimo` | instantes con milisegundos | Instante del primer y del último refresco del minuto. Si `refrescos` es 1, son iguales. |
 | `intervalo_max_ms` | entero ≥ 0 | Mayor intervalo entre refrescos consecutivos **dentro** del minuto. Si `refrescos` es 1, vale 0. |
 | `observaciones` | entero ≥ 0 | Observaciones nuevas que entraron en el minuto. Un refresco que no trajo nada reporta 0 y sigue siendo refresco. |
@@ -326,7 +326,12 @@ entregas). De cada resumen puntual de esa hora se toma `eventos`, si es mayor
 que cero, o `observaciones`; la suma se divide entre sesenta veces el número de
 resúmenes. Se publica como `{ por_segundo, datos, minutos }`, con cuatro
 decimales. Un dato sin ventana, o sin resúmenes puntuales en su hora, publica
-`null`. Los resúmenes tardíos no cuentan, igual que para la clase.
+`null`. Los resúmenes tardíos no cuentan, igual que para la clase. Desde la
+0.8.0, un dato por entrega con resúmenes puntuales en la hora que termina en
+`T` (una emisión al aire, la reciba alguien o no) publica el ritmo de esa hora,
+aunque su clase venga de su hora más reciente con entregas o sea sin ventana:
+lo que emite ahora es lo que trae ahora. Lo emitido lleva `observaciones` = 0 y
+no entra a ningún caudal.
 
 **Estado de adhesión.** Un sistema pasa a **verificada** cuando el pulso ha
 recibido al menos un resumen puntual suyo en cada uno de los últimos 7 días
@@ -399,7 +404,7 @@ compacta.
 | Resumen con `minuto` futuro, o de más de 24 horas | `422` |
 | `primero` o `ultimo` fuera de su `minuto`, o `ultimo` anterior a `primero` | `422` |
 | `eventos` > 0 sin `latencia_fuente_max_ms`, o `entregas` > 0 sin `latencia_entrega_max_ms` | `422` |
-| `refrescos` = 0 sin `entregas`, o `refrescos` = 0 en un dato por vía de consulta | `422` |
+| `refrescos` = 0 sin `entregas` ni `eventos`, o `refrescos` = 0 en un dato por vía de consulta | `422` |
 | Más de 1,000 resúmenes en un envío | `413` |
 | Reporte de usuarios del día en curso, de una fecha futura o de más de 7 días | `422` |
 | Ingesta sobre un dato servido | `422` |
