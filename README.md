@@ -2,7 +2,7 @@
 
 [![Sitio: datosmexico.org](https://img.shields.io/badge/sitio-datosmexico.org-111111)](https://datosmexico.org)
 [![Licencia: CC BY 4.0](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
-[![Protocolo: 0.7.0](https://img.shields.io/badge/protocolo-0.7.0-blue)](CHANGELOG.md)
+[![Protocolo: 0.8.0](https://img.shields.io/badge/protocolo-0.8.0-blue)](CHANGELOG.md)
 [![Sistemas adheridos: 2 verificados · 3 declarados](https://img.shields.io/badge/sistemas%20adheridos-2%20verificados%20%C2%B7%203%20declarados-lightgrey)](REGISTRO.md)
 
 Sede del **Protocolo DPM · Datos Por Minuto** del Observatorio Datos México:
@@ -62,7 +62,7 @@ ocupado, qué es idéntico a producción y qué no, y cómo apagarlo:
 
 ## Estado
 
-Versión 0.7.0, del 9 de diciembre de 2026 (el protocolo se formalizó el 31 de
+Versión 0.8.0, del 11 de diciembre de 2026 (el protocolo se formalizó el 31 de
 octubre). El pulso está en producción en la API del Observatorio
 ([api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado),
 documentación en [api.datosmexico.org/docs](https://api.datosmexico.org/docs),

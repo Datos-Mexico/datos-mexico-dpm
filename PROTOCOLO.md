@@ -1,6 +1,6 @@
 # Protocolo DPM · Datos Por Minuto
 
-**Versión 0.7.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
+**Versión 0.8.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
 
 ## 0. Qué es este documento
 
@@ -124,15 +124,23 @@ hecho (un canal de música, una señal de video) es la fuente de su propia
 emisión: qué está saliendo ahora. Los eventos de esa fuente son los de la
 emisión, cada uno en el instante en que sale (este compás, esta canción, este
 cuadro), y su frescura se mide como la de cualquier evento: del instante en
-que sale al instante en que la persona lo tiene. Dos reglas la mantienen
+que sale al instante en que la persona lo tiene. Tres reglas la mantienen
 honesta:
 
-- El contenido no se vuelve nuevo por emitirse. Una grabación que suena otra
-  vez no aporta observaciones al caudal (§7): se midió una vez, cuando se
-  cargó.
-- Una emisión existe cuando alguien la recibe. Sus eventos se cuentan en los
-  minutos en que al menos una persona estuvo conectada; el resto del tiempo el
-  dato conserva la clase de su última hora con entregas (§6).
+- Una emisión existe mientras está al aire: su reloj corre y su toma responde,
+  la reciba alguien o no. El sistema reporta cada minuto lo que emitió, haya o
+  no quien lo reciba.
+- Emitir no es medir. Lo que sale por la emisión se cuenta como **emitido**:
+  suma al ritmo del dato (§4 bis) y nunca al caudal (§7). El contenido no se
+  vuelve nuevo por emitirse: una grabación que suena otra vez se midió una
+  vez, cuando se cargó. Lo mismo vale para lo ya medido que una emisión lleva
+  consigo y vuelve a sacar en sincronía, como el pulso de quienes oyeron antes
+  un set, guardado en el segundo en que latía: sale con la emisión, como
+  emitido. Una medición nueva entra una sola vez, cuando ocurre.
+- La clase sigue saliendo de entregas reales a personas. Sin nadie conectado
+  no hay entrega que envejezca y el dato conserva la clase de su última hora
+  con entregas (§6). Una emisión que nadie ha recibido todavía no tiene clase,
+  aunque tenga ritmo.
 
 ---
 
@@ -144,18 +152,22 @@ la misma clase. Por eso cada dato lleva un segundo número, el **ritmo**:
 cuántos datos por segundo trae mientras fluye.
 
 - Lo mide el pulso (§7), con los mismos resúmenes y sobre la misma hora con que
-  calcula la clase. Nadie lo declara.
+  calcula la clase. Nadie lo declara. En una emisión al aire (§4) se mide sobre
+  la hora vigente, que es la que está emitiendo, aunque su clase venga de otra.
 - Cuenta lo que entra: los eventos de la fuente, si la fuente es por evento;
   las observaciones nuevas, si es por calendario. Se divide entre los segundos
   de los minutos que reportaron: es el ritmo del dato mientras fluye, no su
   promedio del día.
-- Un dato se cuenta una vez, cuando ocurre. Volver a entregar, repetir o
-  reproducir un dato que ya entró no suma ritmo. Lo grabado no tiene ritmo: lo
-  tuvo cuando se midió.
+- Un dato medido se cuenta una vez, cuando ocurre. Volver a entregar o repetir
+  un dato que ya entró no suma ritmo. La emisión (§4) es el caso aparte: su
+  ritmo cuenta lo que emite, cada evento en el instante en que sale, y se dice
+  así, como lo que emite. No es medición nueva y por eso nunca entra al
+  caudal.
 - El ritmo no tiene siglas ni clases. Se dice con su número y su unidad: «0.2
   datos por segundo», «dos datos por segundo». Las siglas DPM, DPS y DPMS
   siguen diciendo solo frescura (§1).
-- Un dato sin ventana no tiene ritmo que decir.
+- Un dato sin ventana no tiene ritmo que decir, salvo una emisión al aire, que
+  emite aunque nadie la haya recibido todavía.
 
 ---
 
@@ -274,6 +286,8 @@ dos veces. El protocolo no cruza identidades entre sistemas.
 - Por cada refresco: sistema, dato, instante del refresco, número de
   observaciones nuevas, modo (servido o custodiado) y, cuando la fuente es por
   evento o la vía es de entrega, la peor latencia medida en ese minuto.
+- Por cada minuto de una emisión al aire (§4): lo que emitió, haya o no
+  entregas.
 - Por cada día: sistema, fecha, número de usuarios distintos que recibieron al
   menos un dato en clase.
 
