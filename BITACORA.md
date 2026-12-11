@@ -47,6 +47,7 @@ Las horas son UTC.
 | 2026-12-10 | DabtcAvila | «México, capa por capa» entra a la portada del Observatorio, después de las cinco capas en vivo, y a la página del protocolo, bajo la lista de sistemas adheridos. En la portada es una tarjeta que pasa sola por cuatro vistas: no se descarga hasta que la sección está cerca, lee nueve veces al abrir (unos 320 KB), luego una vuelta cada diez minutos, y nada cuando sale de la pantalla. | [sitio#212](https://github.com/Datos-Mexico/datos-mexico-site/pull/212), <https://datosmexico.org>, <https://datosmexico.org/dpm> |
 | 2026-12-10 | DabtcAvila | Cada sistema adherido, en su lámina y con sus propios datos públicos. BPM Stream: el latido, el set entero por bandas y el pulso de quien lo oyó sobre la música (solo rutas de consulta: nunca se abre el enchufe en vivo, para no contar como oyente). Network Alert: el globo, los países con señales de corte, lo urgente, las plataformas, México y sus fuentes. INDEPAR: las afores mes por mes desde 1997 (dinero y cuentas, comisión, ahorro voluntario y traspasos). ReparaCDMX: la ciudad, qué falla, cuánto cuesta, si se repara, cómo crece y su día. Cada lámina lee solo mientras se ve, y dice qué de lo que muestra no está declarado en el protocolo. | <https://dpm-en-vivo.davidfernando.workers.dev> (vista previa) |
 | 2026-12-10 | DabtcAvila | «Todo conectado»: un solo modelo en tres dimensiones con lo que publican los cinco sistemas. El pulso al centro, un tronco por sistema, una rama por dato y, en cada dato, un punto por registro real leído de su toma pública: 13,686 al publicarlo (sismos, focos, estaciones, vuelos, aeronaves, buques, compases del set, lecturas de pulso, avisos, meses de cada afore, reparaciones). Tocar un punto dice qué registro es. Cada luz es una observación que llegó al pulso; la vista «24 horas» repite, hora por hora, lo que la serie contó en el día (129,178 al publicarlo) y «Relojes» pone las mismas neuronas sobre la regla del tiempo. Queda en una página con las siete láminas, cómo se lee y las rutas públicas para comprobarlo. | <https://dpm-en-vivo.davidfernando.workers.dev> (vista previa) |
+| 2026-12-11 | DabtcAvila | Protocolo 0.8.0: una emisión está al aire aunque nadie la reciba. La 0.7.0 decía lo contrario y el canal de BPM Stream, que suena sin parar desde el 9 de diciembre, tenía ante el pulso un solo día con reporte de siete. Ahora el sistema reporta cada minuto lo que emite (los golpes del set y los pulsos guardados que laten con él) y eso se cuenta como emitido: suma al ritmo y nunca al caudal. La clase sigue saliendo de entregas reales a personas. El registro y la ficha dicen el canal por sus pulsos: «ocho pulsos latiendo en vivo al mismo ritmo». | [`CHANGELOG.md`](CHANGELOG.md), [api#63](https://github.com/Datos-Mexico/datos-mexico-api/pull/63), [`fichas/bpm-stream.md`](fichas/bpm-stream.md), <https://latidos.bpm-stream.com/v1/toma/emision> |
 
 ## Lo que costó trabajo
 
@@ -126,3 +127,11 @@ Cada punto remite a la entrada o al documento donde quedó registrado.
     haberlos declarado cuelgan aparte, marcados. Leer 23 rutas al abrir cuesta:
     se hace una vez, luego cada diez minutos, y solo con el lienzo a la vista
     (entradas del 2026-12-10).
+13. **Una regla que apagaba a quien nunca se apaga.** La 0.7.0 decía «una emisión
+    existe cuando alguien la recibe». Sonaba prudente y era falsa: un canal que
+    transmite sin parar quedaba, en el registro, como un sistema que reportó un
+    día de siete. El error no estaba en el canal sino en la regla. Se separó lo
+    que se había mezclado: lo que un canal **emite** (se cuenta siempre, es su
+    ritmo) y lo que el mundo le deja **medir** de nuevo (entra una vez, es el
+    caudal). Con las dos cifras aparte se puede decir todo lo que el canal hace
+    sin inflar nada (entrada del 2026-12-11).
