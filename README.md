@@ -35,8 +35,12 @@ de cumplirse.
 - **[Plantillas](plantillas/)** — la ficha de adhesión para un sistema nuevo.
 - **[¿Tiene México un dato por segundo?](docs/fuentes-por-minuto.md)** — investigación abierta: lo medido y lo pendiente.
 - **[Auditorías](auditorias/)** — la 001, a ReparaCDMX, del 1 de noviembre de 2026; la 002, al clima oficial de Datos México, del 10 de noviembre de 2026.
-- **Vigilancia** — `tools/vigilancia.mjs` corre cada diez minutos desde GitHub Actions y
-  abre un issue «vigilancia» si el pulso deja de evaluar.
+- **Vigilancia** — dos redes. El propio pulso avisa por correo a quien lo opera cuando la
+  cara pública de un dato falla tres comprobaciones seguidas (a los treinta minutos de
+  empezar la falla). Y `tools/vigilancia.mjs`, desde GitHub Actions y fuera de Cloudflare,
+  abre un issue «vigilancia» si el pulso deja de evaluar o si un dato dejó de coincidir;
+  está programada cada diez minutos y GitHub la corre cuando tiene lugar: medido, una vez
+  cada nueve horas.
 - **[Pulso local](pulso-local/)** — el pulso en tu máquina, con Docker: el mismo
   código de producción, un sistema de ejemplo que le reporta y un tablero.
 - **[Changelog](CHANGELOG.md)** — todas las versiones del protocolo, con fecha
