@@ -84,8 +84,8 @@ Idéntico, porque es el mismo código:
   Las rutas `/dpm/v1`, sus validaciones, el cálculo de la clase, la comprobación
   de cara pública y el estado de adhesión son los de `api/src/dpm/`, sin
   modificar.
-- **El esquema.** La base se crea con `api/src/dpm/schema.sql` y la migración
-  `schema_0_5.sql` de ese mismo commit.
+- **El esquema.** La base se crea con `api/src/dpm/schema.sql` y las migraciones
+  `schema_0_5.sql` y `schema_0_7.sql` de ese mismo commit.
 - **Las reglas.** Ventana de 60 minutos, plazo de puntualidad de 5 minutos,
   comprobación cada 10 minutos, dirección de comprobación obligatoriamente
   https, llave de reporte por sistema guardada solo como hash.
