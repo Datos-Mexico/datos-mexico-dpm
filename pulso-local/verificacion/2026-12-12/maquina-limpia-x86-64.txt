@@ -1,0 +1,21 @@
+arquitectura: x86_64 · núcleo: 7.0.0-1018-aws
+docker 29.4.2 (linux/amd64)
+Docker Compose version v5.1.3
+08:21:23 UTC · el pulso responde en http://localhost:8787: protocolo 0.8.0
+08:21:23 UTC · sistema registrado con adhesión declarada; dato declarado a las 08:21:23, clase «sin-ventana», cota de la fuente 5010 ms
+08:22:04 UTC · primer resumen por minuto recibido por el pulso a las 08:22:02
+08:30:00 UTC · comprobación de las 08:30: el pulso leyó la cara pública por https (104 refrescos vistos, 92 reportados) → coincide
+08:30:00 UTC · arranque comprobado
+09:27:01 UTC · clase «DPM» desde 2026-12-12T09:22:00.000Z, W = 5006 ms, evaluado 2026-12-12T09:22:00.000Z a las 09:27:00
+09:27:01 UTC ·   historial: 2026-12-12T09:22:00.000Z · DPM · W = 5006 ms
+sistema detenido a las 09:27:01 UTC
+09:32:01 UTC · clase «fuera-de-clase» desde 2026-12-12T09:27:00.000Z, W = 62958 ms, evaluado 2026-12-12T09:27:00.000Z a las 09:32:00
+09:32:01 UTC ·   historial: 2026-12-12T09:22:00.000Z · DPM · W = 5006 ms
+09:32:01 UTC ·   historial: 2026-12-12T09:27:00.000Z · fuera-de-clase · W = 62958 ms
+08:30 coincide · vistos 104 · reportados 92
+08:40 coincide · vistos 224 · reportados 212
+08:50 coincide · vistos 343 · reportados 331
+09:00 coincide · vistos 463 · reportados 451
+09:10 coincide · vistos 583 · reportados 571
+09:20 coincide · vistos 703 · reportados 691
+09:30 sin-respuesta · vistos null · reportados 671

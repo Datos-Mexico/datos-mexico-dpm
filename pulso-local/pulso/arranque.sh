@@ -13,14 +13,18 @@ AUTORIDAD=/autoridad    # volumen: el certificado de la autoridad local (solo le
 chmod 600 "$PROPIO/secret-key" "$PROPIO/clave-admin"
 printf 'SECRET_KEY=%s\n' "$(cat "$PROPIO/secret-key")" > .dev.vars
 
-# 2. La base del pulso, con el esquema de la API en el commit fijado (api/src/dpm). schema.sql es idempotente; la migración
-#    0.5 agrega columnas y solo puede aplicarse una vez, así que queda anotada en el volumen.
+# 2. La base del pulso, con el esquema de la API en el commit fijado (api/src/dpm). schema.sql es idempotente; las
+#    migraciones 0.5 y 0.7 agregan columnas y solo pueden aplicarse una vez, así que cada una queda anotada en el volumen
+#    (un volumen que viene de un pulso anterior recibe solo las que le faltan).
 d1() { npx wrangler d1 execute "$1" --local --persist-to "$ESTADO" "$2" "$3" >/dev/null; }
 d1 datosmexico-api-dpm --file api/src/dpm/schema.sql
-if [ ! -f "$ESTADO/migracion-0.5-aplicada" ]; then
-  d1 datosmexico-api-dpm --file api/src/dpm/schema_0_5.sql
-  echo "$API_COMMIT" > "$ESTADO/migracion-0.5-aplicada"
-fi
+for version in 0.5 0.7; do
+  archivo="api/src/dpm/schema_$(echo "$version" | tr . _).sql"
+  if [ -f "$archivo" ] && [ ! -f "$ESTADO/migracion-$version-aplicada" ]; then
+    d1 datosmexico-api-dpm --file "$archivo"
+    echo "$API_COMMIT" > "$ESTADO/migracion-$version-aplicada"
+  fi
+done
 
 # 3. El administrador local (el papel del Observatorio: registrar sistemas y emitir llaves).
 node admin-local.mjs "$PROPIO/clave-admin" > /tmp/admin-local.sql

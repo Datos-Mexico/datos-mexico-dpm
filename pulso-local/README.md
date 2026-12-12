@@ -84,8 +84,8 @@ Idéntico, porque es el mismo código:
   Las rutas `/dpm/v1`, sus validaciones, el cálculo de la clase, la comprobación
   de cara pública y el estado de adhesión son los de `api/src/dpm/`, sin
   modificar.
-- **El esquema.** La base se crea con `api/src/dpm/schema.sql` y la migración
-  `schema_0_5.sql` de ese mismo commit.
+- **El esquema.** La base se crea con `api/src/dpm/schema.sql` y las migraciones
+  `schema_0_5.sql` y `schema_0_7.sql` de ese mismo commit.
 - **Las reglas.** Ventana de 60 minutos, plazo de puntualidad de 5 minutos,
   comprobación cada 10 minutos, dirección de comprobación obligatoriamente
   https, llave de reporte por sistema guardada solo como hash.
@@ -125,6 +125,7 @@ pulso-local/
   verificacion/
     comprueba.mjs            comprueba el arranque y espera una clase, sin acelerar nada
     2026-12-03.md            la corrida de verificación, con los registros del pulso
+    2026-12-12.md            la corrida de verificación con el pulso 0.8.0
 ```
 
 El sistema de ejemplo no trae su propia implementación del reporte: usa
@@ -188,7 +189,7 @@ espera además la hora de historia, comprueba que aparece DPM, detiene el
 sistema y comprueba que la clase se cae sola.
 
 Lo que se comprobó al construir este pulso local, con sus instantes, está en
-[`verificacion/2026-12-03.md`](verificacion/2026-12-03.md) y en
+[`verificacion/2026-12-12.md`](verificacion/2026-12-12.md) (pulso 0.8.0; la primera, con el pulso 0.6.0, en [`verificacion/2026-12-03.md`](verificacion/2026-12-03.md)) y en
 [`BITACORA.md`](../BITACORA.md): tres corridas, la última en máquinas limpias
 de las dos arquitecturas. No se ha probado con Podman, ni en Windows, ni en una
 Mac con procesador Intel.
