@@ -6,8 +6,23 @@
 
 La insignia es la marca visible de adhesión al Protocolo DPM. Un sistema
 adherido la muestra en un lugar permanente (pie de página, pantalla de
-información, sección «acerca de») con enlace a este repositorio o a la página
-del protocolo en datosmexico.org.
+información, sección «acerca de») con enlace a la red del sistema en el pulso,
+a la página del protocolo en datosmexico.org o a este repositorio.
+
+## A dónde lleva
+
+Lo recomendado es que lleve a **la red del sistema**, que sirve el pulso:
+
+```
+https://api.datosmexico.org/dpm/red/{sistema}
+```
+
+Es una página, no parte del contrato del pulso: muestra cómo nacen los datos
+que el sistema declaró, sus tres relojes, su clase y cada observación que el
+pulso le contó en su último minuto completo. Todo lo que dibuja sale de
+`/dpm/v1/sistemas/{sistema}`, de `/dpm/v1/serie` y de las tomas públicas de
+cada dato. Desde ahí se sigue a la página del protocolo y a este repositorio.
+Quien toca la insignia ve primero al sistema; después, la regla.
 
 ## La insignia es viva
 
@@ -37,8 +52,8 @@ declarada, como imagen estática servida desde este repositorio.
 HTML:
 
 ```html
-<a href="https://github.com/Datos-Mexico/datos-mexico-dpm">
-  <img src="https://api.datosmexico.org/dpm/v1/insignia/repara.svg"
+<a href="https://api.datosmexico.org/dpm/red/reparacdmx">
+  <img src="https://api.datosmexico.org/dpm/v1/insignia/reparacdmx.svg"
        alt="Sistema adherido al Protocolo DPM de Datos México" height="20">
 </a>
 ```
@@ -46,7 +61,7 @@ HTML:
 Markdown:
 
 ```markdown
-[![Protocolo DPM](https://api.datosmexico.org/dpm/v1/insignia/repara.svg)](https://github.com/Datos-Mexico/datos-mexico-dpm)
+[![Protocolo DPM](https://api.datosmexico.org/dpm/v1/insignia/reparacdmx.svg)](https://api.datosmexico.org/dpm/red/reparacdmx)
 ```
 
 ## Lo que la insignia no dice
