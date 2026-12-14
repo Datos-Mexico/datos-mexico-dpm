@@ -4,6 +4,16 @@ Todas las versiones del protocolo, con fecha y motivo. Versionado semántico;
 hasta la 1.0, cualquier cambio en definiciones, umbrales o reglas de
 degradación incrementa la versión menor.
 
+## Sin cambio de versión · 2026-12-14
+
+La insignia lleva a la red del sistema. No cambia ninguna definición, umbral ni
+regla de degradación: por eso no cambia la versión.
+
+- `INSIGNIA.md`, «A dónde lleva»: lo recomendado es que la insignia lleve a la
+  red del sistema que sirve el pulso (`/dpm/red/{sistema}`): sus datos, uno por
+  uno, hasta el pulso. La página del protocolo y este repositorio siguen siendo
+  destinos válidos. `GUIA-ADHESION.md` §6 trae el enlace nuevo en su ejemplo.
+
 ## 0.8.0 · 2026-12-11
 
 Una emisión está al aire aunque nadie la reciba. Motivo (decisión del

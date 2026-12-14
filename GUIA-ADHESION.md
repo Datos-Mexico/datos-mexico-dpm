@@ -120,12 +120,13 @@ Tres comprobaciones seguidas que no coincidan sacan al dato de clase. En `ejempl
 ## 6. Pon la insignia
 
 ```html
-<a href="https://datosmexico.org/dpm">
+<a href="https://api.datosmexico.org/dpm/red/mi-sistema">
   <img src="https://api.datosmexico.org/dpm/v1/insignia/mi-sistema.svg" alt="Sistema adherido al Protocolo DPM de Datos México" height="20">
 </a>
 ```
 
 La sirve el pulso: dice tu estado y, cuando la tengas, tu clase. No se puede falsear porque no la controlas.
+Lleva a la red de tu sistema (`/dpm/red/mi-sistema`), que también sirve el pulso: tus datos, uno por uno, hasta el pulso.
 
 ## 7. Qué verás, y cuándo
 
