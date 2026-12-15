@@ -4,6 +4,29 @@ Todas las versiones del protocolo, con fecha y motivo. Versionado semántico;
 hasta la 1.0, cualquier cambio en definiciones, umbrales o reglas de
 degradación incrementa la versión menor.
 
+## 0.9.0 · 2026-12-14
+
+Un cálculo puede ser por segundo si cualquiera lo puede rehacer. Motivo
+(decisión del responsable del observatorio): un pasivo laboral, una pensión
+proyectada o cualquier cuenta que depende del tiempo cambia en cada instante
+aunque sus insumos se publiquen por día. Con la cota de la fuente (§4) ese
+cálculo quedaba acotado por su insumo más lento, como si el tiempo no corriera.
+La medida de la frescura no cambia.
+
+- `PROTOCOLO.md` §4, «El cálculo como fuente»: un sistema que calcula un valor a
+  partir del instante y de datos publicados es la fuente de su cálculo. Cuatro
+  reglas: se puede rehacer (dirección pública con la fórmula y los insumos),
+  cada insumo es su propio dato con su propia clase y su fecha en cada valor,
+  calcular no es medir (ritmo sí, caudal nunca) y simular no es medir (se
+  rotula, publica su semilla y se reproduce).
+- `PROTOCOLO.md` §4 bis: el ritmo de un cálculo cuenta los valores que calcula.
+- `PROTOCOLO.md` §9: el protocolo no certifica un cálculo; que esté en clase no
+  lo vuelve el que firmaría un especialista.
+- `PULSO.md` §4: un cálculo se reporta como una emisión al aire, con
+  `observaciones` = 0.
+- No cambia ninguna clase, ningún umbral ni el cálculo del caudal: el pulso ya
+  recibe estos minutos desde la 0.8.0.
+
 ## Sin cambio de versión · 2026-12-14
 
 La insignia lleva a la red del sistema. No cambia ninguna definición, umbral ni

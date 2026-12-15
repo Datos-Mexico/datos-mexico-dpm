@@ -1,6 +1,6 @@
 # Protocolo DPM · Datos Por Minuto
 
-**Versión 0.8.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
+**Versión 0.9.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
 
 ## 0. Qué es este documento
 
@@ -142,6 +142,35 @@ honesta:
   con entregas (§6). Una emisión que nadie ha recibido todavía no tiene clase,
   aunque tenga ritmo.
 
+**El cálculo como fuente.** Un sistema que calcula un valor a partir del
+instante y de datos ya publicados (un pasivo que avanza con el tiempo, una
+proyección que se rehace cada segundo) es la fuente de su cálculo. Sus eventos
+son los valores que calcula, cada uno en el instante al que se refiere, y su
+frescura se mide como la de cualquier evento: del instante al que se refiere el
+valor al instante en que la persona lo tiene. La cota de la fuente se aplica a
+cada insumo, no al tiempo: el instante no se publica, transcurre. Cuatro reglas
+lo mantienen honesto:
+
+- Se puede rehacer. El sistema publica, sin llave, una dirección donde
+  cualquiera pide el valor de cualquier instante y recibe el mismo número, con
+  la fórmula y los insumos con que se hizo. Un valor que nadie puede rehacer no
+  es un cálculo para este protocolo.
+- Cada insumo es su propio dato. Lo que el cálculo toma de una fuente (una
+  curva de tasas, una tabla, una población) se declara aparte, con sus tres
+  relojes y su clase. El cálculo no lo vuelve más fresco: cada valor entregado
+  dice la fecha de cada insumo con que se hizo. Una curva diaria sigue siendo
+  diaria aunque el pasivo que descuenta se entregue cada segundo.
+- Calcular no es medir. Lo calculado suma al ritmo del dato (§4 bis) y nunca al
+  caudal (§7): no es una observación de la fuente. Lo medido entra una sola vez,
+  cuando ocurre, por el dato de su insumo.
+- Simular no es medir, y se dice. Un valor que sale de escenarios al azar se
+  rotula «simulado» donde se muestra, publica su semilla y se reproduce igual
+  desde la dirección de la primera regla.
+
+Como la emisión, un cálculo está al aire mientras su sistema lo calcula: reporta
+cada minuto lo que calculó, lo reciba alguien o no, y su clase sale de las
+entregas reales a personas.
+
 ---
 
 ## 4 bis. Ritmo
@@ -159,10 +188,10 @@ cuántos datos por segundo trae mientras fluye.
   de los minutos que reportaron: es el ritmo del dato mientras fluye, no su
   promedio del día.
 - Un dato medido se cuenta una vez, cuando ocurre. Volver a entregar o repetir
-  un dato que ya entró no suma ritmo. La emisión (§4) es el caso aparte: su
-  ritmo cuenta lo que emite, cada evento en el instante en que sale, y se dice
-  así, como lo que emite. No es medición nueva y por eso nunca entra al
-  caudal.
+  un dato que ya entró no suma ritmo. La emisión y el cálculo (§4) son los
+  casos aparte: su ritmo cuenta lo que emiten o calculan, cada evento en el
+  instante en que sale o al que se refiere, y se dice así. No es medición nueva
+  y por eso nunca entra al caudal.
 - El ritmo no tiene siglas ni clases. Se dice con su número y su unidad: «0.2
   datos por segundo», «dos datos por segundo». Las siglas DPM, DPS y DPMS
   siguen diciendo solo frescura (§1).
@@ -371,6 +400,10 @@ protocolo gobierna el subconjunto de datos que se mueven en minutos o menos.
 **No es una medida de calidad.** Un dato en clase DPM que está mal, está mal.
 La clase dice cada cuánto se refresca, no si es correcto. La corrección la
 gobiernan la verificación y las reglas del Observatorio.
+
+**No certifica un cálculo.** Un cálculo en clase (§4) es fresco y se puede
+rehacer; no por eso es el que firmaría un especialista. Lo que vale el número lo
+gobiernan su método y quien lo firma, no este protocolo.
 
 **No es un ranking entre sistemas.** El registro no ordena a los sistemas por
 clase ni por caudal.
