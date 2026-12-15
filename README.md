@@ -3,7 +3,7 @@
 [![Sitio: datosmexico.org](https://img.shields.io/badge/sitio-datosmexico.org-111111)](https://datosmexico.org)
 [![Licencia: CC BY 4.0](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
 [![Protocolo: 0.10.0](https://img.shields.io/badge/protocolo-0.10.0-blue)](CHANGELOG.md)
-[![Sistemas adheridos: 2 verificados · 3 declarados](https://img.shields.io/badge/sistemas%20adheridos-2%20verificados%20%C2%B7%203%20declarados-lightgrey)](REGISTRO.md)
+[![Sistemas adheridos: 2 verificados · 4 declarados](https://img.shields.io/badge/sistemas%20adheridos-2%20verificados%20%C2%B7%204%20declarados-lightgrey)](REGISTRO.md)
 
 Sede del **Protocolo DPM · Datos Por Minuto** del Observatorio Datos México:
 el régimen bajo el cual un sistema declara, mide y presume la frescura de los
@@ -72,11 +72,12 @@ octubre). El pulso está en producción en la API del Observatorio
 documentación en [api.datosmexico.org/docs](https://api.datosmexico.org/docs),
 etiqueta `dpm`) desde el 31 de octubre de 2026 y evalúa cada minuto.
 
-Cinco sistemas adheridos. Dos con adhesión **verificada** desde el 7 de
-noviembre de 2026, Datos México y ReparaCDMX, que reportan cada día; tres con
-adhesión **declarada**, INDEPAR, BPM Stream y Network Alert, que ya reportan y
-pasan a verificada cuando el pulso les cuente siete días seguidos con reporte.
-Es la lectura del pulso del 11 de diciembre de 2026 a las 07:19 UTC. Las
+Seis sistemas adheridos. Dos con adhesión **verificada** desde el 7 de
+noviembre de 2026, Datos México y ReparaCDMX, que reportan cada día; cuatro con
+adhesión **declarada**, INDEPAR, BPM Stream, Network Alert y Flujo actuarial en
+vivo, que ya reportan y pasan a verificada cuando el pulso les cuente siete días
+seguidos con reporte.
+Es la lectura del pulso del 15 de diciembre de 2026 a las 04:02 UTC. Las
 clases cambian solas minuto a minuto y las cifras del protocolo (caudal y
 usuarios DPM diarios) solo las enuncia el pulso: están en `/estado`, no aquí.
 

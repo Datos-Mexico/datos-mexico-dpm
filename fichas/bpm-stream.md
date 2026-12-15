@@ -51,7 +51,7 @@ son abiertas, sin llave y sin cuenta. El ritmo de cada dato lo mide el pulso.
 
 ## Usuarios
 
-- **Cómo cuenta el sistema a sus usuarios distintos por día:** no los cuenta. En los latidos, cada sesión numera a quien comparte sin saber quién es, y quien vuelve a entrar cuenta de nuevo: no sirve para contar personas distintas del día. Desde el 2026-11-06 el sitio usa la analítica agregada de su proveedor de alojamiento, sin cookies y sin identificar a nadie: da totales de páginas vistas, no personas distintas. Su aviso de cookies lo declara así.
+- **Cómo cuenta el sistema a sus usuarios distintos por día:** desde el 2026-12-15 cuenta los reproductores distintos (la página o la app) que escucharon un set con sonido ese día. Cada reproductor manda un identificador al azar que guarda solo ese día y cambia al siguiente; no lleva nombre, cuenta ni dirección de red. El receptor guarda de él solo una huella recortada (SHA-256), cuenta las distintas al cerrar el día y las borra después de reportar. Su aviso de privacidad y su aviso de cookies lo declaran así. En los latidos, cada sesión sigue numerando a quien comparte sin saber quién es. Hasta el 2026-12-14 no contaba personas distintas.
 - **Desde cuándo existe ese conteo:** no existe.
 - **Cifras documentadas con fecha:** ninguna.
 
@@ -61,7 +61,7 @@ son abiertas, sin llave y sin cuenta. El ritmo de cada dato lo mide el pulso.
 - **Latidos en vivo:** el receptor reporta cada minuto que tuvo entregas ocho segundos después de cerrarlo, por vía de entrega (`PULSO.md` §4), y declara el dato la primera vez de cada día. En producción desde el 2026-12-09 a las 21:52 UTC; los minutos de ese día anteriores a esa hora se mandaron juntos y el pulso los guardó como tardíos, que no cuentan para la clase.
 - **Emisión en vivo:** el mismo receptor reporta cada minuto lo que cada canal emitió, lo reciba alguien o no (protocolo 0.8.0, `PROTOCOLO.md` §4; en producción desde el 2026-12-11): los golpes del set según su rejilla y las lecturas de pulso guardadas que suenan en ese tramo, como eventos, con cero observaciones; si alguna pantalla tuvo el set sonando, además sus entregas. Lo emitido suma al ritmo del dato y nunca al caudal. Hasta la 0.7.0 solo reportaba los minutos en que al menos una pantalla tuvo un set sonando, y por eso el pulso sabía de pocos minutos de un canal que no se detiene desde el 2026-12-09. El receptor lo declara desde el 2026-12-10 a las 01:22 UTC y reportó sus primeros minutos ese mismo día, con una persona oyendo un set. Los dos datos del receptor se declaran en el catálogo aunque no haya nada que reportar, para que su toma esté a la vista.
 - **Antes:** del 2026-10-31 al 2026-12-08 cada corrida semanal se reportó como ingesta verificada. El pulso guarda seis, de corridas del 2026-10-20 al 2026-12-08; cada una contó todas las fechas próximas, confirmadas o no, y dice cuántas confirmó. Mientras la adhesión siga declarada no cuentan en el caudal; si pasa a verificada, el pulso cuenta las que tengan menos de 30 días (`PULSO.md` §8).
-- **Cómo reporta el conteo diario de usuarios:** no reporta. El protocolo solo cuenta a quien recibe un dato en clase (§7); el pulso todavía no le ha dado clase a ninguno, y el sistema no cuenta personas distintas.
+- **Cómo reporta el conteo diario de usuarios:** diez minutos después de cerrar cada día (hora del centro de México) el receptor le reporta el número al pulso (`POST /dpm/v1/usuarios`), con su método y el dato `emision-en-vivo`. El primer día que reporta es el 2026-12-15.
 
 ## Insignia
 
