@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" role="img" aria-label="Cómo fluye el protocolo: la fuente publica, el sistema trae el dato y lo entrega a las personas; el sistema reporta al pulso cada minuto, el pulso lo comprueba cada diez minutos y produce las cifras públicas">
+<title>Cómo fluye el protocolo: la fuente publica, el sistema trae el dato y lo entrega a las personas; el sistema reporta al pulso cada minuto, el pulso lo comprueba cada diez minutos y produce las cifras públicas</title>
+<style>
+  .k{fill:#fafaf9}
+  .t{font:600 15px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1c1917}
+  .s{font:400 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#57534e}
+  .a{font:600 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#b45309}
+  .l{stroke:#a8a29e;stroke-width:1.6;fill:none}
+  .c{stroke:#b45309;stroke-width:2;fill:none}
+  .f{fill:#b45309}
+  .b{fill:none;stroke:#a8a29e;stroke-width:1.6}
+  @media (prefers-color-scheme: dark){
+    .k{fill:#1c1917}.t{fill:#f5f5f4}.s{fill:#a8a29e}.a{fill:#f59e0b}
+    .l,.b{stroke:#78716c}.c{stroke:#f59e0b}.f{fill:#f59e0b}
+  }
+</style>
+<rect class="k" x="0" y="0" width="720" height="310" rx="12"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8a29e"/></marker></defs>
+<rect class="b" x="20" y="30" width="136" height="64" rx="10"/>
+<text class="t" x="88" y="58" text-anchor="middle">Fuente</text>
+<text class="s" x="88" y="78" text-anchor="middle">publica el dato</text>
+
+<rect class="b" x="287" y="30" width="146" height="64" rx="10"/>
+<text class="t" x="360" y="58" text-anchor="middle">Sistema</text>
+<text class="s" x="360" y="78" text-anchor="middle">lo trae y lo entrega</text>
+
+<rect class="b" x="564" y="30" width="136" height="64" rx="10"/>
+<text class="t" x="632" y="58" text-anchor="middle">Personas</text>
+<text class="s" x="632" y="78" text-anchor="middle">lo reciben</text>
+
+<path class="l" d="M156 62H283" marker-end="url(#g)"/>
+<text class="s" x="220" y="52" text-anchor="middle">refresco</text>
+<path class="l" d="M433 62H560" marker-end="url(#g)"/>
+<text class="s" x="497" y="52" text-anchor="middle">consulta o entrega</text>
+
+<path class="c" d="M335 94V172" marker-end="url(#p)"/>
+<text class="a" x="325" y="138" text-anchor="end">reporta cada minuto</text>
+<path class="c" d="M385 172V98" stroke-dasharray="4 5" marker-end="url(#p)"/>
+<text class="a" x="395" y="138">comprueba cada 10 min</text>
+
+<circle class="c" cx="360" cy="212" r="34"/>
+<circle class="c" cx="360" cy="212" r="22"/>
+<circle class="f" cx="360" cy="212" r="7"/>
+<text class="t" x="360" y="272" text-anchor="middle">Pulso</text>
+<text class="s" x="360" y="292" text-anchor="middle">el reloj común</text>
+
+<path class="c" d="M398 212H478" marker-end="url(#p)"/>
+<text class="t" x="490" y="206">Cifras públicas</text>
+<text class="s" x="490" y="226">clase · ritmo · personas · caudal</text>
+
+</svg>
