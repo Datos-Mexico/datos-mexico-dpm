@@ -8,7 +8,7 @@
 - **Qué entrega a las personas:** el pasivo laboral (prima de antigüedad e indemnización legal de la Ley Federal del Trabajo) de una plantilla anónima, calculado para cada segundo; la tasa de descuento que da la curva de Bonos M de Banxico de cada día hábil; y escenarios simulados de ese pasivo al 31 de diciembre. Es un experimento: el cálculo es real y se puede rehacer, pero no es una valuación firmada por una actuaria.
 - **Fecha de adhesión declarada:** 2026-12-14
 - **Fecha de adhesión verificada:** por verificar. La fija el pulso cuando haya recibido un reporte a tiempo en cada uno de siete días completos (`PULSO.md` §8).
-- **Ficha puesta al día:** 2026-12-14
+- **Ficha puesta al día:** 2026-12-15
 
 ## Cómo nace cada dato
 
@@ -22,8 +22,8 @@
 | Dato | Fuente | Reloj de la fuente | Reloj del refresco | Última verificación | Modo (servido · custodiado) | Clase |
 |---|---|---|---|---|---|---|
 | Curva de Bonos M, `curva-bonos-m` | Banxico, vector de precios CF300 | por calendario: cada día hábil | una vez al día, cuando Banxico la publica; cada curva nueva se reporta al pulso como ingesta | en cada curva: el rendimiento de cada tramo se recalcula desde su precio, su cupón y su plazo | custodiado | fuera de clase por su fuente: es diaria |
-| Pasivo laboral en vivo, `pasivo-en-vivo` | el propio sistema: un cálculo (`PROTOCOLO.md` §4, «El cálculo como fuente») | por evento: un valor por segundo, calculado para ese segundo | entrega a cada persona conectada, un valor por segundo; sin nadie conectado, un valor por minuto | cada valor se rehace en `/v1/calculo?instante=…` con la fórmula y los insumos | custodiado | por medir; la fija el pulso con la peor demora entre el segundo de un valor y su entrega |
-| Escenarios al cierre, `escenarios-al-cierre` | el propio sistema: una simulación | por evento: mil escenarios por segundo | igual que el pasivo | cada segundo se reproduce en `/v1/escenarios?segundo=…` con su semilla | custodiado | por medir; simulado: nunca cuenta como observación |
+| Pasivo laboral en vivo, `pasivo-en-vivo` | el propio sistema: un cálculo (`PROTOCOLO.md` §4, «El cálculo como fuente») | por evento: cada cálculo es un valor nuevo | vía de consulta: un cálculo cada medio segundo, lo vea alguien o no (desde el 2026-12-15) | cada valor se rehace en `/v1/calculo?instante=…` con la fórmula y los insumos | custodiado | la fija el pulso con el peor intervalo entre dos cálculos de la última hora |
+| Escenarios al cierre, `escenarios-al-cierre` | el propio sistema: una simulación | por evento: mil escenarios por segundo | vía de consulta: se rehacen cada medio segundo, lo vea alguien o no; cada segundo entran a la campana del día (`/v1/campana`) | cada segundo se reproduce en `/v1/escenarios?segundo=…` con su semilla | custodiado | la fija el pulso con el peor intervalo entre dos cálculos; simulado: nunca cuenta como observación |
 
 La plantilla es un insumo más: hoy son mil personas sintéticas, sin datos de nadie. Si entran datos reales, entran anónimos y agrupados, sin nombre de empresa ni de persona, y esta ficha lo dirá.
 
@@ -33,7 +33,9 @@ La plantilla es un insumo más: hoy son mil personas sintéticas, sin datos de n
 |---|---|
 | `curva-bonos-m` | `https://flujo.valuacionactuarial.mx/v1/toma/curva-bonos-m` |
 | `pasivo-en-vivo` | `https://flujo.valuacionactuarial.mx/v1/toma/pasivo-en-vivo` (el valor de este segundo); un valor por segundo en `https://flujo.valuacionactuarial.mx/v1/en-vivo` |
-| `escenarios-al-cierre` | `https://flujo.valuacionactuarial.mx/v1/toma/escenarios-al-cierre` |
+| `escenarios-al-cierre` | `https://flujo.valuacionactuarial.mx/v1/toma/escenarios-al-cierre`; la campana del día en `https://flujo.valuacionactuarial.mx/v1/campana` |
+
+Lecturas para rehacer y entender el cálculo: `/v1/flujos` (cómo nace la obligación: pago esperado, valor presente y parte devengada por año y causa), `/v1/diario` (el pasivo con la curva de cada día hábil), `/v1/curvas` (todas las curvas usadas) y `/v1/plantilla` (la plantilla anónima).
 
 ## Usuarios
 
@@ -43,8 +45,8 @@ La plantilla es un insumo más: hoy son mil personas sintéticas, sin datos de n
 
 ## Reporte al pulso
 
-- **Cómo reporta:** cada minuto, el reloj del servicio manda el resumen de los minutos cerrados hace dos a cuatro minutos (`PULSO.md` §4): por cada dato calculado, los segundos distintos calculados (eventos; mil por segundo en los escenarios), las entregas, la peor demora de cálculo y la peor demora de entrega, con cero observaciones. Cada curva nueva va como ingesta, con su verificación.
-- **Comprobación de cara pública:** `https://flujo.valuacionactuarial.mx/v1/comprobacion/pasivo-en-vivo` y `…/escenarios-al-cierre`: la última entrega reportada y las entregas de la última hora.
+- **Cómo reporta:** cada minuto, el reloj del servicio deja corriendo el cálculo del minuto siguiente completo (el pasivo y los escenarios cada medio segundo) y manda el resumen de los minutos cerrados hace dos a cuatro minutos (`PULSO.md` §4, vía de consulta): los cálculos del minuto con su primero, su último y el mayor intervalo entre dos seguidos, medido con el reloj; los eventos (un valor por cálculo; mil escenarios por segundo); cero observaciones; y, aparte, las entregas a personas. Cada curva nueva va como ingesta, con su verificación.
+- **Comprobación de cara pública:** `https://flujo.valuacionactuarial.mx/v1/comprobacion/pasivo-en-vivo` y `…/escenarios-al-cierre`: el último cálculo reportado y los cálculos de la última hora.
 
 ## Insignia
 
