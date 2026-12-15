@@ -1,6 +1,6 @@
 # El pulso · especificación técnica
 
-**Protocolo DPM 0.8.0 · 11 de diciembre de 2026**
+**Protocolo DPM 0.9.0 · 14 de diciembre de 2026**
 
 ## 0. Qué es el pulso
 
@@ -129,7 +129,7 @@ lo único que la clase necesita: el peor intervalo.
 | Campo | Tipo | Regla |
 |---|---|---|
 | `minuto` | instante ISO 8601 UTC truncado al minuto | Clave del resumen junto con `sistema` y `dato`. |
-| `refrescos` | entero ≥ 0 | Número de consultas ocurridas dentro del minuto (≥ 1 en la vía de consulta). Un minuto sin refrescos ni entregas **no se reporta**: la ausencia es el dato. La excepción (0.8.0) es una emisión al aire (`PROTOCOLO.md` §4): reporta cada minuto lo que emitió, con `refrescos` = 0, `entregas` = 0 y `eventos` > 0; `primero` y `ultimo` son el primer y el último evento que salió. |
+| `refrescos` | entero ≥ 0 | Número de consultas ocurridas dentro del minuto (≥ 1 en la vía de consulta). Un minuto sin refrescos ni entregas **no se reporta**: la ausencia es el dato. La excepción (0.8.0) es una emisión al aire (`PROTOCOLO.md` §4): reporta cada minuto lo que emitió, con `refrescos` = 0, `entregas` = 0 y `eventos` > 0; `primero` y `ultimo` son el primer y el último evento que salió. Un cálculo (0.9.0, `PROTOCOLO.md` §4) se reporta igual: sus eventos son los valores calculados en el minuto, sus `observaciones` son siempre 0 y su `latencia_fuente_max_ms` es la mayor demora entre el instante al que se refiere un valor y el momento en que quedó calculado. |
 | `primero` · `ultimo` | instantes con milisegundos | Instante del primer y del último refresco del minuto. Si `refrescos` es 1, son iguales. |
 | `intervalo_max_ms` | entero ≥ 0 | Mayor intervalo entre refrescos consecutivos **dentro** del minuto. Si `refrescos` es 1, vale 0. |
 | `observaciones` | entero ≥ 0 | Observaciones nuevas que entraron en el minuto. Un refresco que no trajo nada reporta 0 y sigue siendo refresco. |
