@@ -1,6 +1,6 @@
 # El pulso · especificación técnica
 
-**Protocolo DPM 0.11.0 · 15 de diciembre de 2026**
+**Protocolo DPM 0.12.0 · 15 de diciembre de 2026**
 
 ## 0. Qué es el pulso
 
@@ -23,7 +23,7 @@ versión del protocolo.
 
 1. **El sistema reporta, el pulso juzga.** El sistema entrega hechos (cuándo
    refrescó, cuántas observaciones trajo, cuántas personas atendió). La clase,
-   el caudal y los usuarios DPM diarios los calcula el pulso, nunca el sistema.
+   el caudal y las personas atendidas los calcula el pulso, nunca el sistema.
 2. **El reloj lo pone el sistema; el pulso lo audita.** Cada reporte lleva el
    instante en que ocurrió el hecho, no el instante en que el pulso lo recibió.
    El pulso guarda ambos.
@@ -90,6 +90,7 @@ Para una fuente por evento entregada a la persona en cuanto ocurre:
 | `reloj_fuente_ms` | entero o `null` | Solo para fuentes por calendario: periodo con el que la fuente publica observaciones nuevas, en milisegundos. Es la **cota de la fuente** (`PROTOCOLO.md` §4). Si es `null`, el dato no puede recibir clase. |
 | `latencia_fuente_ms` | entero o `null` | Solo para fuentes por evento: latencia de entrega declarada entre el evento en la fuente y el sistema. Es la cota cuando la ventana no tiene eventos; el pulso la corrige al alza cuando observa una mayor (§7). Si es `null`, el dato no puede recibir clase. |
 | `via` | `consulta` · `entrega` | `PROTOCOLO.md` §6. Por omisión, `consulta`. |
+| `a_demanda` | booleano | `PROTOCOLO.md` §6 (0.12.0). Solo en la vía de consulta: el dato se refresca solo mientras alguien lo consulta, como una pantalla abierta. Su clase sale de las rachas de consultas (§7). Por omisión, `false`. Con `via: entrega`, `422`. |
 | `url_comprobacion` | URL https o `null` | `PROTOCOLO.md` §8 bis. Dirección pública, sin llave, que responde `{ "ultimo_refresco": <instante ISO UTC>, "refrescos_ultima_hora": <entero> }` para este dato. Sin ella el dato no puede estar en clase. |
 | `toma_url` | URL https o wss, o `null` | `PROTOCOLO.md` §6 bis (0.7.0). La toma: dirección pública, sin llave, donde cualquiera se conecta y recibe el dato. No interviene en la clase. `null` u omitida: el dato no publica toma. |
 | `modo` | `servido` · `custodiado` | `PROTOCOLO.md` §6. |
@@ -192,7 +193,7 @@ custodiado.
 
 ---
 
-## 6. Reporte de usuarios
+## 6. Reporte de personas
 
 `POST /dpm/v1/usuarios`
 
@@ -209,9 +210,9 @@ custodiado.
 | Campo | Regla |
 |---|---|
 | `fecha` | Día civil en la zona `America/Mexico_City`, formato `AAAA-MM-DD`. Solo días completos: no se acepta el día en curso ni fechas futuras. |
-| `usuarios_distintos` | Personas distintas que ese día recibieron al menos un dato de los listados en `datos`. Es un conteo, no una lista. |
+| `usuarios_distintos` | Personas distintas que ese día recibieron al menos un dato del sistema, en clase o no (0.12.0). Es un conteo, no una lista. |
 | `metodo` | Texto corto con el mecanismo de conteo. Se publica tal cual. |
-| `datos` | Identificadores de los datos que esas personas recibieron. |
+| `datos` | Opcional desde la 0.12.0: los datos del catálogo que esas personas recibieron, si el sistema los distingue. Uno que no esté declarado, `404`. |
 
 Un reporte por sistema y día. Un segundo reporte para la misma fecha la
 reemplaza si llega dentro de los 7 días siguientes; después, se rechaza.
@@ -252,6 +253,17 @@ nunca hacia atrás.
      (§7 bis): tres fallas seguidas la sacan de clase. Si el dato nunca tuvo
      entregas, la clase es **sin ventana**. Los pasos 2 y 3 no aplican a esta
      vía; el paso 5 usa los resúmenes de la hora medida.
+   - En la **consulta a demanda** (0.12.0, `a_demanda: true`), `W` es el peor
+     intervalo de una racha de consultas: cada `intervalo_max_ms` de un resumen
+     con dos refrescos o más, y cada hueco entre dos resúmenes de minutos
+     vecinos (`primero` del siguiente menos `ultimo` del anterior). Un hueco que
+     cruza un minuto sin resumen no cuenta: ahí terminó la racha, porque nadie
+     lo estaba consultando. Tampoco cuenta el hueco final hasta `T`. Un resumen
+     con un solo refresco y sin vecino no mide nada. Si la ventana no tiene
+     ningún intervalo medido, se mide la hora más reciente que sí lo tuvo, sin
+     límite de antigüedad, y la ficha la publica (`ventana`, con
+     `vigente: false`); sujeta, igual, a la comprobación de cara pública. Si
+     nunca lo tuvo, **sin ventana**. Los pasos 2 y 3 no aplican.
 5. **Cota de la fuente.** Se calcula la clase que correspondería al reloj de
    la fuente con los mismos umbrales y la clase del dato es la **menos fina**
    de las dos.
@@ -269,6 +281,20 @@ nunca hacia atrás.
    escribe un cambio en el historial del dato con el instante `T`. El historial
    es público y no se edita. Si por una evaluación a demanda dos cálculos caen
    en el mismo `T`, el historial conserva el veredicto final de ese `T`.
+
+7. **Lo que se dice de todo dato** (0.12.0), tenga clase o no:
+   - `cadencia`: `W`, dicha en palabras («cada 5 minutos», «llega en 7
+     segundos»). En un dato por consulta que no volvió en toda la ventana es el
+     mayor entre lo que lleva sin volver y lo que tardó la vez anterior: uno
+     que vuelve una vez al día dice «cada día». Hasta dos minutos se dice en
+     segundos, para que «cada 61 segundos» no suene a «cada minuto».
+   - `al_dia`: en un dato por consulta con fuente por calendario, si su
+     cadencia es menor o igual al periodo de su fuente. En lo demás, `null`.
+   - `motivo`, cuando queda fuera de clase: `refresco` (su cadencia pasa de un
+     minuto), `fuente` (la cota de su fuente pasa de un minuto), `sin-cota` (no
+     declaró el reloj de su fuente), `sin-comprobacion` (no declaró su
+     dirección) o `comprobacion` (tres seguidas sin coincidir). Se guarda el
+     primero que aplica, en el orden de los pasos 4, 5 y §7 bis.
 
 La clase es exacta, sin tolerancia, tal como la fija `PROTOCOLO.md` §5.
 
@@ -303,6 +329,24 @@ instante de la última entrega y las entregas de la última hora.
 
 ## 8. Cálculo de las métricas públicas
 
+Desde la 0.12.0 cuentan **todos los sistemas adheridos, desde su primer
+reporte**. Cada cifra publica además cuánto viene de sistemas con adhesión
+verificada (`de_sistemas_verificados`).
+
+**Personas atendidas.** Para el último día completo `D`
+(America/Mexico_City), la suma de `usuarios_distintos` de todos los sistemas que
+reportaron ese día. Se publica por sistema, con su método y su estado de
+adhesión, y con la leyenda «sumadas por sistema». Si ningún sistema ha
+reportado `D`, `null`. Nunca es la del día en curso. `usuarios_dpm_diarios`, el
+nombre que tuvo hasta la 0.11.0, se conserva en `/estado` y dice lo mismo.
+
+**Latido.** Datos por segundo de todos los sistemas en la hora que termina en
+`T`: de cada resumen puntual, sus `eventos`, si son más de cero, o sus
+`observaciones` (la regla del ritmo); la suma, entre 3,600. Se publica en tres
+números: el total, lo medido y lo emitido o calculado, que es lo que llega con
+`observaciones` = 0 y `eventos` > 0 (`PROTOCOLO.md` §4). Lo emitido o calculado
+no entra a ningún caudal.
+
 **Caudal de refresco.** Suma de `observaciones` de los resúmenes de datos
 custodiados con `ultima_verificacion` no nula, en las últimas 24 horas,
 dividida entre 1,440. Se publica como «observaciones por minuto, últimas 24
@@ -312,12 +356,6 @@ horas».
 verificación cuyo `fin` cae en los últimos 30 días, dividida entre los minutos
 de esos 30 días. Se publica como «observaciones por minuto, últimos 30 días».
 Los dos caudales se muestran siempre en renglones separados y nunca se suman.
-
-**Usuarios DPM diarios.** Para una fecha `D`, la suma de `usuarios_distintos`
-de los sistemas que, durante `D`, tuvieron en clase al menos uno de los datos
-listados en su reporte, según el historial de clases. La cifra pública de
-portada es la del **último día completo**, nunca la del día en curso. Se publica
-con la leyenda «sumados por sistema».
 
 **Ritmo de un dato** (`PROTOCOLO.md` §4 bis, 0.7.0). Se calcula al leer la
 ficha, sobre la misma hora de la clase vigente (`ventana`: la hora que termina
@@ -348,17 +386,17 @@ Todas las lecturas son públicas, en JSON, con caché de 60 segundos (la serie, 
 
 | Ruta | Devuelve |
 |---|---|
-| `GET /dpm/v1/estado` | Versión del protocolo, sistemas con su estado, datos con clase vigente y desde cuándo, los dos caudales con su ventana, usuarios DPM diarios del último día completo, instante de cálculo. |
+| `GET /dpm/v1/estado` | Nombre, lema y versión del protocolo; sistemas con su estado; datos con clase vigente y desde cuándo; las personas atendidas el último día completo (`personas`); el latido de la última hora; los dos caudales con su ventana; instante de cálculo. |
 | `GET /dpm/v1/sistemas/{sistema}` | Ficha legible por máquina, estado de adhesión e historial de estados. |
-| `GET /dpm/v1/datos/{sistema}/{dato}` | Catálogo vigente, clase vigente, `W` de la última evaluación, los tres relojes, la hora sobre la que se calculó la clase (`ventana`: desde, hasta y si es la vigente), la `toma` y el `ritmo` de esa hora. |
+| `GET /dpm/v1/datos/{sistema}/{dato}` | Catálogo vigente, clase vigente, `W` de la última evaluación, los tres relojes, la hora sobre la que se calculó la clase (`ventana`: desde, hasta y si es la vigente), la `toma` y el `ritmo` de esa hora, y lo que se dice de todo dato: `cadencia`, `al_dia`, `motivo` y `a_demanda` (§7.7). |
 | `GET /dpm/v1/tomas` | Un renglón por cada dato que declaró su toma: sistema, dato, dirección de la toma, vía, clase vigente con su `ventana` y `ritmo`; y cuántos datos del catálogo no publican toma (`sin_toma`). |
 | `GET /dpm/v1/serie` | Lo que cada sistema reportó, sin juicio: los resúmenes de los últimos 15 minutos (minuto, refrescos, `datos`, primer y último instante, y si llegó puntual), el total de cada hora de las últimas 24 (minutos con reporte, refrescos, `datos` y el último refresco de esa hora) y los cambios de clase de ese día, con la clase vigente al empezarlo. `datos` cuenta cada minuto con la regla del ritmo (§8): los eventos de la fuente, si se reportaron, o las observaciones nuevas. Un dato que no reportó nada en la ventana no aparece. Las horas ya cerradas se vuelven a contar una vez por hora. De los datos por vía de entrega trae además lo que ya reportan (§4): en cada minuto, `eventos`, `entregas` y sus latencias; en cada hora, `eventos`, `entregas`, la latencia de la entrega más lenta (`latencia_entrega_max_ms`), los minutos con entregas y, de esos, en cuántos la más lenta tardó un minuto o menos (`minutos_con_entregas_a_tiempo`). |
 | `GET /dpm/v1/datos/{sistema}/{dato}/historial` | Cambios de clase, con instante. |
 | `GET /dpm/v1/datos/{sistema}/{dato}/comprobaciones` | Historial de comprobaciones de cara pública: instante, resultado y lo que se leyó. |
-| `GET /dpm/v1/usuarios?desde=&hasta=` | Usuarios DPM diarios por fecha y por sistema. |
+| `GET /dpm/v1/usuarios?desde=&hasta=` | Personas atendidas por fecha y por sistema, con el estado de adhesión de cada uno. |
 | `GET /dpm/v1/insignia/{sistema}.svg` | La insignia viva del sistema (`INSIGNIA.md`). |
 
-La respuesta de `/estado` es la única fuente autorizada de las cifras que
+De la respuesta de `/estado` salen las cifras que
 aparecen en datosmexico.org, en los sistemas adheridos y en cualquier pieza
 pública del protocolo.
 
@@ -382,7 +420,7 @@ minuto. Tablas:
 | `datos_historial` | `sistema, dato, desde` | versiones del catálogo. |
 | `resumenes` | `sistema, dato, minuto` | resumen por minuto más `recibido` y `puntual`. |
 | `ingestas` | `sistema, dato, inicio` | ingestas (§5). |
-| `usuarios_dia` | `sistema, fecha` | reporte de usuarios (§6). |
+| `usuarios_dia` | `sistema, fecha` | reporte de personas (§6). |
 | `clases` | `sistema, dato, desde` | historial de clases (§7). |
 | `comprobaciones` | `sistema, dato, instante` | comprobaciones de cara pública (§7 bis). |
 | `estados` | `sistema, desde` | historial de estados de adhesión (§8). |
@@ -406,7 +444,7 @@ compacta.
 | `eventos` > 0 sin `latencia_fuente_max_ms`, o `entregas` > 0 sin `latencia_entrega_max_ms` | `422` |
 | `refrescos` = 0 sin `entregas` ni `eventos`, o `refrescos` = 0 en un dato por vía de consulta | `422` |
 | Más de 1,000 resúmenes en un envío | `413` |
-| Reporte de usuarios del día en curso, de una fecha futura o de más de 7 días | `422` |
+| Reporte de personas del día en curso, de una fecha futura o de más de 7 días | `422` |
 | Ingesta sobre un dato servido | `422` |
 
 Un rechazo no se reintenta modificando el hecho. Si el hecho está mal

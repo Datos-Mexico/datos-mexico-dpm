@@ -1,40 +1,44 @@
 # Registro de sistemas adheridos
 
-Registro público de los sistemas adheridos al Protocolo DPM. Una fila por
-sistema; una ficha por sistema en `fichas/`, hecha con la plantilla de
-`plantillas/ficha-de-sistema.md`.
+Los sistemas que une el Protocolo DPM · Datos Por México. Una fila por sistema;
+su ficha, en `fichas/`.
 
-El estado de adhesión sigue el §8 del `PROTOCOLO.md`: **declarada** (ficha
-registrada, sin reportes al pulso) o **verificada** (el pulso recibe reportes y
-calcula las clases por reloj). Mientras un sistema está en estado declarado, la
-columna «Datos en clase» dice lo que el operador declara y se marca *por
-medir*. Solo el pulso la confirma. Cuando un sistema declarado ya reporta, la
-columna dice la clase que el pulso le calcula y lo anota: «según el pulso».
+Lo de abajo es la **lectura del pulso del 15 de diciembre de 2026 a las 23:24 UTC** (protocolo
+0.12.0). Se actualiza a mano. Lo vivo está en
+[api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado)
+y, sistema por sistema, en su red: `api.datosmexico.org/dpm/red/<sistema>`.
 
-Las cadencias mayores a un minuto se anotan en palabras, en la ficha de cada
-sistema, y no aparecen en esta tabla.
+## En una mirada
+
+| | |
+|---|---|
+| Sistemas unidos | **6** · 2 con adhesión verificada, 4 declarada |
+| Datos declarados | **37** · 15 con clase por reloj · 25 con toma pública |
+| Personas atendidas | **24** el 2026-12-14, sumadas por sistema |
+| Latido | **1,012** datos por segundo en la última hora: 2.5 medidos y 1,010 emitidos, calculados o simulados |
+| Caudal de refresco | **92.99** observaciones por minuto, últimas 24 horas |
+| Caudal de ingesta | **1.52** observaciones por minuto, últimos 30 días |
+
+Desde la 0.12.0 cuentan todos los sistemas desde su primer reporte. De las
+personas, 24 vienen de sistemas verificados; del caudal de refresco,
+133,667 de 133,904 observaciones.
 
 ## Sistemas
 
-| Sistema | Operador | Adhesión | Estado | Datos en clase (DPM · DPS · DPMS) | Modo | Usuarios diarios | Ficha |
+| Sistema | Operador | Adhesión | Estado | Con clase | Con su cadencia | Personas: cómo las cuenta | Ficha |
 |---|---|---|---|---|---|---|---|
-| Datos México · datosmexico.org y api.datosmexico.org | Observatorio Datos México | 2026-10-31 | verificada (desde el 2026-11-07, según el pulso) | `clima-entrega` (entrega en vivo del clima a las páginas abiertas, desde el 2026-11-09), DPS, y `ecobici-estaciones` (bicicletas de ECOBICI, desde el 2026-12-07), `asistentes-lecturas` (lecturas de asistentes de inteligencia artificial a nombre de una persona, desde el 2026-12-08) y `vuelos-asur-entrega` (los despegues y aterrizajes que anuncian los nueve aeropuertos de ASUR, entregados a quien mira el mapa de vuelos, desde el 2026-12-09), DPM, en la lectura del pulso del 2026-12-15 a las 04:02 UTC. Fuera de clase: `clima-estaciones`, `clima-capitales`, `sismos-ssn`, `focos-calor`, `aeronaves-dia`, `barcos-veracruz`, `barcos-radar-veracruz`, `vuelos-aicm` (el tablero de vuelos del aeropuerto de la Ciudad de México, desde el 2026-12-08) y `dof-diario` (el Diario Oficial de la Federación: índice del día y ejemplar completo firmado, declarado el 2026-12-15 a las 02:50 UTC). Sin ventana: `aeronaves-entrega` (declarado y apagado) | custodiado | desde el 2026-12-08: personas distintas que recibieron un dato en clase desde una página del observatorio, con una huella del día que se borra al cerrarlo (método en la ficha); el primer día completo es el 2026-12-09. Desde el 2026-12-14 cuenta también a quien recibe una entrega en vivo (el clima, el tablero de vuelos o las aeronaves) | [ficha](fichas/datos-mexico.md) |
-| ReparaCDMX · reparacdmx.com | David Fernando Ávila Díaz | 2026-10-31 | verificada (desde el 2026-11-07, según el pulso) | `bandeja` (bandeja de mensajes) y `respuesta-cliente` (respuesta al cliente en WhatsApp): DPM en la lectura del pulso del 2026-12-15 a las 04:02 UTC; la bandeja, desde el 2026-12-13 a las 05:56 UTC, y la respuesta al cliente, desde las 03:41 UTC del 2026-12-15. Entran a DPM y salen solas, varias veces al día: en la lectura del 2026-12-11 a las 07:19 UTC la bandeja estaba fuera de clase, y en la del 2026-12-12 a las 17:31 UTC lo estaba la respuesta al cliente. Fuera de clase: `chat-app`, `conversacion`, `ofertas` y `reportes`; sin ventana: `despacho` y `base-reparaciones` (su base abierta de reparaciones, declarada con su toma el 2026-12-14; no reporta refrescos). Fuentes por evento (regla en 0.3); reporta al pulso desde el 2026-10-31 | custodiado | contable desde 2026-06-09; se reporta a diario desde 2026-11-01 | [ficha](fichas/reparacdmx.md) |
-| INDEPAR · indeparmx.org | David Fernando Ávila Díaz | 2026-10-31 | declarada; reporta cada día desde el 2026-12-10 y cada minuto desde el 2026-12-15, y el pulso la pasa a verificada tras siete días completos con reporte | ninguno todavía. `retiro-en-vivo` (el saldo de la cuenta individual de un trabajador tipo, calculado cada medio segundo por su cuenta; protocolo 0.10.0) reporta cada minuto desde el 2026-12-15 a las 06:18 UTC y tiene clase DPS desde el 2026-12-15 a las 07:19 UTC; ese día la regla se la quitó dos veces (de 11:15 a 20:05 y de 20:16 a 21:17 UTC; ver su ficha). Su clase vigente la dice el pulso. Sus otros datos son mensuales o anuales. `sar-vigencia` (hasta qué mes llega lo publicado y hasta cuál su fuente, consultado una vez al día) queda fuera de clase por su fuente mensual; cada publicación se reporta además como ingesta | custodiado | analítica agregada desde 2026-10-06; sin reporte al pulso | [ficha](fichas/indepar.md) |
-| BPM Stream · bpm-stream.com | David Fernando Ávila Díaz | 2026-10-31 | declarada; su canal emite sin parar desde el 2026-12-09 y, desde el 2026-12-11 (protocolo 0.8.0), reporta cada minuto lo que emite; el pulso la pasa a verificada tras siete días completos con reporte | `latidos-en-vivo` (el pulso de quienes comparten al oír un set, por vía de entrega): DPM según el pulso desde el 2026-12-10 01:48 UTC. `emision-en-vivo` (lo que cada canal emite: los golpes del set en su instante y los pulsos guardados que laten con él, «ocho pulsos latiendo en vivo al mismo ritmo» en la lectura de su toma del 2026-12-11; es lo emitido, lo reciba alguien o no, y no aporta observaciones): alterna entre DPS y DPM según el pulso; DPM en la lectura del 2026-12-15 a las 04:02 UTC, desde el 2026-12-14 a las 22:04 UTC; la tuvo por primera vez el 2026-12-10 a las 01:42 UTC y la perdió unas horas el 2026-12-12 por una falla de su reporte, ya corregida (punto 14 de la bitácora). Los dos conservan la clase de su última hora con entregas y publican su toma. Fuera de clase: la agenda (`agenda-eventos`), que se refresca una vez al día por acción programada y reporta cada corrida buena en su minuto (hasta el 2026-12-08, una ingesta por corrida semanal); DJs y escena manuales | custodiado | desde el 2026-12-15: reproductores distintos (página o app) que escucharon con sonido ese día, con un identificador al azar que cada reproductor renueva a diario; el primer día que reporta es el 2026-12-15 | [ficha](fichas/bpm-stream.md) |
-| Network Alert · networkalert.dev | David Fernando Ávila Díaz | 2026-12-09 | declarada; reporta cada minuto desde el 2026-12-10 y el pulso la pasa a verificada tras siete días completos con reporte | `avisos-seguridad` (avisos críticos y altos de GitHub, dos lecturas por minuto): DPM en la lectura del pulso del 2026-12-15 a las 04:02 UTC, desde las 19:43 UTC del 2026-12-14; la tuvo por primera vez el 2026-12-10 a las 21:14 UTC. `plataformas-estado` (el estado de las plataformas que vigila, dos lecturas por minuto): DPM en esa misma lectura, desde las 19:51 UTC del 2026-12-14; la tuvo por primera vez el 2026-12-10 a las 21:17 UTC. Los dos se declararon el 2026-12-10 a las 04:06 UTC. Fuera de clase por su fuente: `fallas-en-ataque` (el catálogo de CISA puede tardar hasta una hora en verse); los cortes de Internet en México, cada diez minutos, aún no se reportan | custodiado | desde el 2026-12-15: navegadores distintos que abrieron una página con alertas, con una huella del día que se borra al cerrarlo; el primer día que reporta es el 2026-12-15 | [ficha](fichas/networkalert.md) |
-| Flujo actuarial en vivo · flujo.valuacionactuarial.mx | Valuaciones Actuariales, NIF Advisors y NIF D-3 Consultoría | 2026-12-14 | declarada; reporta cada minuto desde el 2026-12-15 y el pulso la pasa a verificada tras siete días completos con reporte | `pasivo-en-vivo` (un cálculo por segundo, protocolo 0.9.0) y `escenarios-al-cierre` (mil escenarios simulados por segundo): DPM según el pulso en la lectura del 2026-12-15 a las 04:02 UTC, desde las 03:56 UTC de ese día. `curva-bonos-m` (Banxico, cada día hábil) no entra en clase por su fuente; en esa lectura está sin ventana | custodiado | no cuenta personas; cuenta entregas | [ficha](fichas/flujo-actuarial.md) |
+| Datos México · datosmexico.org y api.datosmexico.org | Observatorio Datos México | 2026-10-31 | verificada desde el 2026-11-07 | `asistentes-lecturas` **DPM**, `clima-entrega` **DPS**, `ecobici-estaciones` **DPM**, `vuelos-asur-entrega` **DPM** | `aeronaves-dia` cada 10 minutos; `barcos-radar-veracruz` cada 30 minutos; `barcos-veracruz` cada 5 minutos; `clima-capitales` cada 5 minutos · al día; `clima-estaciones` cada 15 minutos · al día; `dof-diario` cada 5 minutos; `dof-indicadores` cada 15 minutos · al día; `focos-calor` cada 5 minutos; `leyes-federales` cada 10 minutos; `sismos-ssn` cada 2 minutos; `vuelos-aicm` cada 5 minutos · sin ventana: `aeronaves-entrega` | Navegadores distintos del día, con una huella que se borra al cerrarlo. Desde la 0.12.0, todas las personas, no solo quien recibió un dato en clase | [ficha](fichas/datos-mexico.md) |
+| ReparaCDMX · reparacdmx.com | David Fernando Ávila Díaz | 2026-10-31 | verificada desde el 2026-11-07 | `bandeja` **DPM**, `conversacion` **DPM**, `ofertas` **DPM**, `reportes` **DPM** | `respuesta-cliente` llega en 5 horas · sin ventana: `base-reparaciones`, `chat-app`, `despacho`, `ubicacion-en-camino` | Agentes, técnicos, usuarios de la app y clientes que recibieron respuesta; huella del identificador. A diario desde el 2026-11-01 | [ficha](fichas/reparacdmx.md) |
+| INDEPAR · indeparmx.org | David Fernando Ávila Díaz | 2026-10-31 | declarada · 6 de 7 días con reporte | `retiro-en-vivo` **DPS** | `sar-vigencia` cada día · al día · sin ventana: `panorama-sar` | Analítica agregada desde el 2026-10-06; aún no reporta personas al pulso | [ficha](fichas/indepar.md) |
+| BPM Stream · bpm-stream.com | David Fernando Ávila Díaz | 2026-10-31 | declarada · 5 de 7 días con reporte | `emision-en-vivo` **DPM**, `latidos-en-vivo` **DPM** | `agenda-eventos` cada 13 horas | Reproductores distintos (página o app) que escucharon con sonido; identificador al azar que se renueva a diario. Desde el 2026-12-15 | [ficha](fichas/bpm-stream.md) |
+| Network Alert · networkalert.dev | David Fernando Ávila Díaz | 2026-12-09 | declarada · 6 de 7 días con reporte | `avisos-seguridad` **DPM**, `plataformas-estado` **DPM** | `fallas-en-ataque` cada 36 segundos · al día | Navegadores distintos que abrieron una página con alertas; huella del día. Desde el 2026-12-15 | [ficha](fichas/networkalert.md) |
+| Flujo actuarial en vivo · flujo.valuacionactuarial.mx | Valuaciones Actuariales, NIF Advisors y NIF D-3 Consultoría | 2026-12-14 | declarada · 1 de 7 días con reporte | `escenarios-al-cierre` **DPS**, `pasivo-en-vivo` **DPS** | — · sin ventana: `curva-bonos-m` | No cuenta personas; cuenta entregas | [ficha](fichas/flujo-actuarial.md) |
 
-## Resumen
+**Cómo leerlo.** «Con clase»: datos que llegan por minuto (DPM), por segundo
+(DPS) o por milisegundo (DPMS), según el reloj del pulso. «Con su cadencia»: los
+más lentos, que no llevan sigla y se dicen en palabras; «al día» es que el
+sistema vuelve por el dato al menos tan seguido como su fuente lo publica. «Sin
+ventana»: declarado, aún sin medida.
 
-| | Cifra |
-|---|---|
-| Sistemas adheridos | 6 |
-| Con adhesión verificada | 2 (Datos México y ReparaCDMX, desde el 2026-11-07) |
-| Con adhesión declarada | 4 (INDEPAR, BPM Stream, Network Alert y Flujo actuarial en vivo) |
-| Días con reporte puntual, de los últimos siete (con siete, el pulso pasa al sistema a verificada) | en la lectura del 2026-12-15 a las 04:02 UTC: Datos México, 7; ReparaCDMX, 7; INDEPAR, 5; Network Alert, 5; BPM Stream, 4 (su canal emite sin parar desde el 2026-12-09; hasta la 0.8.0 el pulso solo recibía sus minutos con alguien conectado); Flujo actuarial en vivo, 0 (empezó a reportar ese día) |
-| Datos declarados | 33 en esa misma lectura; 34 desde el 2026-12-15 a las 06:17 UTC, con `indepar/retiro-en-vivo` |
-| Datos con clase confirmada por el pulso | 12 en la lectura del 2026-12-15 a las 04:02 UTC (`datos-mexico/clima-entrega`, DPS; `datos-mexico/ecobici-estaciones`, `datos-mexico/asistentes-lecturas`, `datos-mexico/vuelos-asur-entrega`, `bpm-stream/latidos-en-vivo`, `bpm-stream/emision-en-vivo`, `reparacdmx/bandeja`, `reparacdmx/respuesta-cliente`, `networkalert/avisos-seguridad`, `networkalert/plataformas-estado`, `flujo-actuarial/pasivo-en-vivo` y `flujo-actuarial/escenarios-al-cierre`, DPM); la clase cambia sola, minuto a minuto |
-| Cifras públicas (caudal, usuarios DPM diarios) | las enuncia el pulso, en `/estado` |
-
-Este resumen se actualiza a mano; la cifra viva está en [api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado).
+Las lecturas anteriores están en el historial de este archivo y en
+[`BITACORA.md`](BITACORA.md).

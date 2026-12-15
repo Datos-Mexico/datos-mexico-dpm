@@ -93,8 +93,8 @@ pasas cada refresco y él arma y manda el resumen.
 
 ## 4. Reporta las personas, una vez al día
 
-Después de la 01:00 de la Ciudad de México, cuántas personas distintas recibieron ayer al menos uno de tus datos. Un número,
-nunca identificadores:
+Después de la 01:00 de la Ciudad de México, cuántas personas distintas recibieron ayer al menos uno de tus datos, tenga
+clase o no. Un número, nunca identificadores. `datos` es opcional: lo que esas personas recibieron, si lo distingues.
 
 ```bash
 curl -X POST https://api.datosmexico.org/dpm/v1/usuarios \
@@ -134,8 +134,10 @@ Lleva a la red de tu sistema (`/dpm/red/mi-sistema`), que también sirve el puls
   para confirmar que tu reporte está llegando.
 - A los 60 minutos de reportar sin huecos: la primera **clase** del dato (DPM si ningún hueco superó los 60 segundos y la
   cota de la fuente lo permite). Antes dirá «sin ventana».
-- A los 7 días civiles reportando cada día: adhesión **verificada**. Desde entonces tus observaciones y tus personas cuentan
-  en las cifras públicas del protocolo.
+- Desde tu primer reporte: tus observaciones y tus personas cuentan en las cifras del protocolo, y tu insignia muestra la
+  clase en cuanto el pulso la confirma.
+- A los 7 días civiles reportando cada día: adhesión **verificada**, el sello de tu constancia. Las cifras dicen cuánto
+  viene de sistemas verificados.
 - Siempre: si un minuto falla, la clase se cae y vuelve sola cuando la ventana vuelva a estar limpia. No es un castigo; es la
   medida.
 
@@ -147,7 +149,8 @@ Lleva a la red de tu sistema (`/dpm/red/mi-sistema`), que también sirve el puls
 | `404` | El dato no está declarado (paso 2). |
 | `422 … intervalo_max_ms` | El hueco máximo que mandas no es consistente con `primero`, `ultimo` y `refrescos`. |
 | `422 … minuto en el futuro` | Tu reloj adelanta o mandas el minuto en curso: espera a que cierre. |
-| clase «fuera de clase» con relojes en regla | Falta `url_comprobacion`, o la cota de la fuente es mayor a un minuto, o tres comprobaciones seguidas no coincidieron: la ficha dice cuál. |
+| clase «fuera de clase» | Mira `motivo` en la ficha del dato: `refresco` o `fuente` no son fallas, es su cadencia y se dice en palabras; `sin-cota`, `sin-comprobacion` o `comprobacion` sí piden que hagas algo. |
+| una pantalla que pierde la clase cuando nadie la mira | Declárala con `"a_demanda": true`: su clase sale de las rachas de consultas y se conserva sin nadie mirando. |
 
 ## 9. Lo que el protocolo te pide a cambio
 

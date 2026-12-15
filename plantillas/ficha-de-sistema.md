@@ -15,9 +15,10 @@
 
 ## Datos que el sistema entrega
 
-Una fila por dato. Las cadencias se escriben en palabras («cada 30 segundos»,
-«cada quince minutos», «mensual»). La columna «Clase» la llena el pulso; hasta
-entonces dice «por medir».
+Una fila por dato, rápido o lento. Las cadencias se escriben en palabras («cada
+30 segundos», «cada quince minutos», «mensual»). Una pantalla que se refresca
+solo mientras alguien la mira se anota «a demanda». La columna «Clase» la llena
+el pulso; hasta entonces dice «por medir».
 
 | Dato | Fuente | Reloj de la fuente | Reloj del refresco | Última verificación | Modo (servido · custodiado) | Clase |
 |---|---|---|---|---|---|---|
@@ -33,10 +34,10 @@ dato no se escribe aquí: lo mide el pulso.
 |---|---|
 | | |
 
-## Usuarios
+## Personas
 
-- **Cómo cuenta el sistema a sus usuarios distintos por día** (mecanismo, sin
-  datos personales):
+- **Cómo cuenta el sistema a las personas distintas que atiende cada día**
+  (mecanismo, sin datos personales):
 - **Desde cuándo existe ese conteo:**
 
 ## Reporte al pulso
