@@ -207,13 +207,14 @@ una, se agrega con evidencia en el `CHANGELOG.md`.
 A la entrega se le aplican los mismos umbrales: DPM si ninguna entrega de la
 ventana tardó más de 60 segundos; DPS, si ninguna tardó más de uno.
 
-**Consulta a demanda.** Una pantalla que se refresca solo mientras alguien la
-tiene abierta. El catálogo lo declara.
+**Consulta a demanda.** Un dato que se refresca solo mientras está en uso: una
+pantalla que alguien tiene abierta, la ubicación de alguien que va en camino.
+El catálogo lo declara.
 
 - Su clase sale de las **rachas** de consultas: el peor intervalo entre dos
   consultas seguidas.
 - Una racha termina cuando pasa un minuto entero sin consultas. Ese hueco no es
-  un dato viejo: es que nadie lo estaba mirando.
+  un dato viejo: es que nadie lo estaba usando.
 - Una consulta suelta, sin otra en su minuto ni en el vecino, no mide nada.
 
 **Sin nadie en la ventana**, un dato por entrega o por consulta a demanda

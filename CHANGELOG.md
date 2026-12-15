@@ -4,6 +4,41 @@ Todas las versiones del protocolo, con fecha y motivo. Versionado semántico;
 hasta la 1.0, cualquier cambio en definiciones, umbrales o reglas de
 degradación incrementa la versión menor.
 
+## 0.12.0 · 2026-12-15
+
+Todo lo que pasa se cuenta: las reglas que aún recortaban lo que sí pasaba se
+corrigen en el pulso. Motivo (decisión del responsable del observatorio): la
+0.11.0 fijó el principio; quedaban cuatro reglas que no lo cumplían. Ningún
+umbral cambia, y un dato que no se declare a demanda se evalúa igual que antes.
+
+- **Personas** (`PROTOCOLO.md` §7): la cifra pasa de «usuarios DPM diarios» a
+  **personas atendidas**: quien recibió al menos un dato de un sistema, tenga
+  clase o no. Antes solo contaba quien recibió un dato en clase.
+- **Todos los sistemas cuentan desde su primer reporte** (§7 y §8), en las
+  personas y en el caudal. Cada cifra dice cuánto viene de sistemas verificados.
+  «Verificada» queda como sello de siete días seguidos reportando. Antes un
+  sistema declarado aportaba cero: cuatro de seis sistemas estaban así.
+- **Latido** (§7): cifra nueva. Datos por segundo de todos los sistemas en la
+  última hora, lo medido aparte de lo emitido, calculado o simulado.
+- **Lo que todo dato dice** (§4): su cadencia en palabras («cada 5 minutos»), si
+  está al día con su fuente y por qué no tiene clase. Antes, todo dato más lento
+  que un minuto decía solo «fuera de clase».
+- **Consulta a demanda** (§6): un dato que se refresca solo mientras está en uso
+  (una pantalla abierta, la ubicación de alguien en camino) saca su clase de las
+  rachas de consultas y la conserva cuando nadie lo usa, como la entrega desde
+  la 0.6.0. Antes perdía la clase por el hueco.
+- **Insignia** (`INSIGNIA.md`): muestra la clase desde que el pulso la confirma,
+  con adhesión declarada o verificada.
+- `PULSO.md`: `a_demanda` en el catálogo (§3); `datos` opcional en el reporte de
+  personas (§6); la racha y lo que se dice de todo dato (§7); personas, latido y
+  caudal de todos los sistemas (§8); campos nuevos en las lecturas (§9).
+- En el pulso: `datos-mexico-api#95`, `#96` y `#97`, en producción el 15 de
+  diciembre de 2026 a las 22:59 UTC.
+
+Con la primera lectura en producción se afinó una cosa: «al día» se dice solo de
+un dato por consulta con fuente por calendario. Una fuente por evento no tiene
+periodo con el cual medirse.
+
 ## 0.11.0 · 2026-12-15
 
 DPM es también Datos Por México: el protocolo une a los sistemas y el reloj es
