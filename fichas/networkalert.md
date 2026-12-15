@@ -44,14 +44,14 @@ describe cada cuánto se lee la fuente, no la entrega a cada persona, que este s
 
 ## Usuarios
 
-- **Cómo cuenta el sistema a sus usuarios distintos por día:** no los cuenta. Usa la analítica agregada de su proveedor de alojamiento, sin cookies y sin identificar a nadie: da visitas, no personas distintas.
+- **Cómo cuenta el sistema a sus usuarios distintos por día:** desde el 2026-12-15 cuenta los navegadores distintos que abrieron una página con alertas (la portada, las alertas, México, el archivo o una alerta). De cada visita guarda solo una huella que sirve ese día: SHA-256 de la dirección de internet y el navegador con una sal al azar. La dirección y el navegador no se guardan. Al cerrar el día se cuentan las huellas, y las huellas y la sal se borran: queda el número. No cuenta robots verificados ni declarados, ni a quien usa la API o los canales RSS. Su página de privacidad lo declara así. Hasta el 2026-12-14 no contaba personas: solo usaba la analítica agregada de su proveedor de alojamiento, que da visitas. Código: `worker/personas.ts`.
 - **Desde cuándo existe ese conteo:** no existe.
 - **Cifras documentadas con fecha:** ninguna.
 
 ## Reporte al pulso
 
 - **Cómo reporta el sistema cada refresco:** el mismo programa que lee las fuentes anota cada lectura buena y, al cerrar cada minuto, manda al pulso el resumen de ese minuto por cada dato (`PULSO.md` §4, vía de consulta): cuántas lecturas hubo, la primera, la última, el mayor espacio entre dos seguidas y cuántos datos nuevos trajeron. Declara los tres datos la primera vez de cada día. En producción desde el 2026-12-10: la primera versión salió a las 04:02 UTC y se retiró a los siete minutos, porque armaba todo el tablero desde una red a la que dos fuentes le niegan la lectura y dejó la sección de México marcada como no actualizada unos cuatro minutos; la versión corregida, que solo vuelve a armar lo que lee por minuto, corre desde las 04:17 UTC.
-- **Cómo reporta el conteo diario de usuarios:** no reporta: el sistema no cuenta personas distintas.
+- **Cómo reporta el conteo diario de usuarios:** al cerrar cada día (hora del centro de México) le reporta el número al pulso (`POST /dpm/v1/usuarios`), con su método y sus tres datos. El primer día que reporta es el 2026-12-15. Si el pulso no lo acepta, lo vuelve a intentar cada diez minutos.
 
 ## Insignia
 
