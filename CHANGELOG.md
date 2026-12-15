@@ -4,6 +4,24 @@ Todas las versiones del protocolo, con fecha y motivo. Versionado semántico;
 hasta la 1.0, cualquier cambio en definiciones, umbrales o reglas de
 degradación incrementa la versión menor.
 
+## 0.10.0 · 2026-12-15
+
+Un cálculo que el sistema hace por su cuenta no depende de que alguien lo mire
+para tener clase. Motivo (decisión del responsable del observatorio): con la
+0.9.0 la clase de un cálculo salía de las entregas a personas; un pasivo que se
+calcula cada segundo quedaba «sin ventana» hasta que alguien tuviera la página
+abierta una hora. Eso no es sostenible ni dice la verdad del sistema: el cálculo
+ocurre, lo vea alguien o no. La medida de la frescura no cambia.
+
+- `PROTOCOLO.md` §4, «El cálculo como fuente»: un cálculo que el sistema hace a
+  un ritmo propio va por la vía de consulta; cada cálculo es un refresco y la
+  clase sale del peor intervalo entre dos seguidos. Uno que solo se calcula al
+  entregarse sigue por la vía de entrega.
+- `PULSO.md` §4: cómo se reporta cada uno. El pulso no cambia: ya clasifica la
+  vía de consulta así.
+- Las entregas a personas se pueden informar en las dos vías; no suman al
+  caudal ni deciden la clase de un cálculo por consulta.
+
 ## 0.9.0 · 2026-12-14
 
 Un cálculo puede ser por segundo si cualquiera lo puede rehacer. Motivo
