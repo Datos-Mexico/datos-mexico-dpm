@@ -2,7 +2,7 @@
 
 **El pulso de México, en vivo y comprobable.**
 
-Versión 0.11.0 · formalizado el 31 de octubre de 2026 · lo custodia el Observatorio Datos México
+Versión 0.12.0 · formalizado el 31 de octubre de 2026 · lo custodia el Observatorio Datos México
 
 ## 0. Qué es
 
@@ -99,6 +99,14 @@ el pulso; no vale lo que el operador diga tener configurado.
 Con más de 60 segundos el dato está **fuera de clase**: no lleva sigla y se
 dice con su cadencia real. No es una falla, es su cadencia.
 
+**Lo que todo dato dice**, tenga clase o no. Lo calcula el pulso.
+
+| Qué | Cómo se dice |
+|---|---|
+| **Su cadencia** | En palabras: «cada 5 minutos», «cada día», «llega en 7 segundos». |
+| **Si está al día** | El sistema vuelve por el dato al menos tan seguido como su fuente lo publica. Se dice de un dato por consulta con fuente por calendario. |
+| **Por qué no tiene clase** | Su cadencia pasa de un minuto; su fuente es más lenta que un minuto; le falta el reloj de su fuente; le falta su comprobación, o su comprobación no coincide (§8 bis). Las dos primeras no son fallas. |
+
 **Cota de la fuente.** Un dato no puede ser más fresco que su fuente. Leer cada
 segundo lo que la fuente publica cada quince minutos no lo hace DPS.
 
@@ -186,7 +194,7 @@ una, se agrega con evidencia en el `CHANGELOG.md`.
 
 | Modo | Qué hace el sistema | Cuenta para |
 |---|---|---|
-| **Servido** | Lo pasa directo de la fuente, sin guardarlo ni verificarlo: la persona ve lo que la fuente respondió en ese momento. | Los datos en clase y los usuarios DPM diarios, marcado como servido. |
+| **Servido** | Lo pasa directo de la fuente, sin guardarlo ni verificarlo: la persona ve lo que la fuente respondió en ese momento. | Los datos en clase y las personas atendidas, marcado como servido. |
 | **Custodiado** | Lo guarda, lo verifica contra la fuente y lo entrega desde su copia. Responde por él. | Lo mismo y, además, el caudal (§7). |
 
 **Dos vías para llegar a las personas.**
@@ -199,14 +207,25 @@ una, se agrega con evidencia en el `CHANGELOG.md`.
 A la entrega se le aplican los mismos umbrales: DPM si ninguna entrega de la
 ventana tardó más de 60 segundos; DPS, si ninguna tardó más de uno.
 
-**Sin entregas en la ventana**, el dato conserva la clase de su hora más
-reciente con entregas, sea cuando haya sido, y la ficha dice de qué hora es.
-Sin nadie a quien entregar, nada envejece.
+**Consulta a demanda.** Una pantalla que se refresca solo mientras alguien la
+tiene abierta. El catálogo lo declara.
 
-- Cae con la primera entrega tardía, o si su comprobación falla tres veces
-  seguidas (§8 bis).
-- Si nunca ha entregado nada queda **sin ventana**, no fuera de clase.
-- Quien recibe una entrega cuenta como usuario DPM diario (§7), igual que quien
+- Su clase sale de las **rachas** de consultas: el peor intervalo entre dos
+  consultas seguidas.
+- Una racha termina cuando pasa un minuto entero sin consultas. Ese hueco no es
+  un dato viejo: es que nadie lo estaba mirando.
+- Una consulta suelta, sin otra en su minuto ni en el vecino, no mide nada.
+
+**Sin nadie en la ventana**, un dato por entrega o por consulta a demanda
+conserva la clase de su hora más reciente con entregas o con una racha medida,
+sea cuando haya sido, y la ficha dice de qué hora es. Sin nadie a quien
+entregar, nada envejece.
+
+- Cae con la primera entrega tardía o con una racha lenta, o si su
+  comprobación falla tres veces seguidas (§8 bis).
+- Si nunca ha tenido entregas ni rachas queda **sin ventana**, no fuera de
+  clase.
+- Quien recibe una entrega cuenta como persona atendida (§7), igual que quien
   consulta.
 
 ---
@@ -237,14 +256,18 @@ decir en público, con su método. Lo que no produjo, no se dice.
 
 | Cifra | Qué cuenta |
 |---|---|
-| **Clase y ritmo** | De cada dato (§4 y §4 bis). |
+| **Personas atendidas** | Personas distintas que, en un día, recibieron al menos un dato de un sistema adherido. |
+| **Latido** | Datos por segundo de todos los sistemas en la última hora. Lo medido va aparte de lo emitido, calculado o simulado (§4). |
+| **Clase, ritmo y cadencia** | De cada dato (§4 y §4 bis). |
 | **Caudal de refresco** | Observaciones custodiadas y verificadas que entran solas, por el reloj del refresco, por minuto. |
 | **Caudal de ingesta** | Las que entran cuando un operador carga un universo completo. Es irregular por naturaleza y nunca se suma al de refresco. |
-| **Usuarios DPM diarios** | Personas distintas que, en un día, recibieron al menos un dato de clase DPM, DPS o DPMS de un sistema adherido. |
 
-**Las personas las cuenta cada sistema**, sin identificar a nadie. La cifra
-pública suma por sistema y lo dice: quien usa dos sistemas cuenta dos veces. El
-protocolo no cruza identidades entre sistemas.
+**Cuentan todos los sistemas adheridos, desde su primer reporte.** Cada cifra
+dice además cuánto viene de sistemas con adhesión verificada (§8).
+
+**Las personas las cuenta cada sistema**, con el método que declara y sin
+identificar a nadie. La cifra pública suma por sistema y lo dice: quien usa dos
+sistemas cuenta dos veces. El protocolo no cruza identidades entre sistemas.
 
 **Qué reporta un sistema al pulso.**
 
@@ -252,7 +275,7 @@ protocolo no cruza identidades entre sistemas.
 |---|---|
 | Cada refresco | Dato, instante, observaciones nuevas, modo y, si la fuente es por evento o la vía es de entrega, la peor latencia del minuto. |
 | Cada minuto de una emisión o un cálculo al aire (§4) | Lo que emitió o calculó, haya o no entregas. |
-| Cada día | Personas distintas que recibieron al menos un dato en clase. |
+| Cada día | Personas distintas que recibieron al menos un dato del sistema, y el método con que se contaron. |
 
 Las rutas, el formato y el cálculo exacto de cada cifra están en `PULSO.md`.
 
@@ -274,10 +297,12 @@ Un sistema está adherido cuando cumple cinco condiciones:
 
 | Estado | Qué significa | Cifras públicas |
 |---|---|---|
-| **Declarada** | Tiene ficha y su operador se compromete con las cinco condiciones. El pulso aún no le cuenta siete días seguidos con reporte. | No aporta. |
-| **Verificada** | El pulso recibió al menos un reporte puntual suyo en cada uno de los últimos siete días, y sus clases salen del reloj. | Aporta al caudal y a los usuarios DPM diarios. |
+| **Declarada** | Tiene ficha y su operador se compromete con las cinco condiciones. El pulso aún no le cuenta siete días seguidos con reporte. | Aporta desde su primer reporte, y se dice que su adhesión es declarada. |
+| **Verificada** | El pulso recibió al menos un reporte puntual suyo en cada uno de los últimos siete días. Es el sello de su constancia. | Aporta, y cada cifra dice cuánto viene de sistemas verificados. |
 
-Un sistema verificado que pasa siete días sin reportar vuelve a declarada.
+Un sistema verificado que pasa siete días sin reportar vuelve a declarada. En
+los dos estados las clases salen del reloj y la insignia muestra la más fina
+que el pulso confirma (`INSIGNIA.md`).
 
 ---
 

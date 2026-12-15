@@ -1,6 +1,6 @@
 # La insignia
 
-**Protocolo DPM 0.6.0 · 31 de octubre de 2026**
+**Protocolo DPM 0.12.0 · 15 de diciembre de 2026**
 
 ## Qué es
 
@@ -34,18 +34,19 @@ https://api.datosmexico.org/dpm/v1/insignia/{sistema}.svg
 
 y muestra lo que el pulso sabe del sistema en ese momento:
 
-| Estado del sistema | Texto de la insignia |
+| Lo que el pulso sabe | Texto de la insignia |
 |---|---|
-| Adhesión declarada | `Protocolo DPM · adhesión declarada` |
-| Adhesión verificada, sin datos en clase | `Protocolo DPM · adhesión verificada` |
-| Adhesión verificada, con datos en clase | `Protocolo DPM · DPM` (o `DPS`, o `DPMS`: la clase más fina vigente en el sistema) |
+| Con datos en clase | `Protocolo DPM · DPM` (o `DPS`, o `DPMS`: la clase más fina vigente en el sistema) |
+| Sin datos en clase, adhesión verificada | `Protocolo DPM · adhesión verificada` |
+| Sin datos en clase, adhesión declarada | `Protocolo DPM · adhesión declarada` |
 
-La clase que aparece en la insignia es la que el pulso calculó en su última
-evaluación. Si la clase se cae, la insignia cambia en el siguiente minuto. Un
-sistema no puede mostrar una clase que no tiene, porque no controla la imagen.
+Desde la 0.12.0 la clase se muestra en cuanto el pulso la confirma, con
+adhesión declarada o verificada: lo que funciona cuenta desde el primer día.
+Antes solo aparecía con adhesión verificada.
 
-Hasta que el pulso exista, la insignia se muestra en su versión de adhesión
-declarada, como imagen estática servida desde este repositorio.
+La clase que aparece es la que el pulso calculó en su última evaluación. Si se
+cae, la insignia cambia en el siguiente minuto. Un sistema no puede mostrar una
+clase que no tiene, porque no controla la imagen.
 
 ## Cómo se incluye
 
@@ -66,7 +67,7 @@ Markdown:
 
 ## Lo que la insignia no dice
 
-No muestra caudal ni usuarios: esas cifras viven en `/dpm/v1/estado` con su
-ventana, y la insignia no tiene espacio para una ventana. No muestra ninguna
-cadencia mayor a un minuto. No se adapta, recorta ni recolorea: se usa tal
+No muestra caudal ni personas: esas cifras viven en `/dpm/v1/estado` con su
+ventana, y la insignia no tiene espacio para una ventana. La cadencia de un dato
+más lento que un minuto se dice en la red del sistema, no aquí. No se adapta, recorta ni recolorea: se usa tal
 como la sirve el pulso.
