@@ -2,26 +2,33 @@
 
 [![Sitio: datosmexico.org](https://img.shields.io/badge/sitio-datosmexico.org-111111)](https://datosmexico.org)
 [![Licencia: CC BY 4.0](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
-[![Protocolo: 0.10.0](https://img.shields.io/badge/protocolo-0.10.0-blue)](CHANGELOG.md)
+[![Protocolo: 0.11.0](https://img.shields.io/badge/protocolo-0.11.0-blue)](CHANGELOG.md)
 [![Sistemas adheridos: 2 verificados · 4 declarados](https://img.shields.io/badge/sistemas%20adheridos-2%20verificados%20%C2%B7%204%20declarados-lightgrey)](REGISTRO.md)
 
-Sede del **Protocolo DPM · Datos Por Minuto** del Observatorio Datos México:
-el régimen bajo el cual un sistema declara, mide y presume la frescura de los
-datos que entrega a las personas.
+Sede del **Protocolo DPM · Datos Por México**: el pulso de México, en vivo y
+comprobable.
 
-Tres clases, y solo tres, se presumen: **DPM** (refresco cada minuto o menos),
-**DPS** (cada segundo o menos) y **DPMS** (cada milisegundo o menos). Todo lo
-demás se registra con su cadencia escrita en palabras y no lleva sigla. La
-clase no la asigna nadie: la fija el reloj, y se cae sola cuando el reloj deja
-de cumplirse.
+El protocolo une a los sistemas que entregan datos a personas en México. Cada
+sistema dice qué datos entrega, qué tan frescos llegan y a cuántas personas. Un
+reloj común, el **pulso**, lo mide cada minuto. Cualquiera lo puede comprobar.
+
+![La fuente publica, el sistema trae el dato y lo entrega a las personas; el sistema reporta al pulso cada minuto, el pulso lo comprueba y produce las cifras públicas](docs/dibujos/como-fluye.svg)
+
+**El principio:** todo lo que pasa se cuenta, y cada cifra dice cómo se midió.
+
+**El reloj** tiene tres clases: **DPM**, por minuto; **DPS**, por segundo;
+**DPMS**, por milisegundo. Un dato más lento se dice con su cadencia en
+palabras. La clase la fija el reloj y se cae sola cuando deja de cumplirse.
+
+![Las tres clases del reloj y el dato sin sigla](docs/dibujos/clases.svg)
 
 → Página pública del protocolo: **[datosmexico.org/dpm](https://datosmexico.org/dpm)** · Sitio canónico: **[datosmexico.org](https://datosmexico.org)**
 
 ## Navegación
 
-- **[Protocolo](PROTOCOLO.md)** — la especificación: nombre y siglas, los tres
-  relojes, clases, degradación automática, dato servido y custodiado, métricas
-  públicas y pulso, adhesión.
+- **[Protocolo](PROTOCOLO.md)** — las reglas: el principio, las piezas, los
+  tres relojes, las clases, el ritmo, la toma, las cifras y el pulso, la
+  adhesión y la comprobación.
 - **[Pulso](PULSO.md)** — la especificación técnica: catálogo, resumen por
   minuto, ingestas, usuarios, cálculo de clase y de métricas, lecturas públicas.
 - **[Insignia](INSIGNIA.md)** — la insignia viva que sirve el pulso.
@@ -66,7 +73,7 @@ ocupado, qué es idéntico a producción y qué no, y cómo apagarlo:
 
 ## Estado
 
-Versión 0.10.0, del 15 de diciembre de 2026 (el protocolo se formalizó el 31 de
+Versión 0.11.0, del 15 de diciembre de 2026 (el protocolo se formalizó el 31 de
 octubre). El pulso está en producción en la API del Observatorio
 ([api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado),
 documentación en [api.datosmexico.org/docs](https://api.datosmexico.org/docs),
@@ -83,11 +90,12 @@ usuarios DPM diarios) solo las enuncia el pulso: están en `/estado`, no aquí.
 
 ## Relación con el Observatorio
 
-Este protocolo es operativo. Se rige por el
+El Observatorio Datos México custodia el texto del protocolo y opera el pulso.
+Es además un sistema adherido: se somete al pulso con los mismos relojes y la
+misma comprobación que los demás, como lo dicen su
 [`MANIFESTO.md`](https://github.com/Datos-Mexico/observatorio/blob/main/MANIFESTO.md)
-y el
-[`MODELO.md`](https://github.com/Datos-Mexico/observatorio/blob/main/MODELO.md)
-del repositorio institucional. Donde parezcan divergir, mandan ellos.
+y su
+[`MODELO.md`](https://github.com/Datos-Mexico/observatorio/blob/main/MODELO.md).
 
 ## Licencia y citación
 

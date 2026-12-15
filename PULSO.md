@@ -1,12 +1,12 @@
 # El pulso · especificación técnica
 
-**Protocolo DPM 0.10.0 · 15 de diciembre de 2026**
+**Protocolo DPM 0.11.0 · 15 de diciembre de 2026**
 
 ## 0. Qué es el pulso
 
 El pulso es el único productor de cifras del Protocolo DPM. Es un servicio
 HTTPS que recibe los reportes de los sistemas adheridos, los almacena, calcula
-la clase de cada dato por reloj y publica las dos métricas del protocolo. Nada
+la clase de cada dato por reloj y publica las cifras del protocolo. Nada
 de lo que el pulso no haya producido se enuncia en público (`PROTOCOLO.md` §7).
 
 El pulso vive dentro de la API del Observatorio, bajo la ruta
@@ -270,7 +270,7 @@ nunca hacia atrás.
    es público y no se edita. Si por una evaluación a demanda dos cálculos caen
    en el mismo `T`, el historial conserva el veredicto final de ese `T`.
 
-La clase es estricta, sin tolerancia, tal como la fija `PROTOCOLO.md` §5.
+La clase es exacta, sin tolerancia, tal como la fija `PROTOCOLO.md` §5.
 
 ---
 

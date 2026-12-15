@@ -1,17 +1,19 @@
 cff-version: 1.2.0
 message: "Si citas el Protocolo DPM, por favor usa el siguiente formato e indica la versión del protocolo que consultaste (ver CHANGELOG.md)."
-title: "Protocolo DPM · Datos Por Minuto"
+title: "Protocolo DPM · Datos Por México"
 abstract: >-
-  Protocolo del Observatorio Datos México para declarar, medir y presumir la
-  frescura de los datos que un sistema entrega a las personas. Define los tres
+  Protocolo que une a los sistemas que entregan datos a personas en México:
+  cada uno declara qué datos entrega, qué tan frescos llegan y a cuántas
+  personas, y un reloj común, el pulso, lo mide cada minuto. Define los tres
   relojes de cada dato (fuente, refresco, verificación), las clases DPM, DPS y
   DPMS por periodo observado entre refrescos, la degradación automática de la
-  clase, los modos servido y custodiado, las dos métricas públicas producidas
-  por el pulso y el registro de sistemas adheridos.
+  clase, el ritmo, la toma, los modos servido y custodiado, las cifras que
+  produce el pulso, la comprobación pública y el registro de sistemas
+  adheridos. Lo custodia el Observatorio Datos México.
 authors:
   - name: "Observatorio Datos México"
     website: "https://datosmexico.org"
-version: 0.10.0
+version: 0.11.0
 date-released: 2026-12-15
 url: "https://datosmexico.org"
 repository-code: "https://github.com/Datos-Mexico/datos-mexico-dpm"
@@ -23,4 +25,6 @@ keywords:
   - frescura de datos
   - cadencia
   - datos por minuto
+  - datos por México
+  - pulso
   - observatorio académico

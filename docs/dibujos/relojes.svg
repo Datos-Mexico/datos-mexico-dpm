@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 124" width="720" height="124" role="img" aria-label="Los tres relojes de cada dato: fuente, cada cuánto publica; refresco, cada cuánto vuelve el sistema; verificación, cuándo se cotejó contra la fuente">
+<title>Los tres relojes de cada dato: fuente, cada cuánto publica; refresco, cada cuánto vuelve el sistema; verificación, cuándo se cotejó contra la fuente</title>
+<style>
+  .k{fill:#fafaf9}
+  .t{font:600 15px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1c1917}
+  .s{font:400 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#57534e}
+  .a{font:600 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#b45309}
+  .l{stroke:#a8a29e;stroke-width:1.6;fill:none}
+  .c{stroke:#b45309;stroke-width:2;fill:none}
+  .f{fill:#b45309}
+  .b{fill:none;stroke:#a8a29e;stroke-width:1.6}
+  @media (prefers-color-scheme: dark){
+    .k{fill:#1c1917}.t{fill:#f5f5f4}.s{fill:#a8a29e}.a{fill:#f59e0b}
+    .l,.b{stroke:#78716c}.c{stroke:#f59e0b}.f{fill:#f59e0b}
+  }
+</style>
+<rect class="k" x="0" y="0" width="720" height="124" rx="12"/>
+
+<path class="l" d="M110 46H610"/>
+<circle class="c" cx="110" cy="46" r="13"/><circle class="f" cx="110" cy="46" r="4"/>
+<circle class="c" cx="360" cy="46" r="13"/><circle class="f" cx="360" cy="46" r="4"/>
+<circle class="c" cx="610" cy="46" r="13"/><circle class="f" cx="610" cy="46" r="4"/>
+<text class="t" x="110" y="88" text-anchor="middle">Fuente</text>
+<text class="s" x="110" y="108" text-anchor="middle">cada cuánto publica</text>
+<text class="t" x="360" y="88" text-anchor="middle">Refresco</text>
+<text class="s" x="360" y="108" text-anchor="middle">cada cuánto vuelve el sistema</text>
+<text class="t" x="610" y="88" text-anchor="middle">Verificación</text>
+<text class="s" x="610" y="108" text-anchor="middle">cuándo se cotejó</text>
+
+</svg>

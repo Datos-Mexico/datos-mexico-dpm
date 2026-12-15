@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="720" height="130" role="img" aria-label="La ventana de 60 minutos: cada raya es un refresco; un solo hueco de 61 segundos deja esa hora sin la clase por minuto">
+<title>La ventana de 60 minutos: cada raya es un refresco; un solo hueco de 61 segundos deja esa hora sin la clase por minuto</title>
+<style>
+  .k{fill:#fafaf9}
+  .t{font:600 15px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1c1917}
+  .s{font:400 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#57534e}
+  .a{font:600 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#b45309}
+  .l{stroke:#a8a29e;stroke-width:1.6;fill:none}
+  .c{stroke:#b45309;stroke-width:2;fill:none}
+  .f{fill:#b45309}
+  .b{fill:none;stroke:#a8a29e;stroke-width:1.6}
+  @media (prefers-color-scheme: dark){
+    .k{fill:#1c1917}.t{fill:#f5f5f4}.s{fill:#a8a29e}.a{fill:#f59e0b}
+    .l,.b{stroke:#78716c}.c{stroke:#f59e0b}.f{fill:#f59e0b}
+  }
+</style>
+<rect class="k" x="0" y="0" width="720" height="130" rx="12"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8a29e"/></marker></defs><path class="l" d="M40 70H680"/><path class="l" d="M40 61V79"/><path class="l" d="M56 61V79"/><path class="l" d="M72 61V79"/><path class="l" d="M88 61V79"/><path class="l" d="M104 61V79"/><path class="l" d="M120 61V79"/><path class="l" d="M136 61V79"/><path class="l" d="M152 61V79"/><path class="l" d="M168 61V79"/><path class="l" d="M184 61V79"/><path class="l" d="M200 61V79"/><path class="l" d="M216 61V79"/><path class="l" d="M232 61V79"/><path class="l" d="M248 61V79"/><path class="l" d="M264 61V79"/><path class="l" d="M280 61V79"/><path class="l" d="M296 61V79"/><path class="l" d="M312 61V79"/><path class="l" d="M328 61V79"/><path class="l" d="M344 61V79"/><path class="l" d="M360 61V79"/><path class="l" d="M376 61V79"/><path class="l" d="M392 61V79"/><path class="l" d="M408 61V79"/><path class="l" d="M424 61V79"/><path class="l" d="M472 61V79"/><path class="l" d="M488 61V79"/><path class="l" d="M504 61V79"/><path class="l" d="M520 61V79"/><path class="l" d="M536 61V79"/><path class="l" d="M552 61V79"/><path class="l" d="M568 61V79"/><path class="l" d="M584 61V79"/><path class="l" d="M600 61V79"/><path class="l" d="M616 61V79"/><path class="l" d="M632 61V79"/><path class="l" d="M648 61V79"/><path class="l" d="M664 61V79"/><path class="c" d="M424 48V92M472 48V92"/><path class="c" d="M428 70H468" marker-start="url(#p)" marker-end="url(#p)"/><text class="a" x="448.0" y="40" text-anchor="middle">un hueco de 61 s</text><text class="s" x="448.0" y="114" text-anchor="middle">esa hora queda sin «por minuto»</text><text class="s" x="40" y="114">hace 60 min</text><text class="s" x="680" y="114" text-anchor="end">ahora</text><text class="s" x="40" y="40">cada raya, un refresco</text>
+</svg>

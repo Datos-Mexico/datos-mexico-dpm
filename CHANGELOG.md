@@ -4,6 +4,40 @@ Todas las versiones del protocolo, con fecha y motivo. Versionado semántico;
 hasta la 1.0, cualquier cambio en definiciones, umbrales o reglas de
 degradación incrementa la versión menor.
 
+## 0.11.0 · 2026-12-15
+
+DPM es también Datos Por México: el protocolo une a los sistemas y el reloj es
+una de sus piezas. Motivo (decisión del responsable del observatorio): las
+reglas se habían escrito para decir poco, y cuatro veces hubo que corregirlas
+porque dejaban fuera algo que sí pasaba (0.5.0, 0.6.0, 0.8.0 y 0.10.0). Esta
+versión corrige la raíz, el principio. No cambia ninguna clase, ningún umbral ni
+ningún cálculo del pulso.
+
+- `PROTOCOLO.md` §0: el principio, «todo lo que pasa se cuenta, y cada cifra
+  dice cómo se midió», y las piezas del protocolo. El observatorio custodia el
+  texto y es un sistema adherido más; el protocolo ya no se declara subordinado
+  a otros documentos.
+- §1: DPM se lee de dos maneras: Datos Por México, el protocolo; Datos Por
+  Minuto, la primera clase de su reloj. Las tres siglas siguen reservadas a las
+  clases.
+- §4 y §9: un dato más lento que un minuto se dice con su cadencia, sin sigla,
+  y no es una falla. El protocolo cubre todos los datos de un sistema, no solo
+  los rápidos.
+- §7: toda cifra sale del pulso, y lo que el pulso produce se puede decir en
+  público con su método. Antes solo se permitían dos cifras de conjunto.
+- §8 bis: la comprobación es la misma; se dice como lo que es: cualquiera puede
+  revisarlo.
+- §10: una regla se cambia cuando deja fuera algo que de verdad pasa.
+- Todo el texto: 28 % menos palabras (de 3,646 a 2,634), tablas en lugar de
+  párrafos y cinco dibujos en `docs/dibujos/`. No se quitó ninguna regla. La
+  emisión y el cálculo quedan en un solo apartado de §4.
+- `PULSO.md` §0 y §7: el pulso «publica las cifras del protocolo» y la clase es
+  «exacta, sin tolerancia». El contrato no cambia.
+
+Lo que sigue, con el mismo principio: contar a todas las personas que atiende
+cada sistema, decir qué tan al día está cada dato con su fuente y que la vía de
+consulta no dependa de que alguien esté mirando.
+
 ## 0.10.0 · 2026-12-15
 
 Un cálculo que el sistema hace por su cuenta no depende de que alguien lo mire
