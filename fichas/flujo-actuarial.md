@@ -5,10 +5,10 @@
 - **Nombre del sistema:** Flujo actuarial en vivo
 - **Operador:** Valuaciones Actuariales, NIF Advisors y NIF D-3 Consultoría
 - **Dirección pública:** https://flujo.valuacionactuarial.mx
-- **Qué entrega a las personas:** el pasivo laboral (prima de antigüedad e indemnización legal de la Ley Federal del Trabajo) de una plantilla anónima, calculado para cada segundo; la tasa de descuento que da la curva de Bonos M de Banxico de cada día hábil; y escenarios simulados de ese pasivo al 31 de diciembre. Es un experimento: el cálculo es real y se puede rehacer, pero no es una valuación firmada por una actuaria.
+- **Qué entrega a las personas:** el pasivo laboral (prima de antigüedad e indemnización legal de la Ley Federal del Trabajo) de una plantilla real, anónima y agrupada, calculado para cada segundo; la tasa de descuento que da la curva de Bonos M de Banxico de cada día hábil; y escenarios simulados de ese pasivo al 31 de diciembre. Es un experimento: el cálculo es real y se puede rehacer, pero no es una valuación firmada por una actuaria.
 - **Fecha de adhesión declarada:** 2026-12-14
 - **Fecha de adhesión verificada:** por verificar. La fija el pulso cuando haya recibido un reporte a tiempo en cada uno de siete días completos (`PULSO.md` §8).
-- **Ficha puesta al día:** 2026-12-15
+- **Ficha puesta al día:** 2026-12-15 (plantilla real)
 
 ## Cómo nace cada dato
 
@@ -25,7 +25,7 @@
 | Pasivo laboral en vivo, `pasivo-en-vivo` | el propio sistema: un cálculo (`PROTOCOLO.md` §4, «El cálculo como fuente») | por evento: cada cálculo es un valor nuevo | vía de consulta: un cálculo cada medio segundo, lo vea alguien o no (desde el 2026-12-15) | cada valor se rehace en `/v1/calculo?instante=…` con la fórmula y los insumos | custodiado | la fija el pulso con el peor intervalo entre dos cálculos de la última hora |
 | Escenarios al cierre, `escenarios-al-cierre` | el propio sistema: una simulación | por evento: mil escenarios por segundo | vía de consulta: se rehacen cada medio segundo, lo vea alguien o no; cada segundo entran a la campana del día (`/v1/campana`) | cada segundo se reproduce en `/v1/escenarios?segundo=…` con su semilla | custodiado | la fija el pulso con el peor intervalo entre dos cálculos; simulado: nunca cuenta como observación |
 
-La plantilla es un insumo más: hoy son mil personas sintéticas, sin datos de nadie. Si entran datos reales, entran anónimos y agrupados, sin nombre de empresa ni de persona, y esta ficha lo dirá.
+La plantilla es un insumo más, y es real desde el 2026-12-15: 8,713 personas de 63 empresas, tomadas de sus valuaciones más recientes (de 2024 a 2026), juntas en una sola plantilla y agrupadas por sexo, generación, año de ingreso y nivel de sueldo en 331 grupos de 5 o más personas. De cada grupo solo salen sus promedios (fecha de nacimiento, fecha de ingreso, sueldo) y cuántas personas y cuántas mujeres tiene; nunca el nombre de una empresa ni de una persona, ni una fecha exacta. La agrupación se hace fuera del sistema y lo único que entra son los grupos. Cada grupo envejece con el reloj desde sus fechas promedio; el sueldo es el de su última valuación. Se publica en `/v1/plantilla`, grupo por grupo.
 
 ## Tomas
 
