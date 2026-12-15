@@ -1,6 +1,6 @@
 # Protocolo DPM · Datos Por Minuto
 
-**Versión 0.9.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
+**Versión 0.10.0 · formalizado el 31 de octubre de 2026 · Observatorio Datos México**
 
 ## 0. Qué es este documento
 
@@ -167,9 +167,20 @@ lo mantienen honesto:
   rotula «simulado» donde se muestra, publica su semilla y se reproduce igual
   desde la dirección de la primera regla.
 
-Como la emisión, un cálculo está al aire mientras su sistema lo calcula: reporta
-cada minuto lo que calculó, lo reciba alguien o no, y su clase sale de las
-entregas reales a personas.
+Un cálculo está al aire mientras su sistema lo calcula, lo vea alguien o no, y
+reporta cada minuto lo que calculó. Su clase se mide por la vía con que se
+declara (§6):
+
+- Si el sistema lo calcula por su cuenta, a un ritmo propio y sin esperar a
+  nadie, va por la **vía de consulta**: cada cálculo es un refresco y la clase
+  sale del peor intervalo entre dos cálculos seguidos, como en cualquier dato.
+  No depende de que alguien lo mire: un pasivo que se recalcula cada medio
+  segundo es por segundo aunque nadie lo esté viendo.
+- Si solo lo calcula al entregarlo a quien lo pide, va por la **vía de
+  entrega**, y su clase sale de las entregas reales a personas.
+
+En las dos vías, las entregas a personas se pueden informar y nunca suman al
+caudal.
 
 ---
 
