@@ -1,0 +1,62 @@
+# Ficha de sistema · Flujo actuarial en vivo
+
+## Identidad
+
+- **Nombre del sistema:** Flujo actuarial en vivo
+- **Operador:** Valuaciones Actuariales, NIF Advisors y NIF D-3 Consultoría
+- **Dirección pública:** https://flujo.valuacionactuarial.mx
+- **Qué entrega a las personas:** el pasivo laboral (prima de antigüedad e indemnización legal de la Ley Federal del Trabajo) de una plantilla anónima, calculado para cada segundo; la tasa de descuento que da la curva de Bonos M de Banxico de cada día hábil; y escenarios simulados de ese pasivo al 31 de diciembre. Es un experimento: el cálculo es real y se puede rehacer, pero no es una valuación firmada por una actuaria.
+- **Fecha de adhesión declarada:** 2026-12-14
+- **Fecha de adhesión verificada:** por verificar. La fija el pulso cuando haya recibido un reporte a tiempo en cada uno de siete días completos (`PULSO.md` §8).
+- **Ficha puesta al día:** 2026-12-14
+
+## Cómo nace cada dato
+
+1. Cada día hábil, Banxico publica el vector de precios de los Bonos M (cuadro CF300 de su sistema de información económica). De los precios, el cupón y el plazo de cada tramo sale el rendimiento de cada uno: esa es la curva.
+2. Con cada curva nueva, la plantilla se valúa en ese instante: crédito unitario proyectado, tablas EMSSA 2015 de la CNSF para mortalidad, EISS-97 para invalidez, la tasa que da la curva a la duración de los pagos del plan (tendencia logarítmica, sin redondear) y la convención de cálculo del motor de valuaciones. Lo que cambia contra la valuación anterior es la remedición del día.
+3. Entre una curva y la siguiente, el pasivo avanza con el tiempo: `pasivo(t) = pasivo de la valuación + (costo del servicio + interés − pagos esperados) × τ`, con τ en años desde la valuación. Cada persona de la plantilla cumple un segundo más de edad y de antigüedad cada segundo.
+4. Cada segundo se simulan mil escenarios de la tasa hasta el 31 de diciembre, sumando por cada día hábil que falta un cambio diario elegido al azar entre los observados en la propia curva. La semilla es el segundo: cualquiera reproduce los mismos mil escenarios.
+
+## Datos que el sistema entrega
+
+| Dato | Fuente | Reloj de la fuente | Reloj del refresco | Última verificación | Modo (servido · custodiado) | Clase |
+|---|---|---|---|---|---|---|
+| Curva de Bonos M, `curva-bonos-m` | Banxico, vector de precios CF300 | por calendario: cada día hábil | una vez al día, cuando Banxico la publica; cada curva nueva se reporta al pulso como ingesta | en cada curva: el rendimiento de cada tramo se recalcula desde su precio, su cupón y su plazo | custodiado | fuera de clase por su fuente: es diaria |
+| Pasivo laboral en vivo, `pasivo-en-vivo` | el propio sistema: un cálculo (`PROTOCOLO.md` §4, «El cálculo como fuente») | por evento: un valor por segundo, calculado para ese segundo | entrega a cada persona conectada, un valor por segundo; sin nadie conectado, un valor por minuto | cada valor se rehace en `/v1/calculo?instante=…` con la fórmula y los insumos | custodiado | por medir; la fija el pulso con la peor demora entre el segundo de un valor y su entrega |
+| Escenarios al cierre, `escenarios-al-cierre` | el propio sistema: una simulación | por evento: mil escenarios por segundo | igual que el pasivo | cada segundo se reproduce en `/v1/escenarios?segundo=…` con su semilla | custodiado | por medir; simulado: nunca cuenta como observación |
+
+La plantilla es un insumo más: hoy son mil personas sintéticas, sin datos de nadie. Si entran datos reales, entran anónimos y agrupados, sin nombre de empresa ni de persona, y esta ficha lo dirá.
+
+## Tomas
+
+| Dato | Toma |
+|---|---|
+| `curva-bonos-m` | `https://flujo.valuacionactuarial.mx/v1/toma/curva-bonos-m` |
+| `pasivo-en-vivo` | `https://flujo.valuacionactuarial.mx/v1/toma/pasivo-en-vivo` (el valor de este segundo); un valor por segundo en `https://flujo.valuacionactuarial.mx/v1/en-vivo` |
+| `escenarios-al-cierre` | `https://flujo.valuacionactuarial.mx/v1/toma/escenarios-al-cierre` |
+
+## Usuarios
+
+- **Cómo cuenta el sistema a sus usuarios distintos por día:** no los cuenta. Cuenta entregas (cada valor que llega a una conexión), no personas.
+- **Desde cuándo existe ese conteo:** no existe.
+- **Cifras documentadas con fecha:** ninguna.
+
+## Reporte al pulso
+
+- **Cómo reporta:** cada minuto, el reloj del servicio manda el resumen de los minutos cerrados hace dos a cuatro minutos (`PULSO.md` §4): por cada dato calculado, los segundos distintos calculados (eventos; mil por segundo en los escenarios), las entregas, la peor demora de cálculo y la peor demora de entrega, con cero observaciones. Cada curva nueva va como ingesta, con su verificación.
+- **Comprobación de cara pública:** `https://flujo.valuacionactuarial.mx/v1/comprobacion/pasivo-en-vivo` y `…/escenarios-al-cierre`: la última entrega reportada y las entregas de la última hora.
+
+## Insignia
+
+- **Insignia viva:** `https://api.datosmexico.org/dpm/v1/insignia/flujo-actuarial.svg`
+- **Dónde la muestra:** en el pie de valuacionactuarial.mx, nifadvisors.com y nifd3consultoria.com, en versión mínima, y en la página del sistema.
+
+## Compromisos del operador
+
+El operador declara que el sistema:
+
+- [x] declara los tres relojes en cada dato que reporta;
+- [x] reporta al pulso cada minuto que calcula;
+- [x] acepta que la clase la fija el reloj y no el operador;
+- [x] no presume ninguna cadencia mayor a un minuto con sigla ni insignia;
+- [x] no enuncia en público cifras del protocolo que el pulso no haya producido.
