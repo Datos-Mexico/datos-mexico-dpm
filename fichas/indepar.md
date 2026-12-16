@@ -1,5 +1,7 @@
 # Ficha de sistema · INDEPAR
 
+**En vivo:** [su red, dato por dato](https://api.datosmexico.org/dpm/red/indepar) · [su lámina](https://dpm-en-vivo.davidfernando.workers.dev/?lamina=5) · [lo que dice el pulso](https://api.datosmexico.org/dpm/v1/sistemas/indepar)
+
 ## Identidad
 
 - **Nombre del sistema:** INDEPAR · Instituto de Estrategia Integral para el Retiro
