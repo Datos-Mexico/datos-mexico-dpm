@@ -22,7 +22,9 @@ de cumplirse.
 
 ![Las tres clases del reloj y el dato sin sigla](docs/dibujos/clases.svg)
 
-→ En vivo: **[datosmexico.org/dpm](https://datosmexico.org/dpm)** · Las cifras: **[api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado)**
+**[Portada](https://datosmexico.org/dpm)** · **[Sistemas](https://datosmexico.org/dpm#sistemas)** · **[En vivo](https://dpm-en-vivo.davidfernando.workers.dev)** · **[Reglas](https://datosmexico.org/dpm/reglas)** · **[Compruébalo](https://datosmexico.org/dpm#compruebalo)**
+
+Las cifras, para programas: [api.datosmexico.org/dpm/v1/estado](https://api.datosmexico.org/dpm/v1/estado)
 
 ## Qué hay aquí
 
