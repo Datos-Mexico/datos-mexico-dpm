@@ -14,11 +14,11 @@ chmod 600 "$PROPIO/secret-key" "$PROPIO/clave-admin"
 printf 'SECRET_KEY=%s\n' "$(cat "$PROPIO/secret-key")" > .dev.vars
 
 # 2. La base del pulso, con el esquema de la API en el commit fijado (api/src/dpm). schema.sql es idempotente; las
-#    migraciones 0.5 y 0.7 agregan columnas y solo pueden aplicarse una vez, así que cada una queda anotada en el volumen
+#    migraciones 0.5, 0.7 y 0.12 agregan columnas y solo pueden aplicarse una vez, así que cada una queda anotada en el volumen
 #    (un volumen que viene de un pulso anterior recibe solo las que le faltan).
 d1() { npx wrangler d1 execute "$1" --local --persist-to "$ESTADO" "$2" "$3" >/dev/null; }
 d1 datosmexico-api-dpm --file api/src/dpm/schema.sql
-for version in 0.5 0.7; do
+for version in 0.5 0.7 0.12; do
   archivo="api/src/dpm/schema_$(echo "$version" | tr . _).sql"
   if [ -f "$archivo" ] && [ ! -f "$ESTADO/migracion-$version-aplicada" ]; then
     d1 datosmexico-api-dpm --file "$archivo"

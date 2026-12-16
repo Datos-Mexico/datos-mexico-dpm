@@ -108,7 +108,8 @@ async function pintarPulso() {
     leer(`${base}/datos/${SISTEMA}/${DATO}/comprobaciones`), leer(`${base}/sistemas/${SISTEMA}`),
   ]);
   texto("version", estado.protocolo.version);
-  const c = $("clase"); c.textContent = NOMBRE[dato.clase] ?? dato.clase;
+  // Desde el pulso 0.12.0 un dato sin clase dice su cadencia en palabras («cada 64 segundos»): se ve por qué la perdió.
+  const c = $("clase"); c.textContent = dato.clase === "fuera-de-clase" && dato.cadencia ? `sin clase · ${dato.cadencia.texto}` : (NOMBRE[dato.clase] ?? dato.clase);
   c.className = "clase " + (["DPM", "DPS", "DPMS"].includes(dato.clase) ? "en" : dato.clase === "sin-ventana" ? "espera" : "fuera");
   texto("clase-nota", dato.clase === "sin-ventana" ? "Aún no es clasificable: hace falta un reporte puntual anterior al inicio de la ventana de 60 minutos." : dato.clase_desde ? `Desde ${hora(dato.clase_desde)} (${haceCuanto(dato.clase_desde)}).` : "");
   texto("dato-nombre", dato.nombre);

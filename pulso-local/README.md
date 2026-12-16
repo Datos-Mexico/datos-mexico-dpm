@@ -191,5 +191,6 @@ sistema y comprueba que la clase se cae sola.
 Lo que se comprobó al construir este pulso local, con sus instantes, está en
 [`verificacion/2026-12-12.md`](verificacion/2026-12-12.md) (pulso 0.8.0; la primera, con el pulso 0.6.0, en [`verificacion/2026-12-03.md`](verificacion/2026-12-03.md)) y en
 [`BITACORA.md`](../BITACORA.md): tres corridas, la última en máquinas limpias
-de las dos arquitecturas. No se ha probado con Podman, ni en Windows, ni en una
+de las dos arquitecturas. Desde el 15 de diciembre de 2026 corre el pulso
+0.12.0, el de producción; su corrida en máquinas limpias está en la bitácora. No se ha probado con Podman, ni en Windows, ni en una
 Mac con procesador Intel.

@@ -7,7 +7,7 @@
 FROM node:22-bookworm-slim
 
 # El commit de la API con el que se construye el pulso. Cambiarlo es cambiar de versión del pulso: se hace a propósito.
-ARG API_COMMIT=25fb948a59914657678718b1e6d71555e2030a10
+ARG API_COMMIT=3b2956e29ff7979c1c65822a34aa216b5536b418
 ARG API_REPO=https://github.com/Datos-Mexico/datos-mexico-api
 
 RUN apt-get update \
