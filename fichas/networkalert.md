@@ -11,6 +11,22 @@
 - **En producción desde:** 2026-11-13
 - **Ficha puesta al día:** 2026-12-09
 
+## Así lo dice el pulso
+
+Lectura del 16 de diciembre de 2026 a las 01:04 UTC (protocolo 0.12.0). Lo vivo está en
+`api.datosmexico.org/dpm/v1/sistemas/networkalert` y en su red,
+`api.datosmexico.org/dpm/red/networkalert`.
+
+| Dato | Qué es | Clase o cadencia |
+|---|---|---|
+| `avisos-seguridad` | Avisos de seguridad críticos y altos | **DPM** · cada 32 segundos |
+| `fallas-en-ataque` | Fallas que ya se están atacando | sin sigla · cada 32 segundos · al día con su fuente · lo frena su fuente |
+| `plataformas-estado` | Estado de las plataformas de Internet | **DPM** · cada 32 segundos |
+
+Un dato más lento que un minuto no lleva sigla y se dice con su cadencia: no es
+una falla (`PROTOCOLO.md` §4). Desde la 0.12.0 el sistema cuenta en las cifras
+del protocolo desde su primer reporte.
+
 ## Datos que el sistema entrega
 
 El sistema no produce las alertas: las compila de fuentes públicas y dice de cuál viene cada una. Hasta el 2026-12-09 leía
@@ -23,9 +39,9 @@ cabeceras de sus respuestas, no se tomaron de su documentación.
 |---|---|---|---|---|---|---|
 | Estado de las plataformas de Internet, `plataformas-estado` (declarado en el pulso el 2026-12-10 a las 04:06 UTC) | la página de estado oficial de cada plataforma (45 páginas con la misma interfaz pública) | por calendario: cada página guarda su respuesta diez segundos (34 de 45 lo declaran así; el resto, menos) | dos lecturas por minuto de todas las páginas. Una pasada cuenta como lectura si contestaron al menos nueve de cada diez páginas; las observaciones son las páginas cuyo estado o cuyos incidentes cambiaron | en cada lectura, contra la propia página. El pulso comprueba por su cuenta las lecturas en `networkalert.dev/api/v1/dpm/comprobacion/plataformas-estado` | custodiado | la fija el pulso con el peor intervalo entre lecturas de la última hora. DPM desde el 2026-12-10 a las 05:29 UTC, con la primera hora completa de lecturas por minuto (peor intervalo de esa hora: 33.3 segundos) |
 | Avisos de seguridad críticos y altos, `avisos-seguridad` (declarado el 2026-12-10 a las 04:06 UTC) | GitHub Advisory Database, avisos revisados de los últimos siete días | por calendario: la interfaz de GitHub guarda la respuesta sesenta segundos | dos lecturas por minuto; las observaciones son los avisos que no estaban en la lectura anterior (un aviso editado no cuenta como nuevo) | en cada lectura; comprobación en `…/comprobacion/avisos-seguridad` | custodiado | la fija el pulso con el peor intervalo entre lecturas de la última hora. DPM desde el 2026-12-10 a las 05:29 UTC, con la primera hora completa de lecturas por minuto (peor intervalo de esa hora: 33.3 segundos) |
-| Fallas que ya se están atacando, `fallas-en-ataque` (declarado el 2026-12-10 a las 04:06 UTC) | CISA Known Exploited Vulnerabilities, catálogo en JSON | por calendario: la red de distribución de CISA puede guardar el catálogo hasta una hora (cabecera medida: 3,151 segundos); CISA no publica calendario de actualización | dos lecturas por minuto; las observaciones son las entradas nuevas del catálogo | en cada lectura; comprobación en `…/comprobacion/fallas-en-ataque` | custodiado | fuera de clase por su fuente, se lea cuanto se lea |
-| Cortes de Internet en México por estado y por proveedor | IODA (Georgia Tech): rutas anunciadas cada cinco minutos y sondeo activo cada diez, con retraso | la propia de cada señal: cinco y diez minutos | cada vez que se vuelve a armar el tablero, al menos cada nueve minutos | por declarar | custodiado | fuera de clase; todavía no se reporta al pulso |
-| Lo demás del tablero (avisos de Node.js, notas de CERT/CC, cortes verificados de Cloudflare Radar, nivel de SANS, páginas de estado con interfaz propia) | la fuente oficial de cada uno | por evento, sin reloj declarado | al menos cada nueve minutos | por declarar | custodiado | fuera de clase; no se reporta al pulso |
+| Fallas que ya se están atacando, `fallas-en-ataque` (declarado el 2026-12-10 a las 04:06 UTC) | CISA Known Exploited Vulnerabilities, catálogo en JSON | por calendario: la red de distribución de CISA puede guardar el catálogo hasta una hora (cabecera medida: 3,151 segundos); CISA no publica calendario de actualización | dos lecturas por minuto; las observaciones son las entradas nuevas del catálogo | en cada lectura; comprobación en `…/comprobacion/fallas-en-ataque` | custodiado | sin sigla por su fuente, se lea cuanto se lea |
+| Cortes de Internet en México por estado y por proveedor | IODA (Georgia Tech): rutas anunciadas cada cinco minutos y sondeo activo cada diez, con retraso | la propia de cada señal: cinco y diez minutos | cada vez que se vuelve a armar el tablero, al menos cada nueve minutos | por declarar | custodiado | sin sigla; todavía no se reporta al pulso |
+| Lo demás del tablero (avisos de Node.js, notas de CERT/CC, cortes verificados de Cloudflare Radar, nivel de SANS, páginas de estado con interfaz propia) | la fuente oficial de cada uno | por evento, sin reloj declarado | al menos cada nueve minutos | por declarar | custodiado | sin sigla; no se reporta al pulso |
 
 ## Tomas
 

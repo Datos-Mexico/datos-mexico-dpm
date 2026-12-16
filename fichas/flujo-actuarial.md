@@ -17,11 +17,27 @@
 3. Entre una curva y la siguiente, el pasivo avanza con el tiempo: `pasivo(t) = pasivo de la valuación + (costo del servicio + interés − pagos esperados) × τ`, con τ en años desde la valuación. Cada persona de la plantilla cumple un segundo más de edad y de antigüedad cada segundo.
 4. Cada segundo se simulan mil escenarios de la tasa hasta el 31 de diciembre, sumando por cada día hábil que falta un cambio diario elegido al azar entre los observados en la propia curva. La semilla es el segundo: cualquiera reproduce los mismos mil escenarios.
 
+## Así lo dice el pulso
+
+Lectura del 16 de diciembre de 2026 a las 01:04 UTC (protocolo 0.12.0). Lo vivo está en
+`api.datosmexico.org/dpm/v1/sistemas/flujo-actuarial` y en su red,
+`api.datosmexico.org/dpm/red/flujo-actuarial`.
+
+| Dato | Qué es | Clase o cadencia |
+|---|---|---|
+| `curva-bonos-m` | Curva de Bonos M (rendimiento por tramo) | sin ventana: aún sin medida |
+| `escenarios-al-cierre` | Escenarios simulados del pasivo al 31 de diciembre (mil por segundo) | **DPS** · cada 500 milisegundos |
+| `pasivo-en-vivo` | Pasivo laboral en vivo de una plantilla anónima (prima de antigüedad e indemnización legal) | **DPS** · cada 500 milisegundos |
+
+Un dato más lento que un minuto no lleva sigla y se dice con su cadencia: no es
+una falla (`PROTOCOLO.md` §4). Desde la 0.12.0 el sistema cuenta en las cifras
+del protocolo desde su primer reporte.
+
 ## Datos que el sistema entrega
 
 | Dato | Fuente | Reloj de la fuente | Reloj del refresco | Última verificación | Modo (servido · custodiado) | Clase |
 |---|---|---|---|---|---|---|
-| Curva de Bonos M, `curva-bonos-m` | Banxico, vector de precios CF300 | por calendario: cada día hábil | una vez al día, cuando Banxico la publica; cada curva nueva se reporta al pulso como ingesta | en cada curva: el rendimiento de cada tramo se recalcula desde su precio, su cupón y su plazo | custodiado | fuera de clase por su fuente: es diaria |
+| Curva de Bonos M, `curva-bonos-m` | Banxico, vector de precios CF300 | por calendario: cada día hábil | una vez al día, cuando Banxico la publica; cada curva nueva se reporta al pulso como ingesta | en cada curva: el rendimiento de cada tramo se recalcula desde su precio, su cupón y su plazo | custodiado | sin sigla por su fuente: es diaria |
 | Pasivo laboral en vivo, `pasivo-en-vivo` | el propio sistema: un cálculo (`PROTOCOLO.md` §4, «El cálculo como fuente») | por evento: cada cálculo es un valor nuevo | vía de consulta: un cálculo cada medio segundo, lo vea alguien o no (desde el 2026-12-15) | cada valor se rehace en `/v1/calculo?instante=…` con la fórmula y los insumos | custodiado | la fija el pulso con el peor intervalo entre dos cálculos de la última hora |
 | Escenarios al cierre, `escenarios-al-cierre` | el propio sistema: una simulación | por evento: mil escenarios por segundo | vía de consulta: se rehacen cada medio segundo, lo vea alguien o no; cada segundo entran a la campana del día (`/v1/campana`) | cada segundo se reproduce en `/v1/escenarios?segundo=…` con su semilla | custodiado | la fija el pulso con el peor intervalo entre dos cálculos; simulado: nunca cuenta como observación |
 
