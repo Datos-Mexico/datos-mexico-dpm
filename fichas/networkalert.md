@@ -1,5 +1,7 @@
 # Ficha de sistema · Network Alert
 
+**En vivo:** [su red, dato por dato](https://api.datosmexico.org/dpm/red/networkalert) · [su lámina](https://dpm-en-vivo.davidfernando.workers.dev/?lamina=4) · [lo que dice el pulso](https://api.datosmexico.org/dpm/v1/sistemas/networkalert)
+
 ## Identidad
 
 - **Nombre del sistema:** Network Alert

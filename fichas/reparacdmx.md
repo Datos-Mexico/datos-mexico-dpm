@@ -1,5 +1,7 @@
 # Ficha de sistema · ReparaCDMX
 
+**En vivo:** [su red, dato por dato](https://api.datosmexico.org/dpm/red/reparacdmx) · [su lámina](https://dpm-en-vivo.davidfernando.workers.dev/?lamina=6) · [lo que dice el pulso](https://api.datosmexico.org/dpm/v1/sistemas/reparacdmx)
+
 ## Identidad
 
 - **Nombre del sistema:** ReparaCDMX

@@ -1,5 +1,7 @@
 # Ficha de sistema · Flujo actuarial en vivo
 
+**En vivo:** [su red, dato por dato](https://api.datosmexico.org/dpm/red/flujo-actuarial) · [su lámina](https://dpm-en-vivo.davidfernando.workers.dev/?lamina=7) · [lo que dice el pulso](https://api.datosmexico.org/dpm/v1/sistemas/flujo-actuarial)
+
 ## Identidad
 
 - **Nombre del sistema:** Flujo actuarial en vivo

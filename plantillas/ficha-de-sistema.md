@@ -4,6 +4,8 @@
 > todos los campos y agregar la fila correspondiente en `REGISTRO.md`. Un campo
 > que no se conoce se deja como «por declarar»; nunca se estima.
 
+**En vivo:** [su red, dato por dato](https://api.datosmexico.org/dpm/red/<slug>) · [lo que dice el pulso](https://api.datosmexico.org/dpm/v1/sistemas/<slug>)
+
 ## Identidad
 
 - **Nombre del sistema:**

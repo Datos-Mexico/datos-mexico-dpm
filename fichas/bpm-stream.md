@@ -1,5 +1,7 @@
 # Ficha de sistema · BPM Stream
 
+**En vivo:** [su red, dato por dato](https://api.datosmexico.org/dpm/red/bpm-stream) · [su lámina](https://dpm-en-vivo.davidfernando.workers.dev/?lamina=2) · [lo que dice el pulso](https://api.datosmexico.org/dpm/v1/sistemas/bpm-stream)
+
 ## Identidad
 
 - **Nombre del sistema:** BPM Stream

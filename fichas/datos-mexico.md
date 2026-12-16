@@ -1,5 +1,7 @@
 # Ficha de sistema · Datos México
 
+**En vivo:** [su red, dato por dato](https://api.datosmexico.org/dpm/red/datos-mexico) · [su lámina](https://dpm-en-vivo.davidfernando.workers.dev/?lamina=3) · [lo que dice el pulso](https://api.datosmexico.org/dpm/v1/sistemas/datos-mexico)
+
 ## Identidad
 
 - **Nombre del sistema:** Datos México
