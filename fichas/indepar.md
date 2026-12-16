@@ -11,6 +11,22 @@
 - **En producción desde:** junio de 2026
 - **Ficha puesta al día:** 2026-12-09
 
+## Así lo dice el pulso
+
+Lectura del 16 de diciembre de 2026 a las 01:04 UTC (protocolo 0.12.0). Lo vivo está en
+`api.datosmexico.org/dpm/v1/sistemas/indepar` y en su red,
+`api.datosmexico.org/dpm/red/indepar`.
+
+| Dato | Qué es | Clase o cadencia |
+|---|---|---|
+| `panorama-sar` | Panorama del SAR: dataset INDEPAR-DATA-001 y estudios | sin ventana: aún sin medida |
+| `retiro-en-vivo` | Saldo de la cuenta individual de un trabajador tipo, en vivo | **DPS** · cada 500 milisegundos |
+| `sar-vigencia` | Vigencia de los datos del SAR: hasta qué mes llega lo publicado y hasta cuál su fuente | sin sigla · cada día · al día con su fuente |
+
+Un dato más lento que un minuto no lleva sigla y se dice con su cadencia: no es
+una falla (`PROTOCOLO.md` §4). Desde la 0.12.0 el sistema cuenta en las cifras
+del protocolo desde su primer reporte.
+
 ## Datos que el sistema entrega
 
 Los estudios, el conjunto de datos y los parámetros de INDEPAR son estáticos: se
@@ -21,10 +37,10 @@ clase y se registran aquí con su cadencia en palabras.
 
 | Dato | Fuente | Reloj de la fuente | Reloj del refresco | Última verificación | Modo (servido · custodiado) | Clase |
 |---|---|---|---|---|---|---|
-| 29 estudios «Panorama del SAR» (recursos, cuentas, comisiones, rendimientos) | CONSAR, vía el SDK de Datos México, más archivos propios del operador | mensual | manual, con regeneración por el motor; última regeneración 2026-06-29 | validador del motor contra el insumo de cada estudio, con marcas por cifra de verificado o estimado; cobertura verificada hasta 2025-12 | custodiado | fuera de clase |
-| Conjunto de datos INDEPAR-DATA-001 (mensual por AFORE: comisión, cuentas, RCV, recursos) | CONSAR | mensual | manual; archivo del 2026-06-22 con última fila 2025-06 | ídem | custodiado | fuera de clase |
-| Parámetros de las calculadoras (UMA, salario mínimo, comisión promedio, cuota social, pensión garantizada) | INEGI, CONASAMI, CONSAR, Ley del Seguro Social | anual, trimestral o anual según el parámetro | manual, por edición y despliegue; vigencia de supuestos 2026 | bloque «Datos oficiales vigentes usados» en cada calculadora | custodiado | fuera de clase |
-| Vigencia de los datos del SAR, `sar-vigencia` (declarado en el pulso el 2026-12-10 a las 04:39 UTC) | CONSAR, vía la API de Datos México, que es la fuente del motor de INDEPAR. No se consulta a CONSAR directamente: su portal de datos abiertos rechaza las consultas automáticas | mensual | una consulta al día, a las 10:00 de la Ciudad de México: hasta qué mes llegan los recursos y las comisiones en la fuente, comparado con el último mes del conjunto publicado. Las observaciones son los meses que la fuente trae y la consulta anterior no veía | en cada consulta. El pulso comprueba por su cuenta en `indeparmx.org/api/reloj/comprobacion` | custodiado | fuera de clase por su fuente mensual |
+| 29 estudios «Panorama del SAR» (recursos, cuentas, comisiones, rendimientos) | CONSAR, vía el SDK de Datos México, más archivos propios del operador | mensual | manual, con regeneración por el motor; última regeneración 2026-06-29 | validador del motor contra el insumo de cada estudio, con marcas por cifra de verificado o estimado; cobertura verificada hasta 2025-12 | custodiado | sin sigla |
+| Conjunto de datos INDEPAR-DATA-001 (mensual por AFORE: comisión, cuentas, RCV, recursos) | CONSAR | mensual | manual; archivo del 2026-06-22 con última fila 2025-06 | ídem | custodiado | sin sigla |
+| Parámetros de las calculadoras (UMA, salario mínimo, comisión promedio, cuota social, pensión garantizada) | INEGI, CONASAMI, CONSAR, Ley del Seguro Social | anual, trimestral o anual según el parámetro | manual, por edición y despliegue; vigencia de supuestos 2026 | bloque «Datos oficiales vigentes usados» en cada calculadora | custodiado | sin sigla |
+| Vigencia de los datos del SAR, `sar-vigencia` (declarado en el pulso el 2026-12-10 a las 04:39 UTC) | CONSAR, vía la API de Datos México, que es la fuente del motor de INDEPAR. No se consulta a CONSAR directamente: su portal de datos abiertos rechaza las consultas automáticas | mensual | una consulta al día, a las 10:00 de la Ciudad de México: hasta qué mes llegan los recursos y las comisiones en la fuente, comparado con el último mes del conjunto publicado. Las observaciones son los meses que la fuente trae y la consulta anterior no veía | en cada consulta. El pulso comprueba por su cuenta en `indeparmx.org/api/reloj/comprobacion` | custodiado | sin sigla por su fuente mensual |
 | Saldo de la cuenta individual de un trabajador tipo, en vivo, `retiro-en-vivo` (declarado en el pulso el 2026-12-15 a las 06:17 UTC) | el propio sistema: un cálculo cada medio segundo con el motor de su calculadora de pensión (protocolo 0.10.0, §4). El trabajador tipo es el ejemplo con que abre esa calculadora | por evento: cada cálculo; sin latencia de fuente (el cálculo es la fuente) | un Worker aparte, `indepar-retiro-en-vivo`, calcula 120 veces por minuto, lo mire alguien o no, y reporta cada minuto lo que midió: cálculos, primero, último y mayor intervalo | antes de declararse cada día, el servicio comprueba que en cada cambio de año su saldo es número por número el del motor de la calculadora | custodiado (`indeparmx.org/retiro-en-vivo`) | sin ventana en la lectura del pulso del 2026-12-15 a las 06:29 UTC: para la vía de consulta el pulso pide un reporte anterior a su ventana de una hora, y el primero fue a las 06:18 UTC. Los primeros minutos midieron un intervalo máximo de 500 ms. Calcular no es medir: no aporta observaciones |
 
 ## Tomas
